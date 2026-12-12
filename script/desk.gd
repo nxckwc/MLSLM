@@ -7,17 +7,15 @@ const UIZoom = preload("res://script/UI/ui_zoom.gd")
 @onready var browser: Control = $PageViewport/Browser  # tabs + ad layer, moved together
 @onready var open_site: Control = $OpenSite
 @onready var page_view: SubViewport = $PageViewport
-@onready var tablet_container: SubViewportContainer = $TabletViewportContainer
-@onready var tablet_viewport: SubViewport = $TabletViewportContainer/TabletViewport
 
 var site_open := false
 var zoom_tween: Tween
 
 
 func _ready() -> void:
+	open_site.hide()
 	monitor.pressed.connect(_set_site_open.bind(true))
 	resized.connect(_size_preview)
-	tablet_container.resized.connect(_size_tablet_viewport)
 	monitor.texture_normal = page_view.get_texture()
 	_size_preview()
 	monitor.grab_focus()
@@ -25,19 +23,12 @@ func _ready() -> void:
 
 func _size_preview() -> void:
 	page_view.size = Vector2i(size.round()).max(Vector2i(2, 2))
-	_size_tablet_viewport()
-
-
-func _size_tablet_viewport() -> void:
-	tablet_viewport.size = Vector2i(tablet_container.size.round()).max(Vector2i(2, 2))
 
 
 func _set_site_open(opened: bool) -> void:
 	if site_open == opened:
 		return
 	site_open = opened
-	if opened:
-		tablet_container.hide()
 	if zoom_tween:
 		zoom_tween.kill()
 	monitor.release_focus()
@@ -57,7 +48,6 @@ func _finish_zoom() -> void:
 		open_site.show()
 		room.hide()
 	else:
-		tablet_container.show()
 		monitor.mouse_filter = Control.MOUSE_FILTER_STOP
 		monitor.grab_focus()
 

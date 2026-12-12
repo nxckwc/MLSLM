@@ -1,23 +1,7 @@
 [gd_scene format=3 uid="uid://dbwnb4e60jc1h"]
 
-[ext_resource type="PackedScene" uid="uid://dk07xuac82hd0" path="res://scene/webpages/listing_card.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://nnaadmofsi6a" path="res://script/StoreFronts/listing_card.gd" id="1_pbk5s"]
 
-[node name="PlayerSellCard" unique_id=862052959 instance=ExtResource("1_base")]
-custom_minimum_size = Vector2(205, 0)
-size_flags_horizontal = 0
-
-[node name="ItemButton" parent="Content" index="0"]
-custom_minimum_size = Vector2(0, 96)
-
-[node name="Tape" type="Panel" parent="Overlay"]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -36.0
-offset_top = -22.0
-offset_right = 36.0
-offset_bottom = -2.0
-rotation = -0.06
-mouse_filter = 2
-theme_type_variation = &"TapePiece"
+[node name="PlayerSellCard" type="PanelContainer" unique_id=862052959]
+script = ExtResource("1_pbk5s")
+metadata/_custom_type_script = "uid://nnaadmofsi6a"

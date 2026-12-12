@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://bxv3dvdnfdst0"]
+
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_3ied0"]
+[ext_resource type="Texture2D" uid="uid://ct510iddhvb0d" path="res://asset/game/item/candle holder.png" id="1_aed38"]
+
+[resource]
+script = ExtResource("1_3ied0")
+item_name = "Candelabrum"
+item_description = "Once the star of fancy dinners and mysterious rituals, now just a collection of candles fighting for their last breath."
+item_texture = ExtResource("1_aed38")
+item_category = 0
+metadata/_custom_type_script = "uid://douidrhumyjry"

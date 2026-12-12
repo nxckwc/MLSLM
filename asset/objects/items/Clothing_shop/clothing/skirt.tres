@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://dvut0s6r3mw4t"]
+
+[ext_resource type="Texture2D" uid="uid://cttw4bystyxbs" path="res://asset/game/item/Untitled216_20261206220013.png" id="1_i4rg5"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_pw51b"]
+
+[resource]
+script = ExtResource("1_pw51b")
+item_name = "Pink Skirt"
+item_description = "A lovely pink skirt with a flowy shape and delicate details. Perfect for adding a little elegance to everyday outfits."
+item_texture = ExtResource("1_i4rg5")
+item_category = 4
+metadata/_custom_type_script = "uid://douidrhumyjry"

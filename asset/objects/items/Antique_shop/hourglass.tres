@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://8xcahx1kiun3"]
+
+[ext_resource type="Texture2D" uid="uid://demsc2bsuqxqh" path="res://asset/game/item/sand dune.png" id="1_2gwdq"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_lcjfe"]
+
+[resource]
+script = ExtResource("1_lcjfe")
+item_name = "Hourglass"
+item_description = "No batteries, no Wi-Fi, no notifications, just pure old-school technology. Its elegant design makes waiting look sophisticated, only look tho."
+item_texture = ExtResource("1_2gwdq")
+item_category = 0
+metadata/_custom_type_script = "uid://douidrhumyjry"

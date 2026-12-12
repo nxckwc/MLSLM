@@ -1,199 +1,120 @@
 [gd_scene format=3 uid="uid://bttu0wktelqbe"]
 
-[ext_resource type="Script" uid="uid://dycxnhksq5r4c" path="res://script/StoreFronts/player_store.gd" id="script"]
-[ext_resource type="Theme" uid="uid://cgarage5ale7h" path="res://asset/material/theme/garage_sale_theme.tres" id="theme"]
+[ext_resource type="Script" uid="uid://dycxnhksq5r4c" path="res://script/StoreFronts/player_store.gd" id="1_player_store"]
 
-[sub_resource type="StyleBoxEmpty" id="none"]
+[sub_resource type="StyleBoxFlat" id="shop_sign"]
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+bg_color = Color(0.19, 0.235, 0.195, 1)
+border_width_bottom = 3
+border_color = Color(0.67, 0.55, 0.34, 1)
 
-[sub_resource type="Shader" id="cardboard"]
-code = "shader_type canvas_item;
-varying vec2 px;
-void vertex() { px = VERTEX; }
-float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
-void fragment() {
-	vec3 c = vec3(0.71, 0.54, 0.34);
-	c *= 1.0 + 0.035 * sin(px.x * 0.5);
-	c += (hash(floor(px / 2.0)) - 0.5) * 0.07;
-	c += (hash(floor(px / vec2(14.0, 2.0))) - 0.5) * 0.05;
-	c *= 1.0 - 0.22 * length(UV - vec2(0.5));
-	COLOR = vec4(c, 1.0);
-}
-"
-
-[sub_resource type="ShaderMaterial" id="cardboard_mat"]
-shader = SubResource("cardboard")
-
-[sub_resource type="Shader" id="gingham"]
-code = "shader_type canvas_item;
-varying vec2 px;
-void vertex() { px = VERTEX; }
-float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
-void fragment() {
-	vec2 s = step(vec2(0.5), fract(px / 48.0));
-	vec3 c = mix(vec3(0.95, 0.91, 0.82), vec3(0.74, 0.23, 0.2), (s.x + s.y) * 0.42);
-	c += (hash(floor(px / 2.0)) - 0.5) * 0.04;
-	COLOR = vec4(c, 1.0);
-}
-"
-
-[sub_resource type="ShaderMaterial" id="gingham_mat"]
-shader = SubResource("gingham")
-
-[node name="PlayerStore" type="PanelContainer" unique_id=1290097808]
+[node name="PlayerStore" type="PanelContainer" unique_id=901260447]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("theme")
-theme_override_styles/panel = SubResource("none")
-script = ExtResource("script")
+script = ExtResource("1_player_store")
 
-[node name="Cardboard" type="ColorRect" parent="." unique_id=37703304]
-material = SubResource("cardboard_mat")
-layout_mode = 2
-mouse_filter = 2
-
-[node name="Margin" type="MarginContainer" parent="." unique_id=1568279830]
-layout_mode = 2
-theme_override_constants/margin_left = 28
-theme_override_constants/margin_top = 18
-theme_override_constants/margin_right = 28
-theme_override_constants/margin_bottom = 10
-
-[node name="Page" type="VBoxContainer" parent="Margin" unique_id=1451212193]
+[node name="Page" type="VBoxContainer" parent="." unique_id=1654094761]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Top" type="HBoxContainer" parent="Margin/Page" unique_id=2001412192]
+[node name="ShopSign" type="PanelContainer" parent="Page" unique_id=280330513]
 layout_mode = 2
-theme_override_constants/separation = 22
+theme_override_styles/panel = SubResource("shop_sign")
 
-[node name="OwnedTape" type="PanelContainer" parent="Margin/Page/Top" unique_id=110965605]
+[node name="Header" type="HBoxContainer" parent="Page/ShopSign" unique_id=796523546]
 layout_mode = 2
-theme_type_variation = &"Tape"
+theme_override_constants/separation = 14
 
-[node name="OwnedTitle" type="Label" parent="Margin/Page/Top/OwnedTape" unique_id=393438543]
-layout_mode = 2
-theme_type_variation = &"TapeText"
-text = "INVENTORY"
-
-[node name="OwnedHead" type="HBoxContainer" parent="Margin/Page/Top" unique_id=1071303648]
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="spacer" type="Control" parent="Margin/Page/Top" unique_id=551856452]
+[node name="StoreIdentity" type="VBoxContainer" parent="Page/ShopSign/Header" unique_id=1143370248]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="CashBox" type="PanelContainer" parent="Margin/Page/Top" unique_id=816060626]
-custom_minimum_size = Vector2(190, 0)
+[node name="SiteName" type="Label" parent="Page/ShopSign/Header/StoreIdentity" unique_id=1849299088]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.95, 0.87, 1)
+theme_override_font_sizes/font_size = 34
+text = "Your Store"
+
+[node name="Trade" type="Label" parent="Page/ShopSign/Header/StoreIdentity" unique_id=592148456]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.87, 0.81, 0.67, 1)
+text = "Your goods, your prices"
+
+[node name="Wallet" type="VBoxContainer" parent="Page/ShopSign/Header" unique_id=1353710298]
 layout_mode = 2
 size_flags_vertical = 4
-theme_type_variation = &"CashBox"
+theme_override_constants/separation = 0
 
-[node name="Wallet" type="VBoxContainer" parent="Margin/Page/Top/CashBox" unique_id=796044282]
+[node name="Caption" type="Label" parent="Page/ShopSign/Header/Wallet" unique_id=332198707]
 layout_mode = 2
-theme_override_constants/separation = -4
+theme_override_colors/font_color = Color(0.87, 0.81, 0.67, 1)
+theme_override_font_sizes/font_size = 14
+text = "Balance"
+horizontal_alignment = 2
 
-[node name="Caption" type="Label" parent="Margin/Page/Top/CashBox/Wallet" unique_id=1906143371]
+[node name="BalanceLabel" type="Label" parent="Page/ShopSign/Header/Wallet" unique_id=1809288257]
 layout_mode = 2
-theme_type_variation = &"CashCaption"
-text = "CASH BOX"
-horizontal_alignment = 1
-
-[node name="BalanceLabel" type="Label" parent="Margin/Page/Top/CashBox/Wallet" unique_id=1608924344]
-layout_mode = 2
-theme_type_variation = &"CashAmount"
+theme_override_colors/font_color = Color(0.98, 0.95, 0.87, 1)
+theme_override_font_sizes/font_size = 28
 text = "$0.00"
-horizontal_alignment = 1
+horizontal_alignment = 2
 
-[node name="InventoryScroll" type="ScrollContainer" parent="Margin/Page" unique_id=1450001219]
+[node name="InventoryScroll" type="ScrollContainer" parent="Page" unique_id=1222585921]
 layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
 
-[node name="Sections" type="VBoxContainer" parent="Margin/Page/InventoryScroll" unique_id=1689919732]
+[node name="Sections" type="VBoxContainer" parent="Page/InventoryScroll" unique_id=51663259]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 18
+theme_override_constants/separation = 20
 
-[node name="OwnedSection" type="VBoxContainer" parent="Margin/Page/InventoryScroll/Sections" unique_id=707293011]
-custom_minimum_size = Vector2(0, 200)
+[node name="OwnedSection" type="VBoxContainer" parent="Page/InventoryScroll/Sections" unique_id=373709355]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="OwnedEmptyLabel" type="Label" parent="Margin/Page/InventoryScroll/Sections/OwnedSection" unique_id=808108128]
-custom_minimum_size = Vector2(0, 90)
+[node name="OwnedTitle" type="Label" parent="Page/InventoryScroll/Sections/OwnedSection" unique_id=1718083086]
 layout_mode = 2
-size_flags_vertical = 6
-theme_type_variation = &"TapeText"
-text = "go buy some junk!"
+theme_override_font_sizes/font_size = 26
+text = "Items you own"
+
+[node name="OwnedHint" type="Label" parent="Page/InventoryScroll/Sections/OwnedSection" unique_id=1636122807]
+layout_mode = 2
+text = "Choose a price to list one item. Base is the amount you paid."
+
+[node name="OwnedEmptyLabel" type="Label" parent="Page/InventoryScroll/Sections/OwnedSection" unique_id=1537418428]
+layout_mode = 2
+text = "Buy items from a store and they will appear here."
 horizontal_alignment = 1
-vertical_alignment = 1
 
-[node name="OwnedMargin" type="MarginContainer" parent="Margin/Page/InventoryScroll/Sections/OwnedSection" unique_id=1076143745]
+[node name="OwnedGrid" type="GridContainer" parent="Page/InventoryScroll/Sections/OwnedSection" unique_id=201590442]
 layout_mode = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 18
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 10
+theme_override_constants/h_separation = 18
+theme_override_constants/v_separation = 18
+columns = 4
 
-[node name="OwnedGrid" type="GridContainer" parent="Margin/Page/InventoryScroll/Sections/OwnedSection/OwnedMargin" unique_id=2134895905]
-layout_mode = 2
-theme_override_constants/h_separation = 22
-theme_override_constants/v_separation = 32
-columns = 5
-
-[node name="Table" type="PanelContainer" parent="Margin/Page/InventoryScroll/Sections" unique_id=911519303]
-layout_mode = 2
-
-[node name="Cloth" type="ColorRect" parent="Margin/Page/InventoryScroll/Sections/Table" unique_id=365935052]
-material = SubResource("gingham_mat")
-layout_mode = 2
-mouse_filter = 2
-
-[node name="TableMargin" type="MarginContainer" parent="Margin/Page/InventoryScroll/Sections/Table" unique_id=1697935192]
-layout_mode = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 14
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 14
-
-[node name="ListedSection" type="VBoxContainer" parent="Margin/Page/InventoryScroll/Sections/Table/TableMargin" unique_id=646508672]
+[node name="ListedSection" type="VBoxContainer" parent="Page/InventoryScroll/Sections" unique_id=1416529322]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="ListedHead" type="HBoxContainer" parent="Margin/Page/InventoryScroll/Sections/Table/TableMargin/ListedSection" unique_id=276273533]
+[node name="ListedTitle" type="Label" parent="Page/InventoryScroll/Sections/ListedSection" unique_id=1360225308]
 layout_mode = 2
-theme_override_constants/separation = 16
+theme_override_font_sizes/font_size = 26
+text = "Listed for sale"
 
-[node name="ListedTape" type="PanelContainer" parent="Margin/Page/InventoryScroll/Sections/Table/TableMargin/ListedSection/ListedHead" unique_id=104210588]
+[node name="ListedEmptyLabel" type="Label" parent="Page/InventoryScroll/Sections/ListedSection" unique_id=882397288]
 layout_mode = 2
-theme_type_variation = &"Tape"
-
-[node name="ListedTitle" type="Label" parent="Margin/Page/InventoryScroll/Sections/Table/TableMargin/ListedSection/ListedHead/ListedTape" unique_id=436429751]
-layout_mode = 2
-theme_type_variation = &"TapeText"
-text = "OUT ON THE TABLE"
-
-[node name="ListedEmptyLabel" type="Label" parent="Margin/Page/InventoryScroll/Sections/Table/TableMargin/ListedSection" unique_id=903706830]
-custom_minimum_size = Vector2(0, 90)
-layout_mode = 2
-theme_type_variation = &"TapeText"
-text = "put something out!"
+text = "You have no active listings."
 horizontal_alignment = 1
-vertical_alignment = 1
 
-[node name="ListedMargin" type="MarginContainer" parent="Margin/Page/InventoryScroll/Sections/Table/TableMargin/ListedSection" unique_id=1691688264]
+[node name="ListedGrid" type="GridContainer" parent="Page/InventoryScroll/Sections/ListedSection" unique_id=1320956296]
 layout_mode = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 18
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 10
-
-[node name="ListedGrid" type="GridContainer" parent="Margin/Page/InventoryScroll/Sections/Table/TableMargin/ListedSection/ListedMargin" unique_id=4670626]
-layout_mode = 2
-theme_override_constants/h_separation = 22
-theme_override_constants/v_separation = 32
-columns = 5
+theme_override_constants/h_separation = 18
+theme_override_constants/v_separation = 18
+columns = 4

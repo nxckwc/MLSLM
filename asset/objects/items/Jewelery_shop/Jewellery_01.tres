@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://c13pqdfmo6djs"]
+
+[ext_resource type="Texture2D" uid="uid://byj7ugn14fv0y" path="res://asset/game/item/image.png" id="1_p2sa5"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="2_pxagj"]
+
+[resource]
+script = ExtResource("2_pxagj")
+item_name = "Turquoise Signet Ring"
+item_description = "A warm gold band set with a smooth turquoise cabochon that screams old-school charm."
+item_texture = ExtResource("1_p2sa5")
+item_category = 10
+metadata/_custom_type_script = "uid://douidrhumyjry"

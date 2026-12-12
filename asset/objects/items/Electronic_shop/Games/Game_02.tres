@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://dmwjstno0nw3r"]
+
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_0hvyd"]
+[ext_resource type="Texture2D" uid="uid://cfqb8l3ptxoob" path="res://asset/game/item/gamebox-2.png" id="1_g67xq"]
+
+[resource]
+script = ExtResource("1_0hvyd")
+item_name = "BoxBoy: Mush"
+item_description = "Bounce across toxic bogs and outsmart grumpy spore-lords in a brisk side-scrolling platformer."
+item_texture = ExtResource("1_g67xq")
+item_category = 3
+metadata/_custom_type_script = "uid://douidrhumyjry"

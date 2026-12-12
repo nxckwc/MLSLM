@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://c0n8lh4mojmm1"]
+
+[ext_resource type="Texture2D" uid="uid://beidta43kkj72" path="res://asset/game/item/antique-clock.png" id="1_01lxp"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="2_158ob"]
+
+[resource]
+script = ExtResource("2_158ob")
+item_name = "Antique Clock"
+item_description = "Older than your grandparents' excuses for being late. Nobody knows if it still works, if it's been wound up, or if it's just there to look expensive."
+item_texture = ExtResource("1_01lxp")
+item_category = 0
+metadata/_custom_type_script = "uid://douidrhumyjry"

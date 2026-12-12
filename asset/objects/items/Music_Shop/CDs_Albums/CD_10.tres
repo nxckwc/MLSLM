@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://hgeokwpnvo76"]
+
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_lildx"]
+[ext_resource type="Texture2D" uid="uid://nou5j5ph7rh2" path="res://asset/game/item/CD_10.png" id="1_nd3w0"]
+
+[resource]
+script = ExtResource("1_lildx")
+item_name = "Under the Sky (CD)"
+item_description = "Atmospheric post rock and acoustic ballads inspired by stargazing in the woods."
+item_texture = ExtResource("1_nd3w0")
+item_category = 9
+metadata/_custom_type_script = "uid://douidrhumyjry"

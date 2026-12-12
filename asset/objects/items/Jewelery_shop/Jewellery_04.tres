@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://ber2x6m2bm3o3"]
+
+[ext_resource type="Texture2D" uid="uid://ca8uj1s2d6yo" path="res://asset/game/item/Jewellery_3.png" id="1_b4nvi"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_pnhef"]
+
+[resource]
+script = ExtResource("1_pnhef")
+item_name = "Moonlit Sphere Earrings"
+item_description = "Chunky silver-mounted drops with dusty teal-and-indigo orbs that look like tiny planets."
+item_texture = ExtResource("1_b4nvi")
+item_category = 10
+metadata/_custom_type_script = "uid://douidrhumyjry"

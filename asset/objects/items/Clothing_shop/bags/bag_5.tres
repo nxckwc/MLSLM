@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://c12xp5af8m0nm"]
+
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_afrpr"]
+[ext_resource type="Texture2D" uid="uid://b3uxa4evaj7up" path="res://asset/game/item/Bag_05.png" id="1_btsgv"]
+
+[resource]
+script = ExtResource("1_afrpr")
+item_name = "Smiley Bag"
+item_description = "A cute mint green handbag with an adorable doggy face. It's gonna be the happiest accessory in your collection."
+item_texture = ExtResource("1_btsgv")
+item_category = 4
+metadata/_custom_type_script = "uid://douidrhumyjry"

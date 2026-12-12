@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://yw38foro0x8f"]
+
+[ext_resource type="Texture2D" uid="uid://csx66r8xkn4ne" path="res://asset/game/item/Jewellery_4.png" id="1_x6m25"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="2_hewv2"]
+
+[resource]
+script = ExtResource("2_hewv2")
+item_name = "Teardrop Amber Charm"
+item_description = "A golden-orange teardrop pendant wrapped in golden wire, glowing like trapped sunlight."
+item_texture = ExtResource("1_x6m25")
+item_category = 10
+metadata/_custom_type_script = "uid://douidrhumyjry"

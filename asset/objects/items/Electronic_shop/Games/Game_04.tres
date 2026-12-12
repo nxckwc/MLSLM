@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://dm2i5728lae2v"]
+
+[ext_resource type="Texture2D" uid="uid://et0l4pqshonv" path="res://asset/game/item/Taken-game.png" id="1_3o8oo"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_fjjta"]
+
+[resource]
+script = ExtResource("1_fjjta")
+item_name = "Taken"
+item_description = "Street-level brawler where you clear rooftop warehouses with two-hit combos and questionable dodge rolls."
+item_texture = ExtResource("1_3o8oo")
+item_category = 3
+metadata/_custom_type_script = "uid://douidrhumyjry"

@@ -7,7 +7,7 @@
 ### Mini quotas
 - The game manager rolls periodic balance targets and independent mini-quota tasks from its `MiniQuotaSettings` resource. Configure the main target and period, mini-task spawn interval, payment amount, and payment deadline ranges on the `GameManager` node.
 - Mini tasks appear after a random delay. Pay the displayed amount before its deadline; insufficient funds leave the task active, while an unpaid deadline ends the game.
-- The desk tablet shows the game clock, current cash versus the balance quota, active mini task and pay button, plus a countdown progress bar. Clicking the tablet focuses it; press Escape to return.
+- The desk iPad shows the remaining balance due in the center and the game clock at the top right. While a mini quota is active, it replaces the due amount with a deadline progress bar and an Instant Pay button showing the required amount.
 
 ### Active price modifiers
 - Marketplace listings calculate their price through `GameManagerScene.get_market_manager().get_price()`. The manager starts with the item's base value and quality, then calls `apply(item, current_price)` on every active modifier whose category matches the item (or is `Item.ItemCategory.ALL`).
