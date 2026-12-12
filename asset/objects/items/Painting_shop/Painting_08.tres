@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://c1iqjg3bbuone"]
+
+[ext_resource type="Texture2D" uid="uid://72xjb8rg03mp" path="res://asset/game/item/Painting_8.png" id="1_i3pe3"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_wchf6"]
+
+[resource]
+script = ExtResource("1_wchf6")
+item_name = "The Son of Apple"
+item_description = "A dapper gent in a bowler hat whose face is completely blocked by a crisp green apple."
+item_texture = ExtResource("1_i3pe3")
+item_category = 8
+metadata/_custom_type_script = "uid://douidrhumyjry"

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://ca0sc845jq1bg"]
+
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_75xm5"]
+[ext_resource type="Texture2D" uid="uid://bsyk32t3bssru" path="res://asset/game/item/Jewellery_6.png" id="1_hx7ww"]
+
+[resource]
+script = ExtResource("1_75xm5")
+item_name = "Beaded Bracelet"
+item_description = "A stretchy strand of smooth, muted beads easy to stack or wear solo."
+item_texture = ExtResource("1_hx7ww")
+item_category = 10
+metadata/_custom_type_script = "uid://douidrhumyjry"

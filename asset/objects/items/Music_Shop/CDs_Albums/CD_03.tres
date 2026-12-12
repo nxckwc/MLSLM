@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://duecv5f0tjlb6"]
+
+[ext_resource type="Texture2D" uid="uid://cowyoao3xwv4x" path="res://asset/game/item/CD_3.png" id="1_6o2k7"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_jvuc0"]
+
+[resource]
+script = ExtResource("1_jvuc0")
+item_name = "Elysium (CD)"
+item_description = "Hypnotic psychedelic synths and swirling melodies best spun on a slow afternoon."
+item_texture = ExtResource("1_6o2k7")
+item_category = 9
+metadata/_custom_type_script = "uid://douidrhumyjry"

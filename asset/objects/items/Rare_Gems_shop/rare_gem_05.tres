@@ -1,7 +1,12 @@
-[gd_resource type="Resource" script_class="Item" format=3 uid="uid://c13pqdfmo6djs"]
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://dadscy0q312at"]
 
-[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_47wg7"]
+[ext_resource type="Texture2D" uid="uid://cv7ty7qt086kd" path="res://asset/game/item/treasure chest.png" id="1_8gl3j"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_v1y8y"]
 
 [resource]
-script = ExtResource("1_47wg7")
+script = ExtResource("1_v1y8y")
+item_name = "Treasure Chest"
+item_description = "A heavy, brass-bound oak chest overflowing with rare, glittering gems, a collector's jackpot in one box."
+item_texture = ExtResource("1_8gl3j")
+item_category = 2
 metadata/_custom_type_script = "uid://douidrhumyjry"

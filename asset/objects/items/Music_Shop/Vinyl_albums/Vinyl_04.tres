@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://danqc5ttv5f5l"]
+
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_fcfla"]
+[ext_resource type="Texture2D" uid="uid://bmcl0wbn2tgfj" path="res://asset/game/item/Album_4.png" id="1_ocrq2"]
+
+[resource]
+script = ExtResource("1_fcfla")
+item_name = "My Place (Vinyl)"
+item_description = "Breezy indie folk acoustic tunes inspired by quiet parks and sunlit mornings."
+item_texture = ExtResource("1_ocrq2")
+item_category = 9
+metadata/_custom_type_script = "uid://douidrhumyjry"

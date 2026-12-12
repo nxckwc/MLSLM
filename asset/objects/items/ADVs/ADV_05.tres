@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://co1gjcwv5unu"]
+
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_b72fo"]
+[ext_resource type="Texture2D" uid="uid://b1me2g40rap5t" path="res://asset/game/ads/Popup_5.png" id="1_e0yqb"]
+
+[resource]
+script = ExtResource("1_b72fo")
+item_texture = ExtResource("1_e0yqb")
+item_category = 6
+metadata/_custom_type_script = "uid://douidrhumyjry"
