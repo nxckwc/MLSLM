@@ -93,6 +93,7 @@ tab_1/title = "Morrow & Finch"
 tab_1/icon = ExtResource("1_03vhr")
 tab_2/title = "Mega Dealz"
 tab_2/icon = ExtResource("2_n605t")
+tab_3/title = "Tune House"
 tab_3/icon = ExtResource("4_yq0yh")
 tab_4/title = "THE GAME"
 tab_4/icon = ExtResource("5_gdnx3")
