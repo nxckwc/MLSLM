@@ -293,7 +293,6 @@ mouse_filter = 2
 [node name="TabGroup" parent="PageViewport/Browser" unique_id=1220959891 instance=ExtResource("3_tabs")]
 layout_mode = 1
 anchors_preset = 15
-blackout_scene = null
 
 [node name="AdLayer" type="Control" parent="PageViewport/Browser" unique_id=1730729588]
 layout_mode = 1

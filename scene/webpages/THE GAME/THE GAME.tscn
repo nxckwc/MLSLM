@@ -76,6 +76,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_kuo3s")
+site_id = &"theGame"
 metadata/_custom_type_script = "uid://gu1jwnxkxfj0"
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=82599868]

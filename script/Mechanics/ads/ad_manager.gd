@@ -25,7 +25,9 @@ const DEFAULT_AD_SCENE := "res://scene/Mechanics/ads/ad_popup.tscn"
 ## Seconds between spawns at the start of the game.
 @export var interval_start: float = 12.0
 ## Seconds between spawns at the end of the game.
-@export var interval_end: float = 3.0
+@export var interval_end: float = 4.0
+## Higher values delay tougher ad patterns and faster spawns. 1 gives linear scaling.
+@export_range(1.0, 3.0, 0.1) var difficulty_exponent: float = 1.4
 ## Random +/- fraction applied to every interval so it isn't predictable.
 @export_range(0.0, 0.9) var interval_jitter: float = 0.35
 ## Delay between ads inside one burst (so they pop in one after another).
@@ -69,7 +71,7 @@ const DEFAULT_AD_SCENE := "res://scene/Mechanics/ads/ad_popup.tscn"
 @export_range(0.0, 1.0) var delayed_close_chance_end: float = 0.5
 
 var running := true
-var _elapsed := 0.0
+var _game_manager: GameManager
 var _countdown := 0.0
 
 
@@ -78,6 +80,8 @@ func _ready() -> void:
 	randomize()
 	if ad_scene == null:
 		ad_scene = load(DEFAULT_AD_SCENE) as PackedScene
+	if get_tree().current_scene != null:
+		_game_manager = get_tree().current_scene.get_node_or_null("GameManager") as GameManager
 	_countdown = first_ad_delay
 	if _valid_ads().is_empty():
 		push_warning("AdManager: ad_pool is empty, no ads will spawn. Add AdData elements in the inspector.")
@@ -88,7 +92,6 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if not running:
 		return
-	_elapsed += delta
 	if spawn_rate_scale <= 0.0:
 		return  # ads are off: the countdown pauses until the scale goes back up
 	_countdown -= delta
@@ -110,9 +113,11 @@ func set_spawn_rate_scale(value: float) -> void:
 		_countdown = minf(_countdown, _next_interval())
 
 
-## 0.0 at the start of the game, 1.0 at the end.
+## Ad difficulty from 0 to 1, eased in over the round.
 func progress() -> float:
-	return clampf(_elapsed / maxf(GameManagerScene.game_duration, 1.0), 0.0, 1.0)
+	if _game_manager == null:
+		return 0.0
+	return pow(_game_manager.get_game_progress(), difficulty_exponent)
 
 
 func clear_all() -> void:
