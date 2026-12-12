@@ -1,7 +1,19 @@
 class_name Item
 extends Resource
 
-enum ItemCategory { ANTIQUE, COLLECTIBLES, RARE_GEMS, ELECTRONICS, CLOTHING, ALL }
+enum ItemCategory { 
+	ANTIQUE, 
+	COLLECTIBLES, 
+	RARE_GEMS, 
+	ELECTRONICS, 
+	CLOTHING, 
+	ALL,
+	ADVERTISEMENTS,
+	MISC,
+	PAINTINGS,
+	MUSIC,
+	JEWELLERY
+}
 enum ItemQuality { MINT, GOOD, FAIR, POOR }
 
 const QUALITY_MULT := {
