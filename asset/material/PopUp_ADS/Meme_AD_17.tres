@@ -10,4 +10,6 @@ headline = "YOUR PC HAS 69420 VIRUSES!!!"
 blurb = "OH NO! Your computer is infected with 69,420 viruses, 11 skeletons and one very angry hamster. Download our legitimate antivirus now! (Ignore all warnings from your actual antivirus)."
 bg = Color(1, 0.089999974, 0.089999974, 1)
 accent = Color(0, 0.59151435, 0.46362275, 1)
+spawn_weight = 0.1
+bait_spawn_count = 18
 metadata/_custom_type_script = "uid://cauctoh7qglyw"

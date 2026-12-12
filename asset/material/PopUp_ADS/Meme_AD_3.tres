@@ -10,4 +10,6 @@ headline = "BANKS HATE THIS ONE SIMPLE TRICK!!!"
 blurb = "We discovered a secret method to generate unlimited money! Step 1: Give us $500. Step 2: Wait. Step 3: Keep waiting. Step 4: Congratulations! You've been financially educated."
 bg = Color(0.03999996, 0.48, 0, 1)
 accent = Color(0.67, 0.3930667, 0.13399999, 1)
+outcome = 3
+scam_max = 560
 metadata/_custom_type_script = "uid://cauctoh7qglyw"

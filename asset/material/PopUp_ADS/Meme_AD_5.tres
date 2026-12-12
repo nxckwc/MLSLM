@@ -10,4 +10,5 @@ headline = "BEAUTIFUL WOMEN ARE WAITING IN YOUR AREA!"
 blurb = "Jessica, 24, is only 0.3 miles away and REALLY wants to talk to you! Click NOW before she disappears! No registration required! (Actually, registration required.)"
 bg = Color(0.6361798, 0.7329588, 1, 1)
 accent = Color(0.5268802, 0.029600017, 0.74, 1)
+bait_spawn_count = 8
 metadata/_custom_type_script = "uid://cauctoh7qglyw"

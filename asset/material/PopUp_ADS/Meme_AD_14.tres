@@ -10,4 +10,5 @@ headline = "EVERYTHING IS UNDER CONTROL. PROBABLY."
 blurb = "Market crash? Debt collectors? 11 open tabs? Don't panic! Just sit back, drink your coffee and pretend nothing is happening. Get our premium denial package today!!"
 bg = Color(0, 0, 0, 1)
 accent = Color(0.78085333, 6.622791e-05, 0.61779505, 1)
+bait_spawn_count = 6
 metadata/_custom_type_script = "uid://cauctoh7qglyw"

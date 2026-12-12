@@ -10,4 +10,7 @@ headline = "YOUR BANK ACCOUNT IS NOT SIGMA ENOUGH."
 blurb = "Tired of being broke? Become an ALPHA INVESTOR today! Rizz up your portfolio, mog the competition and secure that generational wealth. Ohio residents get 7% extra aura. SIGMA APPROVED."
 bg = Color(0.8, 0.26986668, 0.23200002, 1)
 accent = Color(1, 0.91999996, 0.04000002, 1)
+outcome = 1
+money_min = 4
+money_max = 347
 metadata/_custom_type_script = "uid://cauctoh7qglyw"
