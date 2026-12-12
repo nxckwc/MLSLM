@@ -25,7 +25,9 @@ const DEFAULT_AD_SCENE := "res://scene/Mechanics/ads/ad_popup.tscn"
 ## Seconds between spawns at the start of the game.
 @export var interval_start: float = 12.0
 ## Seconds between spawns at the end of the game.
-@export var interval_end: float = 3.0
+@export var interval_end: float = 4.0
+## Higher values delay tougher ad patterns and faster spawns. 1 gives linear scaling.
+@export_range(1.0, 3.0, 0.1) var difficulty_exponent: float = 1.4
 ## Random +/- fraction applied to every interval so it isn't predictable.
 @export_range(0.0, 0.9) var interval_jitter: float = 0.35
 ## Delay between ads inside one burst (so they pop in one after another).
@@ -111,9 +113,11 @@ func set_spawn_rate_scale(value: float) -> void:
 		_countdown = minf(_countdown, _next_interval())
 
 
-## 0.0 at the start of the game, 1.0 at the end.
+## Ad difficulty from 0 to 1, eased in over the round.
 func progress() -> float:
-	return _game_manager.get_game_progress() if _game_manager != null else 0.0
+	if _game_manager == null:
+		return 0.0
+	return pow(_game_manager.get_game_progress(), difficulty_exponent)
 
 
 func clear_all() -> void:
