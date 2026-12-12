@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://wfr36amn4fb3" path="res://scene/webpages/Tune House/Tune House.tscn" id="8_guayb"]
 [ext_resource type="PackedScene" uid="uid://b70yw2effpwbv" path="res://scene/webpages/blackout/site_blackout.tscn" id="8_hke3p"]
 [ext_resource type="PackedScene" uid="uid://csh1fkorfnprn" path="res://scene/webpages/THE GAME/THE GAME.tscn" id="9_fq0v7"]
+[ext_resource type="PackedScene" uid="uid://bttu0wktelqbe" path="res://scene/webpages/Player/PlayerStore.tscn" id="9_hke3p"]
 [ext_resource type="PackedScene" uid="uid://bxjmi1drmuhuc" path="res://scene/webpages/Tune House/listing_card_tune_house.tscn" id="10_85vho"]
 [ext_resource type="PackedScene" uid="uid://itj0fkxdtc64" path="res://scene/webpages/THE GAME/listing_card_the_game.tscn" id="11_ptj2j"]
 [ext_resource type="PackedScene" uid="uid://c016yqgc7m3qd" path="res://scene/webpages/Hello Style/HelloStyle.tscn" id="13_f85d0"]
@@ -104,7 +105,7 @@ layout_mode = 2
 metadata/_tab_index = 0
 metadata/_tab_name = "Your Store"
 
-[node name="Your Store" parent="TabBar3" unique_id=1464533599 instance=ExtResource("5_player_store")]
+[node name="PlayerStore" parent="TabBar3" unique_id=1290097808 instance=ExtResource("9_hke3p")]
 layout_mode = 1
 
 [node name="TabBar" type="TabBar" parent="." unique_id=432482786]
