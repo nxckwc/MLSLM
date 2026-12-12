@@ -1,0 +1,227 @@
+[gd_scene format=3 uid="uid://cx872arobkktb"]
+
+[ext_resource type="Script" uid="uid://4takbv4f14m1" path="res://script/gameLoop/game_hud.gd" id="1_hud"]
+[ext_resource type="Texture2D" uid="uid://tvcbxfonxc50" path="res://asset/game/Backgrounds/IPadBackground.png" id="2_background"]
+
+[sub_resource type="StyleBoxFlat" id="SurfaceCard"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+bg_color = Color(0.8625036, 0.9036963, 0.8987214, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.07, 0.07, 0.07, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 12
+shadow_offset = Vector2(8, 10)
+
+[sub_resource type="StyleBoxFlat" id="ProgressBackground"]
+bg_color = Color(0.07, 0.07, 0.07, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id="ProgressFill"]
+bg_color = Color(0.8, 0.05, 0.05, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id="InstantPayNormal"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.8, 0.05, 0.05, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.07, 0.07, 0.07, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 10
+shadow_offset = Vector2(0, 8)
+
+[sub_resource type="StyleBoxFlat" id="InstantPayPressed"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.65, 0.03, 0.03, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.07, 0.07, 0.07, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="InstantPayHover"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(1, 0.5, 0, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.07, 0.07, 0.07, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 10
+shadow_offset = Vector2(0, 8)
+
+[sub_resource type="StyleBoxFlat" id="InstantPayDisabled"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.78, 0.7, 0.43, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.07, 0.07, 0.07, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxEmpty" id="EmptyFocus"]
+
+[node name="IPadHUD" type="Control" unique_id=1314456012]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hud")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1854415172]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_background")
+
+[node name="ScreenContent" type="Control" parent="." unique_id=191798908]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 52.0
+offset_top = 52.0
+offset_right = -52.0
+offset_bottom = -52.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ClockLabel" type="Label" parent="ScreenContent" unique_id=414099193]
+layout_mode = 0
+offset_left = 924.0
+offset_top = 36.0
+offset_right = 1091.0
+offset_bottom = 124.0
+theme_override_colors/font_color = Color(0.21, 0.16, 0.36, 1)
+theme_override_font_sizes/font_size = 64
+text = "12:00"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="DueAmountPanel" type="PanelContainer" parent="ScreenContent" unique_id=2071206811]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -130.0
+offset_right = 280.0
+offset_bottom = 130.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("SurfaceCard")
+
+[node name="DueContent" type="VBoxContainer" parent="ScreenContent/DueAmountPanel" unique_id=881316761]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="DueLabel" type="Label" parent="ScreenContent/DueAmountPanel/DueContent" unique_id=237752457]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 48
+text = "DUE AMOUNT"
+horizontal_alignment = 1
+
+[node name="DueAmountLabel" type="Label" parent="ScreenContent/DueAmountPanel/DueContent" unique_id=1467683502]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.11, 0.1, 0.13, 1)
+theme_override_font_sizes/font_size = 72
+text = "$0"
+horizontal_alignment = 1
+
+[node name="MiniQuotaPanel" type="PanelContainer" parent="ScreenContent" unique_id=349858448]
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -145.0
+offset_right = 320.0
+offset_bottom = 145.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("SurfaceCard")
+
+[node name="MiniQuotaContent" type="VBoxContainer" parent="ScreenContent/MiniQuotaPanel" unique_id=349858449]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="DeadlineProgress" type="ProgressBar" parent="ScreenContent/MiniQuotaPanel/MiniQuotaContent" unique_id=199977687]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+theme_override_styles/background = SubResource("ProgressBackground")
+theme_override_styles/fill = SubResource("ProgressFill")
+show_percentage = false
+
+[node name="InstantPayButton" type="Button" parent="ScreenContent/MiniQuotaPanel/MiniQuotaContent" unique_id=1816537521]
+custom_minimum_size = Vector2(0, 180)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0.42, 0.4, 0.45, 1)
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("InstantPayNormal")
+theme_override_styles/pressed = SubResource("InstantPayPressed")
+theme_override_styles/hover = SubResource("InstantPayHover")
+theme_override_styles/disabled = SubResource("InstantPayDisabled")
+theme_override_styles/focus = SubResource("EmptyFocus")
+text = "INSTANT PAY
+$0"

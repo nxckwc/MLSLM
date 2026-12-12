@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://560wgsr1ni80" path="res://asset/game/Backgrounds/pc_coloured.png" id="2_e4o10"]
 [ext_resource type="Script" uid="uid://de3aibux7dvox" path="res://script/desk.gd" id="2_script"]
 [ext_resource type="Texture2D" uid="uid://ckh641ui485ow" path="res://asset/game/Backgrounds/backgroundSheet.png" id="3_et061"]
+[ext_resource type="PackedScene" uid="uid://cx872arobkktb" path="res://scene/UI/IPadHUD.tscn" id="3_gb4hd"]
 [ext_resource type="PackedScene" uid="uid://b185r2agmt6uo" path="res://scene/UI/PhoneHUD.tscn" id="3_qdvsa"]
 [ext_resource type="PackedScene" uid="uid://dum1l445faq0r" path="res://scene/Room/TabGroup.tscn" id="3_tabs"]
 [ext_resource type="Script" uid="uid://bvcesssjar8wd" path="res://script/Mechanics/ads/ad_manager.gd" id="4_ads"]
@@ -35,7 +36,6 @@
 [ext_resource type="Resource" uid="uid://soxx3dwj3juu" path="res://asset/material/PopUp_ADS/Meme_AD_15.tres" id="30_mqohx"]
 [ext_resource type="Resource" uid="uid://dyssqh5kc7pji" path="res://asset/material/PopUp_ADS/Meme_AD_16.tres" id="31_r580i"]
 [ext_resource type="Resource" uid="uid://o746kfut4iw3" path="res://asset/material/PopUp_ADS/Meme_AD_17.tres" id="32_2dylt"]
-[ext_resource type="PackedScene" uid="uid://dxmsphainufbh" path="res://scene/UI/GameHUD.tscn" id="33_hud"]
 [ext_resource type="PackedScene" uid="uid://c6jco6gr2bkx" path="res://scene/Room/NewsAnchor.tscn" id="34_news_anchor"]
 [ext_resource type="Texture2D" uid="uid://djhpoeeya5nmg" path="res://asset/game/ads/FREE ROBUX!!!!!!.png" id="37_8r16e"]
 [ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="38_m5pil"]
@@ -219,6 +219,19 @@ mouse_filter = 2
 texture = ExtResource("2_e4o10")
 expand_mode = 1
 
+[node name="GameHUD" parent="Room/Artwork" unique_id=1314456012 instance=ExtResource("3_gb4hd")]
+z_index = -1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.15546873
+anchor_top = 0.48194444
+anchor_right = 1.1773437
+anchor_bottom = 1.5097222
+grow_horizontal = 1
+grow_vertical = 1
+scale = Vector2(0.175, 0.175)
+offset_transform_visual_only = false
+
 [node name="PhoneHud" parent="Room/Artwork" unique_id=1493368571 instance=ExtResource("3_qdvsa")]
 z_index = -1
 layout_mode = 0
@@ -259,43 +272,9 @@ offset_right = 1026.0
 offset_bottom = 469.0
 
 [node name="OpenSite" type="Control" parent="." unique_id=1270807160]
-visible = false
 anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-
-[node name="TabletViewportContainer" type="SubViewportContainer" parent="." unique_id=1586409761]
-z_index = -1
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.1766
-anchor_top = 0.5014
-anchor_right = 0.3235
-anchor_bottom = 0.6586
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 0
-stretch = true
-
-[node name="TabletViewport" type="SubViewport" parent="TabletViewportContainer" unique_id=2042286596]
-disable_3d = true
-transparent_bg = true
-handle_input_locally = false
-size = Vector2i(188, 113)
-render_target_update_mode = 4
-
-[node name="QuotaTabletScreen" type="Control" parent="TabletViewportContainer/TabletViewport" unique_id=744679916]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="GameHUD" parent="TabletViewportContainer/TabletViewport/QuotaTabletScreen" unique_id=893877458 instance=ExtResource("33_hud")]
-z_index = 10
-layout_mode = 1
 
 [node name="PageViewport" type="SubViewport" parent="." unique_id=273215385]
 disable_3d = true
@@ -313,6 +292,8 @@ mouse_filter = 2
 
 [node name="TabGroup" parent="PageViewport/Browser" unique_id=1220959891 instance=ExtResource("3_tabs")]
 layout_mode = 1
+anchors_preset = 15
+blackout_scene = null
 
 [node name="AdLayer" type="Control" parent="PageViewport/Browser" unique_id=1730729588]
 layout_mode = 1

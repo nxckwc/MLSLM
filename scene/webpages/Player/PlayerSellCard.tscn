@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dbwnb4e60jc1h"]
+
+[ext_resource type="Script" uid="uid://nnaadmofsi6a" path="res://script/StoreFronts/listing_card.gd" id="1_pbk5s"]
+
+[node name="PlayerSellCard" type="PanelContainer" unique_id=862052959]
+script = ExtResource("1_pbk5s")
+metadata/_custom_type_script = "uid://nnaadmofsi6a"
