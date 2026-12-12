@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://d31jvu5rfkry"]
+
+[ext_resource type="Texture2D" uid="uid://cbq6futispx3t" path="res://asset/game/item/Plant.png" id="1_bm0x3"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_ouxle"]
+
+[resource]
+script = ExtResource("1_ouxle")
+item_name = "Potted Boston Fern"
+item_description = "A lush, leafy green fern in a classic tan pot, low maintenance greenery to brighten up a dull corner."
+item_texture = ExtResource("1_bm0x3")
+item_category = 7
+metadata/_custom_type_script = "uid://douidrhumyjry"

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://dspwspo7tvk6u"]
+
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_1sm7r"]
+[ext_resource type="Texture2D" uid="uid://ykvjl11jutcy" path="res://asset/game/item/Painting_9.png" id="1_06147"]
+
+[resource]
+script = ExtResource("1_1sm7r")
+item_name = "Moaning Lisa"
+item_description = "A tiny Renaissance portrait with a famously smug smirk that follows you across the room."
+item_texture = ExtResource("1_06147")
+item_category = 8
+metadata/_custom_type_script = "uid://douidrhumyjry"

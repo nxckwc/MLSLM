@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://b2w8lnb0m2ylk"]
+
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_2nluy"]
+[ext_resource type="Texture2D" uid="uid://uwgd4wo3e66j" path="res://asset/game/item/Jewellery_1.png" id="1_ln2qf"]
+
+[resource]
+script = ExtResource("1_2nluy")
+item_name = "Emerald Pendant Necklace"
+item_description = "A delicate silver chain holding a bright emerald halo pendant for effortless elegance."
+item_texture = ExtResource("1_ln2qf")
+item_category = 10
+metadata/_custom_type_script = "uid://douidrhumyjry"

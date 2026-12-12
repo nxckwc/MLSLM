@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://bsg617ornxvfk"]
+
+[ext_resource type="Texture2D" uid="uid://bfov2j7b8r80v" path="res://asset/game/item/Album_2.png" id="1_311w6"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_e34f4"]
+
+[resource]
+script = ExtResource("1_e34f4")
+item_name = "Frist (Vinyl)"
+item_description = "Punchy garage rock tracks pressed on heavy wax, raw and full of analog grit."
+item_texture = ExtResource("1_311w6")
+item_category = 9
+metadata/_custom_type_script = "uid://douidrhumyjry"
