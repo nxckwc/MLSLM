@@ -12,6 +12,7 @@
 
 [node name="GameManager" type="Node" parent="." unique_id=1565540333]
 script = ExtResource("1_itxqv")
+game_duration = 5.0
 
 [node name="Timer" type="Timer" parent="." unique_id=190058047]
 
@@ -27,6 +28,7 @@ script = ExtResource("1_itxqv")
 script = ExtResource("4_brvut")
 good_ending = ExtResource("5_4j5ol")
 bad_ending = ExtResource("6_p1hux")
+mini_quota_ending = ExtResource("6_p1hux")
 bankrupt_ending = ExtResource("7_p1hux")
 
 [connection signal="timeout" from="Timer" to="GameManager" method="_on_timer_timeout"]
