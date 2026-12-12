@@ -2,9 +2,8 @@
 
 [ext_resource type="Script" uid="uid://ceurym0nhnxel" path="res://script/tutorial/tutorial.gd" id="1_7agcb"]
 [ext_resource type="Script" uid="uid://dskqbjlvvkvyd" path="res://script/tutorial/tutorial_page.gd" id="3_rkbay"]
+[ext_resource type="Texture2D" uid="uid://coj0hh7rx7x8d" path="res://asset/Characters/whaleshark_sprites.png" id="4_raclm"]
 [ext_resource type="Texture2D" uid="uid://bp4c3mvdtemcf" path="res://asset/game/tutorial/image.png" id="4_yyy0d"]
-[ext_resource type="Texture2D" uid="uid://bs7kt1sr63xqp" path="res://asset/game/item/Genie bottle.png" id="6_ap38n"]
-[ext_resource type="Texture2D" uid="uid://ct510iddhvb0d" path="res://asset/game/item/candle holder.png" id="7_cmvyy"]
 
 [sub_resource type="Resource" id="Resource_rkbay"]
 script = ExtResource("3_rkbay")
@@ -29,22 +28,22 @@ Panel/styles/panel = SubResource("StyleBoxTexture_yyy0d")
 [sub_resource type="Theme" id="Theme_wp4xf"]
 RichTextLabel/colors/default_color = Color(0, 0, 0, 1)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_7aa0t"]
-atlas = ExtResource("6_ap38n")
-region = Rect2(0, 0, 233, 233)
+[sub_resource type="AtlasTexture" id="AtlasTexture_rkbay"]
+atlas = ExtResource("4_raclm")
+region = Rect2(225, 0, 225, 160)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_26if5"]
-atlas = ExtResource("7_cmvyy")
-region = Rect2(0, 0, 233, 233)
+[sub_resource type="AtlasTexture" id="AtlasTexture_ap38n"]
+atlas = ExtResource("4_raclm")
+region = Rect2(0, 0, 225, 160)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_grvn0"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_7aa0t")
+"texture": SubResource("AtlasTexture_rkbay")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_26if5")
+"texture": SubResource("AtlasTexture_ap38n")
 }],
 "loop": 1,
 "name": &"talk",
@@ -78,8 +77,8 @@ offset_bottom = 176.0
 theme = SubResource("Theme_wp4xf")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1579311431]
-position = Vector2(1143, 439)
+position = Vector2(1148, 497)
+scale = Vector2(2.268889, 2.60625)
 sprite_frames = SubResource("SpriteFrames_grvn0")
 animation = &"talk"
-frame = 1
 frame_progress = 0.9268993
