@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://cq7k0ndh2nox2"]
+
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_ku4y7"]
+[ext_resource type="Texture2D" uid="uid://cdmhm3kxu2svw" path="res://asset/game/item/Old Vase.png" id="1_u0ksg"]
+
+[resource]
+script = ExtResource("1_ku4y7")
+item_name = "Very Fragile Vase"
+item_texture = ExtResource("1_u0ksg")
+item_category = 0
+item_base_value = 60
+metadata/_custom_type_script = "uid://douidrhumyjry"
