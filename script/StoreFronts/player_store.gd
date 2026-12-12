@@ -24,7 +24,7 @@ func _ready() -> void:
 	for grid: GridContainer in [owned_grid, listed_grid]:
 		grid.sort_children.connect(_tilt_cards.bind(grid))
 
-	# One option only: list at the live market price (modifiers included).
+	# One option only: list at the quality-adjusted base price.
 	_price_tiers = [
 		{"label": "SELL", "adjustment_percent": 0.0},
 	]
@@ -42,12 +42,6 @@ func _ready() -> void:
 		return
 	buyer.purchase_warning.connect(_on_purchase_warning)
 
-	# Prices follow the market now, so refresh cards whenever a modifier starts/ends.
-	var market_manager := GameManagerScene.get_market_manager()
-	if market_manager != null:
-		market_manager.modifier_started.connect(_on_market_changed)
-		market_manager.modifier_ended.connect(_on_market_changed)
-
 	if not PlayerStats.money_changed.is_connected(_update_balance):
 		PlayerStats.money_changed.connect(_update_balance)
 
@@ -64,14 +58,6 @@ func _tilt_cards(grid: GridContainer) -> void:
 		if card != null:
 			card.pivot_offset = card.size / 2.0
 			card.base_rotation = TILTS[i % TILTS.size()]
-
-
-func _on_market_changed(_id: StringName, _modifier: Modifier) -> void:
-	_refresh_owned_items()
-	for item: Listing in _listed_cards:
-		var card := _listed_cards[item] as ListingCard
-		if card != null:
-			card.item_price = item.current_price
 
 
 func _refresh_owned_items() -> void:

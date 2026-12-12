@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Modifier" format=3]
+
+[ext_resource type="Script" uid="uid://btuo25gmbc3uk" path="res://script/Mechanics/modifiers/modifer.gd" id="3_modifier"]
+[ext_resource type="Resource" path="res://asset/objects/items/Antique_shop/antique_clock.tres" id="item_Antiques"]
+[ext_resource type="AudioStream" path="res://asset/audio/VoiceLines/AnchorMan/Anchorman Antiques.mp3" id="voice_Antiques"]
+
+[resource]
+script = ExtResource("3_modifier")
+modifier_name = "Antiques sale"
+duaration = 45.0
+modifier_category = 0
+min_value_modifier = 0.7
+max_value_modifier = 0.9
+news_anchor = 0
+news_item = ExtResource("item_Antiques")
+voiceline = ExtResource("voice_Antiques")

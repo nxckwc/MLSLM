@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c2wrwb2bo1c58"
+path="res://.godot/imported/Anchorman Games.mp3-d39c277b9b7b65b348d3c890e84c551e.mp3str"
+
+[deps]
+
+source_file="res://asset/audio/VoiceLines/AnchorMan/Anchorman Games.mp3"
+dest_files=["res://.godot/imported/Anchorman Games.mp3-d39c277b9b7b65b348d3c890e84c551e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

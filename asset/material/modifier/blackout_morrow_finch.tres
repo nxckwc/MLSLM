@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Modifier" format=3]
+
+[ext_resource type="Script" uid="uid://btuo25gmbc3uk" path="res://script/Mechanics/modifiers/modifer.gd" id="3_modifier"]
+[ext_resource type="Texture2D" uid="uid://dp2jelm2aqmgl" path="res://asset/game/Websites/MorrowFinch.png" id="1_03vhr"]
+
+[resource]
+script = ExtResource("3_modifier")
+modifier_name = "Morrow & Finch blackout"
+modifier_description = "Morrow & Finch is offline."
+duaration = 5.0
+max_value_modifier = 1.0
+news_texture = ExtResource("1_03vhr")
+blackout_sites = Array[StringName]([&"morrowFinch"])

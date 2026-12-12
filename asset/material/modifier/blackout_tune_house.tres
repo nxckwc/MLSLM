@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Modifier" format=3]
+
+[ext_resource type="Script" uid="uid://btuo25gmbc3uk" path="res://script/Mechanics/modifiers/modifer.gd" id="3_modifier"]
+[ext_resource type="Texture2D" uid="uid://c0mkse2whl5iv" path="res://asset/UI/UI Websites/tune logo.png" id="4_yq0yh"]
+
+[resource]
+script = ExtResource("3_modifier")
+modifier_name = "Tune House blackout"
+modifier_description = "Tune House is offline."
+duaration = 5.0
+max_value_modifier = 1.0
+news_texture = ExtResource("4_yq0yh")
+blackout_sites = Array[StringName]([&"tuneHouse"])

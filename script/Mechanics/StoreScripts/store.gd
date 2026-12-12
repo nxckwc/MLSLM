@@ -97,13 +97,20 @@ func _add_listing_card(listing: Listing) -> void:
 	card.item_name = listing.item_name
 	card.item_texture = listing.item_texture
 	card.item_price = listing.current_price
-	card.old_price = listing.display_old_price
-	if card.old_price <= 0.0 and listing.deal_discount_percent > 0.0:
-		card.old_price = float(_market_manager.get_price(listing))
 	card.stock = listing.quantity
-	card.badge_text = listing.badge_text
-	if card.badge_text.is_empty() and listing.deal_discount_percent > 0.0:
-		card.badge_text = "-%s%%" % String.num(listing.deal_discount_percent)
+	var regular_price := listing.regular_price
+	if card.item_price < regular_price:
+		card.old_price = regular_price
+		var discount := 100.0 * (regular_price - card.item_price) / regular_price
+		card.badge_text = "-%s%%" % String.num(discount, 1).trim_suffix(".0")
+	else:
+		card.old_price = listing.display_old_price
+		card.badge_text = listing.badge_text
+		if listing.deal_discount_percent > 0.0:
+			if card.old_price <= 0.0:
+				card.old_price = listing.base_price
+			if card.badge_text.is_empty():
+				card.badge_text = "-%s%%" % String.num(listing.deal_discount_percent)
 	card.base_rotation = listing.base_rotation
 	card.seller_name = listing.seller_name if not listing.seller_name.is_empty() else "Marketplace"
 	card.description = listing.item_description

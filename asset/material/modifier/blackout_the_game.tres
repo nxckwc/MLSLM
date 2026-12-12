@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Modifier" format=3]
+
+[ext_resource type="Script" uid="uid://btuo25gmbc3uk" path="res://script/Mechanics/modifiers/modifer.gd" id="3_modifier"]
+[ext_resource type="Texture2D" uid="uid://brrqxawid3p5t" path="res://asset/UI/UI Websites/The game logo.png" id="5_gdnx3"]
+
+[resource]
+script = ExtResource("3_modifier")
+modifier_name = "THE GAME blackout"
+modifier_description = "THE GAME is offline."
+duaration = 5.0
+max_value_modifier = 1.0
+news_texture = ExtResource("5_gdnx3")
+blackout_sites = Array[StringName]([&"theGame"])

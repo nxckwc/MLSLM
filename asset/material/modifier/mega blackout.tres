@@ -8,6 +8,7 @@ script = ExtResource("1_ggki2")
 modifier_name = "medablackout"
 modifier_description = "medadealz went off "
 duaration = 5.0
+max_value_modifier = 1.0
 news_texture = ExtResource("1_wk0oa")
 blackout_sites = Array[StringName]([&"megaDealz"])
 metadata/_custom_type_script = "uid://btuo25gmbc3uk"

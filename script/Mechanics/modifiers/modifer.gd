@@ -15,6 +15,8 @@ extends Resource
 @export var max_value_modifier: float = 1.5
 
 @export_category("Modifier News")
+enum NewsAnchor { MAN, WOMAN }
+@export var news_anchor: NewsAnchor = NewsAnchor.MAN
 @export var news_item: Item
 @export var news_texture: Texture2D
 @export var voiceline: AudioStream
@@ -39,10 +41,6 @@ func get_news_texture() -> Texture2D:
 
 func get_voiceline(started: bool) -> AudioStream:
 	return voiceline if started else end_voiceline
-
-func get_voiceline_length(started: bool) -> float:
-	var stream := get_voiceline(started)
-	return stream.get_length() if stream != null else 0.0
 
 func blocks_site(site_id: StringName) -> bool:
 	return blackout_sites.has(site_id)

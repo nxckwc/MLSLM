@@ -127,13 +127,9 @@ func configure_for_player_inventory(item: Listing, price_tiers: Array[Dictionary
 	_can_be_purchased = false
 	item_texture = item.item_texture
 	item_name = item.item_name
-	# Show the live market price (the "Base" tier) instead of what the player paid.
-	item_price = item.purchase_price
-	for tier: Dictionary in price_tiers:
-		if is_zero_approx(float(tier.adjustment_percent)):
-			item_price = float(tier.price)
+	item_price = item.base_price
 	stock = item.quantity
-	badge_text = "MARKET"
+	badge_text = "BASE"
 	seller_name = "Your inventory"
 	description = item.item_description
 	condition = condition_from_quality(item.item_quality)

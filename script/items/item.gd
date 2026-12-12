@@ -32,3 +32,7 @@ const QUALITY_MULT := {
 @export var item_category: ItemCategory = ItemCategory.ALL
 @export var item_quality: ItemQuality = ItemQuality.MINT
 @export var item_base_value: int
+
+var base_price: float:
+	get:
+		return roundf(item_base_value * QUALITY_MULT[item_quality])

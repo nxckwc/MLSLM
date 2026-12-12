@@ -8,6 +8,8 @@
 [ext_resource type="Script" uid="uid://sf72eabhnixr" path="res://script/Mechanics/newsanchor/crt_overlay.gd" id="5_4l5yy"]
 [ext_resource type="Shader" uid="uid://dwvt5fmgk5jdp" path="res://asset/material/shader/news/crt_boot.gdshader" id="6_yq0dh"]
 [ext_resource type="Texture2D" uid="uid://btl3v2xg7clky" path="res://asset/game/news/satatic.png" id="8_j8dti"]
+[ext_resource type="Texture2D" path="res://asset/Characters/closed mouth girl anchor.png" id="woman_idle"]
+[ext_resource type="Texture2D" path="res://asset/Characters/speaking girl anchor.png" id="woman_talk"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_j5hax"]
 atlas = ExtResource("1_ljqw6")
@@ -28,6 +30,17 @@ animations = [{
 }],
 "loop": 1,
 "name": &"talk",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("woman_idle")
+}, {
+"duration": 1.0,
+"texture": ExtResource("woman_talk")
+}],
+"loop": 1,
+"name": &"talk_woman",
 "speed": 5.0
 }]
 
