@@ -7,6 +7,7 @@ extends Control
 var _loaded_scene: PackedScene
 var _video_finished := false
 var _transitioning := false
+var _failed := false
 var _loading_label := Label.new()
 
 
@@ -61,13 +62,17 @@ func _process(_delta: float) -> void:
 
 
 func _on_video_finished() -> void:
+	# Splash ended but the next scene is still loading: just play the splash again.
+	if _loaded_scene == null and not _failed and video.stream != null:
+		video.play()
+		return
+
 	_video_finished = true
 
-	video.stop()
-	video.hide()
-	video.stream = null
+	# Only happens when there is no splash video at all.
+	if _loaded_scene == null and video.stream == null:
+		_loading_label.show()
 
-	_loading_label.show()
 	_try_continue()
 
 
@@ -80,14 +85,20 @@ func _try_continue() -> void:
 
 	_transitioning = true
 	set_process(false)
+
+	# Everything is loaded: never leave a stale "Loading... 63%" on screen during the fade.
+	_loading_label.hide()
+
 	_change_scene.call_deferred()
 
 
 func _change_scene() -> void:
-	var error := get_tree().change_scene_to_packed(_loaded_scene)
+	SceneTransition.failed.connect(_on_transition_failed, CONNECT_ONE_SHOT)
+	SceneTransition.change_scene(_loaded_scene)
 
-	if error != OK:
-		_loading_failed(error_string(error))
+
+func _on_transition_failed(reason: String) -> void:
+	_loading_failed(reason)
 
 
 func _setup_loading_label() -> void:
@@ -106,6 +117,7 @@ func _setup_loading_label() -> void:
 
 func _loading_failed(reason: String) -> void:
 	set_process(false)
+	_failed = true
 
 	video.stop()
 	video.hide()

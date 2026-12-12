@@ -8,17 +8,14 @@ func _ready() -> void:
 
 
 func _on_play_pressed() -> void:
-	print("DEBUG: Play pressed")
-
 	if game_scene == null:
 		push_error("MainMenu: Game scene is not assigned.")
 		return
 
-	print("DEBUG: Opening ", game_scene.resource_path)
+	# Fire and forget: this node is freed when the scene changes.
+	SceneTransition.change_scene(game_scene)
 
-	var error := get_tree().change_scene_to_packed(game_scene)
-
-	print("DEBUG: Transition result: ", error_string(error))
 
 func _on_quit_pressed() -> void:
+	await SceneTransition.fade_out()
 	get_tree().quit()
