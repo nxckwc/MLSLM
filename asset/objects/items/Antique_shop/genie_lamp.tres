@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://shyqy0akkuyd"]
+
+[ext_resource type="Texture2D" uid="uid://bs7kt1sr63xqp" path="res://asset/game/item/Genie bottle.png" id="1_htgoj"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_u4f8e"]
+
+[resource]
+script = ExtResource("1_u4f8e")
+item_name = "Genie Lamp"
+item_description = "Wishes granted? 0. Disappointment level? Infinite."
+item_texture = ExtResource("1_htgoj")
+item_category = 0
+metadata/_custom_type_script = "uid://douidrhumyjry"

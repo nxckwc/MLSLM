@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://63ove66n7cxh"]
+
+[ext_resource type="Texture2D" uid="uid://xtp61j5lcoim" path="res://asset/game/item/broken mirror.png" id="1_jpl6y"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_oqsre"]
+
+[resource]
+script = ExtResource("1_oqsre")
+item_name = "Broken Mirror"
+item_description = "Still reflective, just a little emotionally damaged."
+item_texture = ExtResource("1_jpl6y")
+item_category = 0
+metadata/_custom_type_script = "uid://douidrhumyjry"

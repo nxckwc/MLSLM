@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://ct5w0s84lbjj"]
+
+[ext_resource type="Texture2D" uid="uid://dnltcwgnrvsdw" path="res://asset/game/item/Beebol.png" id="1_it7i1"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="2_bx32r"]
+
+[resource]
+script = ExtResource("2_bx32r")
+item_name = "Beebol"
+item_description = "Is it a Bible? Or just something someone found in a suspiciously holy-looking place?
+Reading it will bring you enlightenment or just a really weird afternoon."
+item_texture = ExtResource("1_it7i1")
+item_category = 0
+metadata/_custom_type_script = "uid://douidrhumyjry"

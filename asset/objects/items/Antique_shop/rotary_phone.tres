@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://d3o0juyf6f7wb"]
+
+[ext_resource type="Texture2D" uid="uid://dt8ydwhgrmmd4" path="res://asset/game/item/rotary_phone.png" id="1_kb0yk"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_un5n6"]
+
+[resource]
+script = ExtResource("1_un5n6")
+item_name = "Rotary Phone"
+item_description = "It brings back the golden age of conversations, when hanging up meant physically putting an entire phone back in its place."
+item_texture = ExtResource("1_kb0yk")
+item_category = 0
+metadata/_custom_type_script = "uid://douidrhumyjry"

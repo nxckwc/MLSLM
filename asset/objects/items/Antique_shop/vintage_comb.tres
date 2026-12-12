@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://bqc5ug0skphfu"]
+
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_a11cj"]
+[ext_resource type="Texture2D" uid="uid://ca7ehjvo3kyyw" path="res://asset/game/item/hairbrush.png" id="1_n5vvg"]
+
+[resource]
+script = ExtResource("1_a11cj")
+item_name = "Vintage Comb"
+item_description = "Carefully crafted from wood, this little piece combines old-fashioned craftsmanship with timeless simplicity and usefulness."
+item_texture = ExtResource("1_n5vvg")
+item_category = 0
+metadata/_custom_type_script = "uid://douidrhumyjry"

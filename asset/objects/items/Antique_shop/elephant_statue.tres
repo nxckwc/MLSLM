@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://dggvp3kqrrdh8"]
+
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_4n1a2"]
+[ext_resource type="Texture2D" uid="uid://bcboofw6rvw3j" path="res://asset/game/item/elephant_statue.png" id="1_ep65o"]
+
+[resource]
+script = ExtResource("1_4n1a2")
+item_name = "Elephant Statue"
+item_description = "Small enough to fit anywhere, yet somehow carrying the presence of something much bigger."
+item_texture = ExtResource("1_ep65o")
+item_category = 0
+metadata/_custom_type_script = "uid://douidrhumyjry"

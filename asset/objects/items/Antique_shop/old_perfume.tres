@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://3ifjnn11udr6"]
+
+[ext_resource type="Texture2D" uid="uid://djd2u2qgkpd1v" path="res://asset/game/item/old perfume.png" id="1_bg6l1"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="2_aj1jf"]
+
+[resource]
+script = ExtResource("2_aj1jf")
+item_name = "Vintage Perfume"
+item_description = "A fragrance from another era, carefully preserved through the years. Its scent is somewhere between forgotten luxury and an old wardrobe."
+item_texture = ExtResource("1_bg6l1")
+item_category = 0
+metadata/_custom_type_script = "uid://douidrhumyjry"

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://csjihdkjikmdr"]
+
+[ext_resource type="Texture2D" uid="uid://ce1oclcj0pj6t" path="res://asset/game/item/Roses_fan.png" id="1_k48bw"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_nff27"]
+
+[resource]
+script = ExtResource("1_nff27")
+item_name = "Fan with Roses"
+item_description = "A delicate decorative fan decorated with beautiful roses, once a fashionable accessory, now is just a nice decoration."
+item_texture = ExtResource("1_k48bw")
+item_category = 0
+metadata/_custom_type_script = "uid://douidrhumyjry"

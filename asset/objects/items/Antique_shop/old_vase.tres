@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://dt587fcnnrbm5"]
+
+[ext_resource type="Texture2D" uid="uid://cdmhm3kxu2svw" path="res://asset/game/item/Old Vase.png" id="1_4st27"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_r7mqi"]
+
+[resource]
+script = ExtResource("1_r7mqi")
+item_name = "Old Vase"
+item_description = "A beautiful piece with a design so elegant it makes modern decorations look unemployed."
+item_texture = ExtResource("1_4st27")
+item_category = 0
+metadata/_custom_type_script = "uid://douidrhumyjry"
