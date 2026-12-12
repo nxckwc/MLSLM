@@ -9,7 +9,6 @@
 [ext_resource type="Shader" uid="uid://sqtthvnr6dl4" path="res://asset/material/shader/environment/pc_screen.gdshader" id="4_w6urs"]
 [ext_resource type="Script" uid="uid://cauctoh7qglyw" path="res://script/Mechanics/ads/ad_data.gd" id="5_8vu8e"]
 [ext_resource type="Resource" uid="uid://b5s6fojilnhue" path="res://asset/material/PopUp_ADS/Scam_AD_1.tres" id="6_27a6x"]
-[ext_resource type="Texture2D" uid="uid://da6ddd4hvhtv8" path="res://asset/game/Websites/GenericWebIcon.png" id="6_et061"]
 [ext_resource type="Resource" uid="uid://dv51drcl4xx5q" path="res://asset/material/PopUp_ADS/Scam_AD_2.tres" id="7_qpyso"]
 [ext_resource type="Resource" uid="uid://ojheuro12ld4" path="res://asset/material/PopUp_ADS/Scam_AD_3.tres" id="8_jkpna"]
 [ext_resource type="Resource" uid="uid://677so1s4mic0" path="res://asset/material/PopUp_ADS/Scam_AD_4.tres" id="9_r3r4u"]
@@ -314,7 +313,6 @@ mouse_filter = 2
 
 [node name="TabGroup" parent="PageViewport/Browser" unique_id=1220959891 instance=ExtResource("3_tabs")]
 layout_mode = 1
-blackout_scene = null
 
 [node name="AdLayer" type="Control" parent="PageViewport/Browser" unique_id=1730729588]
 layout_mode = 1
