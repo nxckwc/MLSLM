@@ -28,11 +28,18 @@ subpixel_positioning = 0
 font = ExtResource("11_nc8xo")
 font_size = 50
 font_color = Color(0.9764706, 0.9254902, 0.7411765, 1)
+outline_color = Color(0.31061712, 0.31061712, 0.3106171, 1)
+shadow_size = 5
+shadow_color = Color(0.92558056, 0.63918775, 0.5033105, 1)
+shadow_offset = Vector2(2, 2)
 
 [sub_resource type="LabelSettings" id="LabelSettings_vh757"]
 font = ExtResource("11_nc8xo")
 font_size = 22
 font_color = Color(0.9764706, 0.9254902, 0.7411765, 1)
+shadow_size = 2
+shadow_color = Color(0.9254902, 0.6392157, 0.5019608, 1)
+shadow_offset = Vector2(2, 2)
 
 [node name="Hello Style" type="PanelContainer" unique_id=2025102415]
 anchors_preset = 15

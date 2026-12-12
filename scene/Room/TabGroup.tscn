@@ -1,15 +1,17 @@
 [gd_scene format=3 uid="uid://dum1l445faq0r"]
 
-[ext_resource type="Texture2D" uid="uid://dp2jelm2aqmgl" path="res://asset/game/Websites/MorrowFinch.png" id="1_03vhr"]
 [ext_resource type="PackedScene" uid="uid://ce2265an55ebr" path="res://scene/webpages/Antique/Antique.tscn" id="1_lxt45"]
 [ext_resource type="Texture2D" uid="uid://da6ddd4hvhtv8" path="res://asset/game/Websites/GenericWebIcon.png" id="1_n605t"]
 [ext_resource type="PackedScene" uid="uid://b3ovslnnwcs7t" path="res://scene/webpages/MegaDealz/Costco.tscn" id="2_aabq7"]
 [ext_resource type="Texture2D" uid="uid://bjbwk0i4nhtvx" path="res://asset/game/Websites/Mega Dealz.png" id="2_n605t"]
+[ext_resource type="Texture2D" uid="uid://c4y3kv700prjb" path="res://asset/UI/UI Websites/mf logo small.png" id="2_xuw4i"]
 [ext_resource type="Texture2D" uid="uid://c0mkse2whl5iv" path="res://asset/UI/UI Websites/tune logo.png" id="4_yq0yh"]
 [ext_resource type="Texture2D" uid="uid://brrqxawid3p5t" path="res://asset/UI/UI Websites/The game logo.png" id="5_gdnx3"]
 [ext_resource type="PackedScene" path="res://scene/webpages/Player/PlayerStore.tscn" id="5_player_store"]
 [ext_resource type="Texture2D" uid="uid://cpjpdhmrm6bt6" path="res://asset/UI/UI Websites/Style logo.png" id="6_hke3p"]
+[ext_resource type="Texture2D" uid="uid://dnsgfyqxvp77u" path="res://asset/UI/UI Websites/hotel logo small.png" id="7_6eewm"]
 [ext_resource type="Script" uid="uid://dfpl2es807mbk" path="res://script/UI/tab_group.gd" id="7_wm2om"]
+[ext_resource type="Texture2D" uid="uid://bdmi4gah0slds" path="res://asset/UI/UI Websites/bespoke logo small.png" id="8_bthhk"]
 [ext_resource type="PackedScene" uid="uid://wfr36amn4fb3" path="res://scene/webpages/Tune House/Tune House.tscn" id="8_guayb"]
 [ext_resource type="PackedScene" uid="uid://b70yw2effpwbv" path="res://scene/webpages/blackout/site_blackout.tscn" id="8_hke3p"]
 [ext_resource type="PackedScene" uid="uid://csh1fkorfnprn" path="res://scene/webpages/THE GAME/THE GAME.tscn" id="9_fq0v7"]
@@ -17,6 +19,8 @@
 [ext_resource type="PackedScene" uid="uid://bxjmi1drmuhuc" path="res://scene/webpages/Tune House/listing_card_tune_house.tscn" id="10_85vho"]
 [ext_resource type="PackedScene" uid="uid://itj0fkxdtc64" path="res://scene/webpages/THE GAME/listing_card_the_game.tscn" id="11_ptj2j"]
 [ext_resource type="PackedScene" uid="uid://c016yqgc7m3qd" path="res://scene/webpages/Hello Style/HelloStyle.tscn" id="13_f85d0"]
+[ext_resource type="PackedScene" uid="uid://nysqwu6nbyp3" path="res://scene/webpages/Hierloom Hotel/Heirloom Hotel.tscn" id="17_fsu86"]
+[ext_resource type="PackedScene" uid="uid://7r60wjund0fw" path="res://scene/webpages/Bespoke Brush/Bespoke Brush.tscn" id="20_6eewm"]
 
 [sub_resource type="StyleBoxFlat" id="hovered"]
 content_margin_left = 18.0
@@ -90,13 +94,15 @@ current_tab = 0
 tab_0/title = "Your Store"
 tab_0/icon = ExtResource("1_n605t")
 tab_1/title = "Morrow & Finch"
-tab_1/icon = ExtResource("1_03vhr")
+tab_1/icon = ExtResource("2_xuw4i")
 tab_2/title = "Mega Dealz"
 tab_2/icon = ExtResource("2_n605t")
 tab_3/icon = ExtResource("4_yq0yh")
 tab_4/title = "THE GAME"
 tab_4/icon = ExtResource("5_gdnx3")
 tab_5/icon = ExtResource("6_hke3p")
+tab_6/icon = ExtResource("7_6eewm")
+tab_7/icon = ExtResource("8_bthhk")
 script = ExtResource("7_wm2om")
 blackout_scene = ExtResource("8_hke3p")
 
@@ -158,3 +164,19 @@ anchor_right = 0.0
 anchor_bottom = 0.0
 grow_horizontal = 1
 grow_vertical = 1
+
+[node name="Hierloom Hotel" type="TabBar" parent="." unique_id=1228435201]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 6
+
+[node name="Heirloom Hotel" parent="Hierloom Hotel" unique_id=1107340168 instance=ExtResource("17_fsu86")]
+layout_mode = 1
+
+[node name="Bespoke Brush" type="TabBar" parent="." unique_id=2110130030]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 7
+
+[node name="Bespoke Brush" parent="Bespoke Brush" unique_id=1664751887 instance=ExtResource("20_6eewm")]
+layout_mode = 1
