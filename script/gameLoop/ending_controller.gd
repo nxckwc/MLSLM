@@ -55,4 +55,15 @@ func _on_ending_triggered(result: GameManager.EndingResult) -> void:
 func _show_ending(ending_scene: PackedScene) -> void:
 	var ending := ending_scene.instantiate()
 	ending.process_mode = Node.PROCESS_MODE_ALWAYS
+
+	var ending_control := ending as CanvasItem
+	if ending_control != null:
+		ending_control.modulate.a = 0.0
+
 	add_child(ending)
+
+	# Fade the ending in. The tree is paused here, so the tween must run while paused.
+	if ending_control != null:
+		var tween := ending_control.create_tween()
+		tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+		tween.tween_property(ending_control, "modulate:a", 1.0, 0.8)
