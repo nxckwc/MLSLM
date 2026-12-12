@@ -128,7 +128,7 @@ custom_minimum_size = Vector2(0, 90)
 layout_mode = 2
 size_flags_vertical = 6
 theme_type_variation = &"TapeText"
-text = "nothing in the box. go buy some junk!"
+text = "go buy some junk!"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -177,21 +177,11 @@ layout_mode = 2
 theme_type_variation = &"TapeText"
 text = "OUT ON THE TABLE"
 
-[node name="ListedHintTag" type="PanelContainer" parent="Margin/Page/InventoryScroll/Sections/Table/TableMargin/ListedSection/ListedHead" unique_id=1400616784]
-layout_mode = 2
-size_flags_vertical = 4
-theme_type_variation = &"Tape"
-
-[node name="ListedHint" type="Label" parent="Margin/Page/InventoryScroll/Sections/Table/TableMargin/ListedSection/ListedHead/ListedHintTag" unique_id=877769717]
-layout_mode = 2
-theme_type_variation = &"Hint"
-text = "waiting for a buyer..."
-
 [node name="ListedEmptyLabel" type="Label" parent="Margin/Page/InventoryScroll/Sections/Table/TableMargin/ListedSection" unique_id=903706830]
 custom_minimum_size = Vector2(0, 90)
 layout_mode = 2
 theme_type_variation = &"TapeText"
-text = "table's empty. put something out!"
+text = "put something out!"
 horizontal_alignment = 1
 vertical_alignment = 1
 

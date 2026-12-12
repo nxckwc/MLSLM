@@ -105,6 +105,8 @@ func list_owned_item(item: Listing, adjustment_percent: float) -> bool:
 			push_error("Player inventory could not duplicate an owned item for listing.")
 			return false
 		listing.quantity = 1
+		# Not exported, so duplicate() drops it. Keep it so cancelling restores the cost.
+		listing.purchase_price = item.purchase_price
 		# Price floats with the market; only the percent is stored.
 		listing.floats_with_market = true
 		listing.price_adjustment_percent = adjustment_percent
@@ -130,10 +132,18 @@ func list_owned_item(item: Listing, adjustment_percent: float) -> bool:
 	return true
 
 
-func _find_matching_listing(item: Item, adjustment_percent: float) -> Listing:
+## Takes a listing off the market and returns every unsold unit to the inventory.
+func cancel_listing(listing: Listing) -> bool:
+	# Removing it also cancels any buyer who was about to purchase it.
+	if not remove_item(listing, "Player"):
+		return false
+	return grant_item(listing, listing.quantity, listing.purchase_price)
+
+
+func _find_matching_listing(item: Listing, adjustment_percent: float) -> Listing:
 	for listing: Listing in get_listed_items():
 		if listing.floats_with_market \
-		and _same_item(listing, item) \
+		and _can_stack(listing, item) \
 		and is_equal_approx(listing.price_adjustment_percent, adjustment_percent):
 			return listing
 	return null

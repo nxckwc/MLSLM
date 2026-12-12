@@ -126,6 +126,7 @@ func _add_listed_card(item: Listing) -> void:
 	card.description = item.item_description
 	card.condition = ListingCard.condition_from_quality(item.item_quality)
 
+	card.cancel_pressed.connect(_on_cancel_pressed.bind(item))
 	listed_grid.add_child(card)
 	_listed_cards[item] = card
 	_update_listed_empty_state()
@@ -133,6 +134,10 @@ func _add_listed_card(item: Listing) -> void:
 
 func _on_resale_price_selected(item: Listing, adjustment_percent: float) -> void:
 	PlayerInventory.list_owned_item(item, adjustment_percent)
+
+
+func _on_cancel_pressed(item: Listing) -> void:
+	PlayerInventory.cancel_listing(item)
 
 
 func _on_item_listed(item: Item) -> void:

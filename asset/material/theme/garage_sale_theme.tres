@@ -108,6 +108,54 @@ shadow_color = Color(0.12, 0.07, 0.02, 0.35)
 shadow_size = 2
 shadow_offset = Vector2(1, 2)
 
+[sub_resource type="StyleBoxFlat" id="cancel_h"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.87, 0.25, 0.18, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.16, 0.13, 0.11, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="cancel"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.76, 0.16, 0.12, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.16, 0.13, 0.11, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="cancel_p"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.55, 0.1, 0.08, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.16, 0.13, 0.11, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
 [sub_resource type="StyleBoxFlat" id="note"]
 content_margin_left = 14.0
 content_margin_top = 14.0
@@ -274,6 +322,10 @@ ListingBuyButton/styles/focus = SubResource("empty")
 ListingBuyButton/styles/hover = SubResource("btn_h")
 ListingBuyButton/styles/normal = SubResource("btn")
 ListingBuyButton/styles/pressed = SubResource("btn_p")
+ListingCancelButton/base_type = &"ListingBuyButton"
+ListingCancelButton/styles/hover = SubResource("cancel_h")
+ListingCancelButton/styles/normal = SubResource("cancel")
+ListingCancelButton/styles/pressed = SubResource("cancel_p")
 ListingHoverDescription/base_type = &"Label"
 ListingHoverDescription/colors/font_color = Color(0.3, 0.25, 0.2, 1)
 ListingHoverDescription/font_sizes/font_size = 16
