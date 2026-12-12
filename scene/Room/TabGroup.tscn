@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://bjbwk0i4nhtvx" path="res://asset/game/Websites/Mega Dealz.png" id="2_n605t"]
 [ext_resource type="Texture2D" uid="uid://c0mkse2whl5iv" path="res://asset/UI/UI Websites/tune logo.png" id="4_yq0yh"]
 [ext_resource type="Texture2D" uid="uid://brrqxawid3p5t" path="res://asset/UI/UI Websites/The game logo.png" id="5_gdnx3"]
-[ext_resource type="PackedScene" path="res://scene/webpages/PlayerStore.tscn" id="5_player_store"]
+[ext_resource type="PackedScene" path="res://scene/webpages/Player/PlayerStore.tscn" id="5_player_store"]
 [ext_resource type="Texture2D" uid="uid://cpjpdhmrm6bt6" path="res://asset/UI/UI Websites/Style logo.png" id="6_hke3p"]
 [ext_resource type="Script" uid="uid://dfpl2es807mbk" path="res://script/UI/tab_group.gd" id="7_wm2om"]
 [ext_resource type="PackedScene" uid="uid://wfr36amn4fb3" path="res://scene/webpages/Tune House/Tune House.tscn" id="8_guayb"]
@@ -80,7 +80,6 @@ TabContainer/styles/tab_unselected = SubResource("unselected")
 TabContainer/styles/tabbar_background = SubResource("rail")
 
 [node name="TabGroup" type="TabContainer" unique_id=1480051054]
-anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
@@ -93,7 +92,6 @@ tab_1/title = "Morrow & Finch"
 tab_1/icon = ExtResource("1_03vhr")
 tab_2/title = "Mega Dealz"
 tab_2/icon = ExtResource("2_n605t")
-tab_3/title = "Tune House"
 tab_3/icon = ExtResource("4_yq0yh")
 tab_4/title = "THE GAME"
 tab_4/icon = ExtResource("5_gdnx3")
@@ -145,7 +143,6 @@ metadata/_tab_index = 4
 metadata/_tab_name = "THE GAME"
 
 [node name="TheGame" parent="TheGame" unique_id=214319563 instance=ExtResource("9_fq0v7")]
-clip_contents = false
 layout_mode = 1
 listing_card_scene = ExtResource("11_ptj2j")
 
