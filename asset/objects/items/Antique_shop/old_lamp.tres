@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://wshuli5yqg41"]
+
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_c8hbs"]
+[ext_resource type="Texture2D" uid="uid://vrinbfq544go" path="res://asset/game/item/lamp.png" id="1_sjils"]
+
+[resource]
+script = ExtResource("1_c8hbs")
+item_name = "Old Lamp"
+item_description = "Has it been lighting up rooms for centuries, or has it just been collecting dust in someone's attic?
+Some believe that if you rub it, it will summon an electrician."
+item_texture = ExtResource("1_sjils")
+item_category = 0
+metadata/_custom_type_script = "uid://douidrhumyjry"

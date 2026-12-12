@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://6p562wrvp2qg"]
+
+[ext_resource type="Texture2D" uid="uid://cbqp3o5kdaosj" path="res://asset/game/item/Painting_1.png" id="1_bsog6"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_rje4c"]
+
+[resource]
+script = ExtResource("1_rje4c")
+item_name = "Pond Lilies"
+item_description = "Soft pastel water lilies floating in a quiet pond; brings instant calm to any cluttered wall."
+item_texture = ExtResource("1_bsog6")
+item_category = 8
+metadata/_custom_type_script = "uid://douidrhumyjry"

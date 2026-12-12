@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://b33k7ed42beme"]
+
+[ext_resource type="Texture2D" uid="uid://bfgdslo2tfe33" path="res://asset/game/item/Jewellery_5.png" id="1_0f5iv"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_xoc7g"]
+
+[resource]
+script = ExtResource("1_xoc7g")
+item_name = "Opal Statement Ring"
+item_description = "A bold gold ring crowned with a deep blue-and-violet stone that shifts in the light."
+item_texture = ExtResource("1_0f5iv")
+item_category = 10
+metadata/_custom_type_script = "uid://douidrhumyjry"

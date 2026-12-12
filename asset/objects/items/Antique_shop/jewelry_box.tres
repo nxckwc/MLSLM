@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://cv3inp5y8yuvf"]
+
+[ext_resource type="Texture2D" uid="uid://dk62t8qspmy2l" path="res://asset/game/item/jewelry_box.png" id="1_meueo"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="2_u1bsv"]
+
+[resource]
+script = ExtResource("2_u1bsv")
+item_name = "Jewelry Box"
+item_description = "An elegant and charming, home for rings, necklaces, and all those things you swear you'll wear more often."
+item_texture = ExtResource("1_meueo")
+item_category = 0
+metadata/_custom_type_script = "uid://douidrhumyjry"

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://cblbaprlmys50"]
+
+[ext_resource type="Texture2D" uid="uid://e6n84702awfi" path="res://asset/game/item/Album_6.png" id="1_7yp1r"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_352th"]
+
+[resource]
+script = ExtResource("1_352th")
+item_name = "Crystal (Vinyl)"
+item_description = "Dreamy lo-fi chillhop beats with a nostalgic, shimmering synth glow."
+item_texture = ExtResource("1_7yp1r")
+item_category = 9
+metadata/_custom_type_script = "uid://douidrhumyjry"

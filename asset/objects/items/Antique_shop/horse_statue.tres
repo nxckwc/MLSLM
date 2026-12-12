@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://bmke6t2xxx6se"]
+
+[ext_resource type="Texture2D" uid="uid://0081w7eqflx6" path="res://asset/game/item/horse_statue.png" id="1_c1pgj"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_q1uyg"]
+
+[resource]
+script = ExtResource("1_q1uyg")
+item_name = "Horse Statue"
+item_description = "Clearly more interested in snacks than galloping, but still carrying itself with the confidence of a champion."
+item_texture = ExtResource("1_c1pgj")
+item_category = 0
+metadata/_custom_type_script = "uid://douidrhumyjry"

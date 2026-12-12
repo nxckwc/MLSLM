@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://ckfhl1788oaqq"]
+
+[ext_resource type="Texture2D" uid="uid://bas664f28w3cj" path="res://asset/game/item/phonograph.png" id="1_d57gu"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_ewish"]
+
+[resource]
+script = ExtResource("1_ewish")
+item_name = "Phonograph"
+item_description = "A vintage crank-driven player with a flared horn, spitting out warm, crackly tunes from another era."
+item_texture = ExtResource("1_d57gu")
+item_category = 0
+metadata/_custom_type_script = "uid://douidrhumyjry"

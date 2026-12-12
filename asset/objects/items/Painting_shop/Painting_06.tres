@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://du74pftfe5xsg"]
+
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_ntg8b"]
+[ext_resource type="Texture2D" uid="uid://0hpdjws7bxn3" path="res://asset/game/item/Painting_6.png" id="1_qybgi"]
+
+[resource]
+script = ExtResource("1_ntg8b")
+item_name = "Blue Balloon Dog"
+item_description = "A glossy, oversized inflatable pup frozen in time as high-concept pop art."
+item_texture = ExtResource("1_qybgi")
+item_category = 8
+metadata/_custom_type_script = "uid://douidrhumyjry"

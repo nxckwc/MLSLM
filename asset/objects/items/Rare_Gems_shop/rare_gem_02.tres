@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://c6yu10xs4lwyg"]
+
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_axnnr"]
+[ext_resource type="Texture2D" uid="uid://vv0pohaqafh7" path="res://asset/game/item/emerald.png" id="1_jaqip"]
+
+[resource]
+script = ExtResource("1_axnnr")
+item_name = "Emerald"
+item_description = "A vibrant rectangular emerald with rich green depth and a clean, classic shine."
+item_texture = ExtResource("1_jaqip")
+item_category = 2
+metadata/_custom_type_script = "uid://douidrhumyjry"
