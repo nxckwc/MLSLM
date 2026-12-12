@@ -48,7 +48,6 @@ blackout_sites = Array[StringName]([&"helloStyle"])
 
 [node name="GameManager" type="Node" unique_id=206367923]
 script = ExtResource("2_game")
-game_duration = 60.0
 mini_quota_settings = SubResource("Resource_m2oj3")
 metadata/_custom_type_script = "uid://cyxg16euh2jq6"
 
