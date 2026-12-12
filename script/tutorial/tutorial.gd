@@ -4,30 +4,43 @@ extends Control
 @export var pages: Array[TutorialPage] = []
 @export_range(1.0, 200.0, 1.0) var text_speed: float = 40.0
 
-@export_category("Character")
-@export var talk_animation: StringName = &"talk"
-
 @onready var dialogue: RichTextLabel = $DialogueBox/Dialogue
-@onready var character: AnimatedSprite2D = $AnimatedSprite2D
 
 var _current_page: int = 0
 var _transitioning := false
 var _typing := false
 var _initialized := false
 
-var _text_tween: Tween
+var _typed: float = 0.0
+var _total_chars: int = 0
+
 var _voice_player := AudioStreamPlayer.new()
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	get_tree().paused = true
+	set_process(false)
 
 	add_child(_voice_player)
-	_voice_player.finished.connect(_stop_speaking)
 
-	_stop_speaking()
-	_show_page.call_deferred()
+	# Wait for the screen fade-in so the typing is actually visible.
+	if SceneTransition.is_busy():
+		SceneTransition.fade_in_finished.connect(_show_page, CONNECT_ONE_SHOT)
+	else:
+		_show_page.call_deferred()
+
+
+func _process(delta: float) -> void:
+	if not _typing:
+		return
+
+	_typed += delta * text_speed
+	var visible_count := mini(int(_typed), _total_chars)
+	dialogue.visible_characters = visible_count
+
+	if visible_count >= _total_chars:
+		_complete_text()
 
 
 func _input(event: InputEvent) -> void:
@@ -66,39 +79,23 @@ func _show_page() -> void:
 # Dialogue ------------------------------------------------
 
 func _animate_text(text: String) -> void:
-	if _text_tween:
-		_text_tween.kill()
-
 	dialogue.text = text
-	dialogue.visible_characters = 0
+	_total_chars = dialogue.get_total_character_count()
 
-	var character_count := dialogue.get_total_character_count()
-
-	if character_count == 0:
+	if _total_chars == 0:
 		_complete_text()
 		return
 
+	dialogue.visible_characters = 0
+	_typed = 0.0
 	_typing = true
-
-	var duration := float(character_count) / text_speed
-
-	_text_tween = create_tween()
-	_text_tween.tween_property(
-		dialogue,
-		"visible_characters",
-		character_count,
-		duration
-	)
-
-	_text_tween.finished.connect(_complete_text)
+	set_process(true)
 
 
 func _complete_text() -> void:
-	if _text_tween and _text_tween.is_running():
-		_text_tween.kill()
-
-	dialogue.visible_characters = -1
 	_typing = false
+	set_process(false)
+	dialogue.visible_characters = -1
 
 
 func _next_page() -> void:
@@ -108,35 +105,14 @@ func _next_page() -> void:
 	_show_page()
 
 
-# Speaking ------------------------------------------------
+# Voice ---------------------------------------------------
 
 func _play_voice(voice_line: AudioStream) -> void:
 	_voice_player.stop()
-	_stop_speaking()
-
 	_voice_player.stream = voice_line
 
-	if voice_line == null:
-		return
-
-	_voice_player.play()
-
-	if character.sprite_frames != null:
-		if character.sprite_frames.has_animation(talk_animation):
-			character.play(talk_animation)
-
-
-func _stop_speaking() -> void:
-	character.stop()
-
-	if character.sprite_frames == null:
-		return
-
-	if not character.sprite_frames.has_animation(character.animation):
-		return
-
-	if character.sprite_frames.get_frame_count(character.animation) > 0:
-		character.frame = 0
+	if voice_line != null:
+		_voice_player.play()
 
 
 # Finish tutorial -----------------------------------------
@@ -148,7 +124,6 @@ func _finish() -> void:
 	_transitioning = true
 
 	_voice_player.stop()
-	_stop_speaking()
 	_complete_text()
 
 	hide()
