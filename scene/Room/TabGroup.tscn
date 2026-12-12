@@ -124,7 +124,6 @@ metadata/_tab_name = "Mega Dealz"
 
 [node name="Costco" parent="Costco" unique_id=327960786 instance=ExtResource("2_aabq7")]
 layout_mode = 1
-site_id = &""
 
 [node name="Tune House" type="TabBar" parent="." unique_id=402962820]
 visible = false

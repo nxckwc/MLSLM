@@ -123,9 +123,13 @@ func configure_for_player_inventory(item: Listing, price_tiers: Array[Dictionary
 	_can_be_purchased = false
 	item_texture = item.item_texture
 	item_name = item.item_name
+	# Show the live market price (the "Base" tier) instead of what the player paid.
 	item_price = item.purchase_price
+	for tier: Dictionary in price_tiers:
+		if is_zero_approx(float(tier.adjustment_percent)):
+			item_price = float(tier.price)
 	stock = item.quantity
-	badge_text = "BASE"
+	badge_text = "MARKET"
 	seller_name = "Your inventory"
 	description = item.item_description
 	condition = condition_from_quality(item.item_quality)
@@ -136,7 +140,7 @@ func configure_for_player_inventory(item: Listing, price_tiers: Array[Dictionary
 		_pulse.kill()
 	var tier_grid := GridContainer.new()
 	tier_grid.name = "PriceTiers"
-	tier_grid.columns = 3
+	tier_grid.columns = maxi(1, mini(price_tiers.size(), 3))
 	tier_grid.add_theme_constant_override("h_separation", 4)
 	tier_grid.add_theme_constant_override("v_separation", 4)
 	get_node("Content").add_child(tier_grid)

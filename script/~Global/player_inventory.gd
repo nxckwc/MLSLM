@@ -57,18 +57,30 @@ func add_purchased_item(source_item: Item, unit_purchase_price: float) -> bool:
 	return grant_item(source_item, 1, unit_purchase_price)
 
 
+## Live market price for an item (base value x quality x active modifiers).
+## Returns -1.0 if the market manager reports an error.
+func get_market_price(item: Item) -> float:
+	if item == null:
+		return -1.0
+
+	var market_manager := GameManagerScene.get_market_manager()
+	if market_manager == null:
+		return float(item.item_base_value)
+
+	return float(market_manager.get_price(item))
+
+
+## Price the player would get right now at the given +/- percent of the MARKET price.
 func get_asking_price(item: Listing, adjustment_percent: float) -> float:
 	if item == null or not is_finite(adjustment_percent):
 		push_error("Cannot calculate a player listing price from invalid input.")
 		return -1.0
 
-	var base_price := item.purchase_price
+	var market_price := get_market_price(item)
+	if market_price < 0.0:
+		return -1.0
 
-	if base_price <= 0.0:
-		base_price = float(item.item_base_value)
-
-	var multiplier := 1.0 + adjustment_percent / 100.0
-	return _round_currency(maxf(0.0, base_price * multiplier))
+	return Listing.price_with_adjustment(market_price, adjustment_percent)
 
 
 func list_owned_item(item: Listing, adjustment_percent: float) -> bool:
@@ -83,7 +95,7 @@ func list_owned_item(item: Listing, adjustment_percent: float) -> bool:
 	if price < 0.0:
 		return false
 
-	var existing_listing := _find_matching_listing(item, price)
+	var existing_listing := _find_matching_listing(item, adjustment_percent)
 	if existing_listing != null:
 		existing_listing.quantity += 1
 		item_stock_changed.emit(existing_listing)
@@ -93,14 +105,20 @@ func list_owned_item(item: Listing, adjustment_percent: float) -> bool:
 			push_error("Player inventory could not duplicate an owned item for listing.")
 			return false
 		listing.quantity = 1
-		listing.has_asking_price = true
-		listing.asking_price = price
+		# Price floats with the market; only the percent is stored.
+		listing.floats_with_market = true
+		listing.price_adjustment_percent = adjustment_percent
+		listing.has_asking_price = false
+		listing.asking_price = 0.0
 		listing.pending_buyer_name = ""
 		listing.pending_quantity = 0
 		if not list_item(listing):
 			return false
 
-		item.quantity -= 1
+	# Take one unit out of the owned stack in BOTH cases.
+	# (Before, this only ran when a new listing was created, so adding to an
+	# existing listing duplicated the item.)
+	item.quantity -= 1
 
 	if item.quantity == 0:
 		_owned_items.erase(item)
@@ -112,9 +130,11 @@ func list_owned_item(item: Listing, adjustment_percent: float) -> bool:
 	return true
 
 
-func _find_matching_listing(item: Item, price: float) -> Listing:
+func _find_matching_listing(item: Item, adjustment_percent: float) -> Listing:
 	for listing: Listing in get_listed_items():
-		if _same_item(listing, item) and is_equal_approx(listing.current_price, price):
+		if listing.floats_with_market \
+		and _same_item(listing, item) \
+		and is_equal_approx(listing.price_adjustment_percent, adjustment_percent):
 			return listing
 	return null
 

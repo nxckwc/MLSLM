@@ -3,9 +3,6 @@ extends Control
 
 const LISTING_CARD_SCENE: PackedScene = preload("res://scene/webpages/listing_card.tscn")
 
-@export_range(0.0, 100.0, 0.1) var x_percent: float = 15.0
-@export_range(0.0, 100.0, 0.1) var y_percent: float = 25.0
-
 @onready var balance_label: Label = $Page/ShopSign/Header/Wallet/BalanceLabel
 @onready var owned_grid: GridContainer = $Page/InventoryScroll/Sections/OwnedSection/OwnedGrid
 @onready var owned_empty_label: Label = $Page/InventoryScroll/Sections/OwnedSection/OwnedEmptyLabel
@@ -16,15 +13,9 @@ var _price_tiers: Array[Dictionary] = []
 var _listed_cards: Dictionary = {}
 
 func _ready() -> void:
-	if not _validate_price_steps():
-		return
-
+	# One option only: list at the live market price (modifiers included).
 	_price_tiers = [
-		{"label": "-%s%%" % String.num(y_percent), "adjustment_percent": -y_percent},
-		{"label": "-%s%%" % String.num(x_percent), "adjustment_percent": -x_percent},
-		{"label": "Base", "adjustment_percent": 0.0},
-		{"label": "+%s%%" % String.num(x_percent), "adjustment_percent": x_percent},
-		{"label": "+%s%%" % String.num(y_percent), "adjustment_percent": y_percent},
+		{"label": "SELL", "adjustment_percent": 0.0},
 	]
 
 	var inventory: PlayerInventoryService = PlayerInventory
@@ -40,6 +31,12 @@ func _ready() -> void:
 		return
 	buyer.purchase_warning.connect(_on_purchase_warning)
 
+	# Prices follow the market now, so refresh cards whenever a modifier starts/ends.
+	var market_manager := GameManagerScene.get_market_manager()
+	if market_manager != null:
+		market_manager.modifier_started.connect(_on_market_changed)
+		market_manager.modifier_ended.connect(_on_market_changed)
+
 	if not PlayerStats.money_changed.is_connected(_update_balance):
 		PlayerStats.money_changed.connect(_update_balance)
 	_update_balance()
@@ -47,12 +44,13 @@ func _ready() -> void:
 	for item: Listing in inventory.get_listed_items():
 		_add_listed_card(item)
 
-func _validate_price_steps() -> bool:
-	if not is_finite(x_percent) or not is_finite(y_percent) \
-	or x_percent < 0.0 or y_percent <= x_percent:
-		push_error("PlayerStore requires non-negative X and Y greater than X.")
-		return false
-	return true
+func _on_market_changed(_id: StringName, _modifier: Modifier) -> void:
+	_refresh_owned_items()
+	for item: Listing in _listed_cards:
+		var card := _listed_cards[item] as ListingCard
+		if card != null:
+			card.item_price = item.current_price
+
 
 func _refresh_owned_items() -> void:
 	for child in owned_grid.get_children():
