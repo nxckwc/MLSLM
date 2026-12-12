@@ -69,7 +69,7 @@ const DEFAULT_AD_SCENE := "res://scene/Mechanics/ads/ad_popup.tscn"
 @export_range(0.0, 1.0) var delayed_close_chance_end: float = 0.5
 
 var running := true
-var _elapsed := 0.0
+var _game_manager: GameManager
 var _countdown := 0.0
 
 
@@ -78,6 +78,8 @@ func _ready() -> void:
 	randomize()
 	if ad_scene == null:
 		ad_scene = load(DEFAULT_AD_SCENE) as PackedScene
+	if get_tree().current_scene != null:
+		_game_manager = get_tree().current_scene.get_node_or_null("GameManager") as GameManager
 	_countdown = first_ad_delay
 	if _valid_ads().is_empty():
 		push_warning("AdManager: ad_pool is empty, no ads will spawn. Add AdData elements in the inspector.")
@@ -88,7 +90,6 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if not running:
 		return
-	_elapsed += delta
 	if spawn_rate_scale <= 0.0:
 		return  # ads are off: the countdown pauses until the scale goes back up
 	_countdown -= delta
@@ -112,7 +113,7 @@ func set_spawn_rate_scale(value: float) -> void:
 
 ## 0.0 at the start of the game, 1.0 at the end.
 func progress() -> float:
-	return clampf(_elapsed / maxf(GameManagerScene.game_duration, 1.0), 0.0, 1.0)
+	return _game_manager.get_game_progress() if _game_manager != null else 0.0
 
 
 func clear_all() -> void:

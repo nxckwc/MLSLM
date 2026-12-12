@@ -1,17 +1,60 @@
 [gd_scene format=3 uid="uid://y568ycwyvi48"]
 
+[ext_resource type="Texture2D" uid="uid://dp2jelm2aqmgl" path="res://asset/game/Websites/MorrowFinch.png" id="1_03vhr"]
 [ext_resource type="Script" uid="uid://daqtjnp56gdxa" path="res://script/~Global/market_manager.gd" id="1_market"]
+[ext_resource type="Script" uid="uid://bj0djgb8f4fl1" path="res://script/gameLoop/mini_quota_settings.gd" id="2_bbbl6"]
 [ext_resource type="Script" uid="uid://cyxg16euh2jq6" path="res://script/gameLoop/gameManager.gd" id="2_game"]
 [ext_resource type="Script" uid="uid://btuo25gmbc3uk" path="res://script/Mechanics/modifiers/modifer.gd" id="3_modifier"]
 [ext_resource type="Resource" uid="uid://c7a36dkhisfx8" path="res://asset/material/modifier/mega blackout.tres" id="4_m2oj3"]
+[ext_resource type="Texture2D" uid="uid://c0mkse2whl5iv" path="res://asset/UI/UI Websites/tune logo.png" id="4_yq0yh"]
+[ext_resource type="Texture2D" uid="uid://brrqxawid3p5t" path="res://asset/UI/UI Websites/The game logo.png" id="5_gdnx3"]
+[ext_resource type="Texture2D" uid="uid://cpjpdhmrm6bt6" path="res://asset/UI/UI Websites/Style logo.png" id="6_hke3p"]
+
+[sub_resource type="Resource" id="Resource_m2oj3"]
+script = ExtResource("2_bbbl6")
+metadata/_custom_type_script = "uid://bj0djgb8f4fl1"
+
+[sub_resource type="Resource" id="Blackout_morrowFinch"]
+script = ExtResource("3_modifier")
+modifier_name = "Morrow & Finch blackout"
+modifier_description = "Morrow & Finch is offline."
+duaration = 5.0
+news_texture = ExtResource("1_03vhr")
+blackout_sites = Array[StringName]([&"morrowFinch"])
+
+[sub_resource type="Resource" id="Blackout_tuneHouse"]
+script = ExtResource("3_modifier")
+modifier_name = "Tune House blackout"
+modifier_description = "Tune House is offline."
+duaration = 5.0
+news_texture = ExtResource("4_yq0yh")
+blackout_sites = Array[StringName]([&"tuneHouse"])
+
+[sub_resource type="Resource" id="Blackout_theGame"]
+script = ExtResource("3_modifier")
+modifier_name = "THE GAME blackout"
+modifier_description = "THE GAME is offline."
+duaration = 5.0
+news_texture = ExtResource("5_gdnx3")
+blackout_sites = Array[StringName]([&"theGame"])
+
+[sub_resource type="Resource" id="Blackout_helloStyle"]
+script = ExtResource("3_modifier")
+modifier_name = "Hello Style blackout"
+modifier_description = "Hello Style is offline."
+duaration = 5.0
+news_texture = ExtResource("6_hke3p")
+blackout_sites = Array[StringName]([&"helloStyle"])
 
 [node name="GameManager" type="Node" unique_id=206367923]
 script = ExtResource("2_game")
+game_duration = 60.0
+mini_quota_settings = SubResource("Resource_m2oj3")
 metadata/_custom_type_script = "uid://cyxg16euh2jq6"
 
 [node name="MarketManager" type="Node" parent="." unique_id=641044996]
 script = ExtResource("1_market")
-modifier_list = Array[ExtResource("3_modifier")]([ExtResource("4_m2oj3")])
+modifier_list = Array[ExtResource("3_modifier")]([ExtResource("4_m2oj3"), SubResource("Blackout_morrowFinch"), SubResource("Blackout_tuneHouse"), SubResource("Blackout_theGame"), SubResource("Blackout_helloStyle")])
 
 [node name="RerollTimer" type="Timer" parent="MarketManager" unique_id=417116738]
 

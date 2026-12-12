@@ -38,6 +38,7 @@ func _ready() -> void:
 	if timer == null:
 		return
 
+	game_duration = GameManagerScene.game_duration
 	if not is_finite(game_duration) or game_duration <= 0.0:
 		push_error("Game duration must be finite and positive.")
 		return
@@ -46,8 +47,8 @@ func _ready() -> void:
 
 	current_quota_target = mini_quota_settings.roll_balance_target()
 	quota_changed.emit()
-	timer.wait_time = game_duration
-	timer.start()
+	timer.one_shot = true
+	timer.start(game_duration)
 
 	mini_quota_spawn_timer = Timer.new()
 	mini_quota_spawn_timer.one_shot = true
@@ -92,17 +93,15 @@ func _schedule_next_mini_quota() -> void:
 	mini_quota_spawn_timer.start(mini_quota_settings.roll_spawn_interval_seconds())
 	mini_quota_changed.emit()
 
+func get_game_progress() -> float:
+	if timer == null:
+		return 0.0
+	return clampf(1.0 - timer.time_left / timer.wait_time, 0.0, 1.0)
+
 func _on_mini_quota_spawn_timeout() -> void:
 	if is_game_over:
 		return
-	var elapsed_game_fraction := 0.0
-	if timer != null and timer.wait_time > 0.0:
-		elapsed_game_fraction = clampf(
-			(timer.wait_time - timer.time_left) / timer.wait_time,
-			0.0,
-			1.0
-		)
-	current_mini_quota_amount = roundf(mini_quota_settings.roll_mini_quota_amount(elapsed_game_fraction))
+	current_mini_quota_amount = roundf(mini_quota_settings.roll_mini_quota_amount(get_game_progress()))
 	current_mini_quota_deadline_seconds = mini_quota_settings.roll_mini_quota_deadline_seconds()
 	has_active_mini_quota = true
 	mini_quota_timer.start(current_mini_quota_deadline_seconds)

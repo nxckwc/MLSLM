@@ -42,6 +42,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("Paper")
 script = ExtResource("1_q2kqt")
+site_id = &"helloStyle"
 listing_card_scene = ExtResource("2_7qcan")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1476329771]

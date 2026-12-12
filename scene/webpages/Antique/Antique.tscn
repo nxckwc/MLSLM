@@ -34,6 +34,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("Paper")
 script = ExtResource("1_shop")
+site_id = &"morrowFinch"
 listing_card_scene = ExtResource("2_card")
 
 [node name="SiteInventory" type="Node" parent="." unique_id=2111386140]
