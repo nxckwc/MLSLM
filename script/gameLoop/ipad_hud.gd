@@ -45,7 +45,7 @@ func _refresh_ui() -> void:
 	if _game_manager == null:
 		return
 
-	var due_amount := maxf(_game_manager.current_quota_target - PlayerStats.Money, 0.0)
+	var due_amount := _game_manager.current_quota_target
 	due_amount_label.text = "$%.0f" % due_amount
 	var has_active_task := _game_manager.has_active_mini_quota
 	due_amount_panel.visible = not has_active_task

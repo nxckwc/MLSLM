@@ -45,7 +45,7 @@ func _ready() -> void:
 	if mini_quota_settings == null or not mini_quota_settings.validate():
 		return
 
-	current_quota_target = mini_quota_settings.roll_balance_target()
+	current_quota_target = roundf(mini_quota_settings.roll_balance_target())
 	quota_changed.emit()
 	timer.one_shot = true
 	timer.start(game_duration)
@@ -78,13 +78,20 @@ func pay_current_mini_quota() -> bool:
 	if not try_remove_money(current_mini_quota_amount):
 		return false
 
+	current_quota_target = maxf(0.0, current_quota_target - current_mini_quota_amount)
+	quota_changed.emit()
+
 	has_active_mini_quota = false
 	current_mini_quota_amount = 0.0
 	current_mini_quota_deadline_seconds = 0.0
 	completed_mini_quota_count += 1
 	mini_quota_timer.stop()
-	_schedule_next_mini_quota()
 	SFX.play(&"money_lose")
+	if current_quota_target <= 0.0:
+		mini_quota_changed.emit()
+		_end_game("Debt paid off.", true)
+	else:
+		_schedule_next_mini_quota()
 	return true
 
 func _schedule_next_mini_quota() -> void:
@@ -101,7 +108,10 @@ func get_game_progress() -> float:
 func _on_mini_quota_spawn_timeout() -> void:
 	if is_game_over:
 		return
-	current_mini_quota_amount = roundf(mini_quota_settings.roll_mini_quota_amount(get_game_progress()))
+	current_mini_quota_amount = minf(
+		roundf(mini_quota_settings.roll_mini_quota_amount(get_game_progress())),
+		current_quota_target
+	)
 	current_mini_quota_deadline_seconds = mini_quota_settings.roll_mini_quota_deadline_seconds()
 	has_active_mini_quota = true
 	mini_quota_timer.start(current_mini_quota_deadline_seconds)
@@ -132,6 +142,9 @@ func _end_game(
 	mini_quota_failed: bool = false,
 	bankrupt: bool = false
 ) -> void:
+	
+	SFX.stop_all()
+
 	if is_game_over:
 		return
 

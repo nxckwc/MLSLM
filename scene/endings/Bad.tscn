@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://drl5x6nds67j"]
 
-[ext_resource type="AudioStream" uid="uid://d6ggqbcmf28l" path="res://asset/audio/music/bad end.mp3" id="1_3qocv"]
 [ext_resource type="Texture2D" uid="uid://c2juucdh2wkh5" path="res://asset/endings/good_nobox.jpg" id="2_2b80n"]
 [ext_resource type="AudioStream" uid="uid://c6xbfssv1wfk4" path="res://asset/audio/VoiceLines/Phone/LoanShark/Loan Shark Game Fail.mp3" id="2_6chu6"]
 [ext_resource type="PackedScene" uid="uid://c524jub6b7jcc" path="res://scene/tutorial/dialogue.tscn" id="2_p3fsu"]
@@ -21,10 +20,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1301508035]
-stream = ExtResource("1_3qocv")
-autoplay = true
 
 [node name="Voice" type="AudioStreamPlayer" parent="." unique_id=209457198 groups=["voiceline"]]
 stream = ExtResource("2_6chu6")
