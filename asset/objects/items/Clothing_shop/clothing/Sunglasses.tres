@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://labav3sc283a"]
+
+[ext_resource type="Texture2D" uid="uid://f85woy0n1nw3" path="res://asset/game/item/sunglasses.png" id="1_ctt7g"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="2_8upwm"]
+
+[resource]
+script = ExtResource("2_8upwm")
+item_name = "Sunglasses"
+item_description = "Dark tinted shades that block harsh glare and add instant cool points to any outfit."
+item_texture = ExtResource("1_ctt7g")
+item_category = 4
+item_base_value = 30
+metadata/_custom_type_script = "uid://douidrhumyjry"

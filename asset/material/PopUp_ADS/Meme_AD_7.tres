@@ -10,4 +10,5 @@ headline = "SINGLE? BROKE? LONELY? WE GOT YOU."
 blurb = "Rich local singles are waiting to share their wealth with YOU! Click now to claim your inheritance. Enter your email, password and credit card details to continue."
 bg = Color(0.43462503, 0.1425, 0.57, 1)
 accent = Color(0.98, 0, 0.16333365, 1)
+bait_spawn_count = 5
 metadata/_custom_type_script = "uid://cauctoh7qglyw"

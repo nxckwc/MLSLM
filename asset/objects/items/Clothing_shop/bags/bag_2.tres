@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://d0nlt82v1r3tb"]
+
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_3ov68"]
+[ext_resource type="Texture2D" uid="uid://ywm3itxp81qc" path="res://asset/game/item/Bag_02.png" id="1_l4vp1"]
+
+[resource]
+script = ExtResource("1_3ov68")
+item_name = "Golden Handbag"
+item_description = "A mustard-yellow handbag with a structured design and a charming retro look. Simple, stylish, and effortlessly classy."
+item_texture = ExtResource("1_l4vp1")
+item_category = 4
+item_base_value = 110
+metadata/_custom_type_script = "uid://douidrhumyjry"

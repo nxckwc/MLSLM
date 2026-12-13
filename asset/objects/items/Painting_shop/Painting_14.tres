@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://ddvuhg2vyw8ci"]
+
+[ext_resource type="Texture2D" uid="uid://cux16slb123ah" path="res://asset/game/item/Painting_14.png" id="1_p34np"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_vb23u"]
+
+[resource]
+script = ExtResource("1_vb23u")
+item_name = "Melting Clocks"
+item_description = "Surreal pocket watches drooping like warm cheese in a quiet desert landscape."
+item_texture = ExtResource("1_p34np")
+item_category = 8
+item_base_value = 135
+metadata/_custom_type_script = "uid://douidrhumyjry"

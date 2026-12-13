@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://d0xb771f033li"]
+
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_iexlh"]
+[ext_resource type="Texture2D" uid="uid://butb04dwvwig5" path="res://asset/game/item/Untitled216_20261206220009.png" id="1_kmkt0"]
+
+[resource]
+script = ExtResource("1_iexlh")
+item_name = "Alien Plush"
+item_description = "A soft green extraterrestrial in a party hat; said to hum softly whenever a rare secret is nearby."
+item_texture = ExtResource("1_kmkt0")
+item_category = 1
+item_base_value = 24
+metadata/_custom_type_script = "uid://douidrhumyjry"

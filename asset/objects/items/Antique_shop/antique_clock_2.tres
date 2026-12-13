@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://dbes0w23ejgo"]
+
+[ext_resource type="Texture2D" uid="uid://dsx43rbqffe7" path="res://asset/game/item/antique_clock_2.png" id="1_3mc5a"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_d7r82"]
+
+[resource]
+script = ExtResource("1_d7r82")
+item_name = "Old Clock"
+item_description = "A nostalgic reminder of simpler times, when snoozing wasn't even an option."
+item_texture = ExtResource("1_3mc5a")
+item_category = 0
+item_base_value = 48
+metadata/_custom_type_script = "uid://douidrhumyjry"

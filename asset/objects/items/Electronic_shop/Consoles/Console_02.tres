@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://dlei0ahhgpnfy"]
+
+[ext_resource type="Texture2D" uid="uid://b0ty3y7nsxmj3" path="res://asset/game/item/game console.png" id="1_ddkqk"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_keoi0"]
+
+[resource]
+script = ExtResource("1_keoi0")
+item_name = "Z-Box 5 pro"
+item_description = "A matte-black living-room box with a matching controller, built for marathon co-op nights and rival high scores."
+item_texture = ExtResource("1_ddkqk")
+item_category = 3
+item_quality = 1
+item_base_value = 500
+metadata/_custom_type_script = "uid://douidrhumyjry"

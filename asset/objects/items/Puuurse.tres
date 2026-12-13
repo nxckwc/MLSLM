@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://cfr5rcrlga78w"]
+
+[ext_resource type="Texture2D" uid="uid://b3uxa4evaj7up" path="res://asset/game/item/Bag_05.png" id="1_cxgpo"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_j42rr"]
+
+[resource]
+script = ExtResource("1_j42rr")
+item_name = "Puuurse"
+item_texture = ExtResource("1_cxgpo")
+item_category = 4
+item_base_value = 65
+metadata/_custom_type_script = "uid://douidrhumyjry"

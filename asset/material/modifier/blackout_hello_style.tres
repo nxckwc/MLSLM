@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Modifier" format=3]
+
+[ext_resource type="Script" uid="uid://btuo25gmbc3uk" path="res://script/Mechanics/modifiers/modifer.gd" id="3_modifier"]
+[ext_resource type="Texture2D" uid="uid://cpjpdhmrm6bt6" path="res://asset/UI/UI Websites/Style logo.png" id="6_hke3p"]
+
+[resource]
+script = ExtResource("3_modifier")
+modifier_name = "Hello Style blackout"
+modifier_description = "Hello Style is offline."
+duaration = 5.0
+max_value_modifier = 1.0
+news_texture = ExtResource("6_hke3p")
+blackout_sites = Array[StringName]([&"helloStyle"])

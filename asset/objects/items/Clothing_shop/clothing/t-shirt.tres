@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://cmaknqf2kfhq1"]
+
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_l5v3k"]
+[ext_resource type="Texture2D" uid="uid://dth8y3pmm03py" path="res://asset/game/item/Untitled216_20261206213857.png" id="1_rgwxl"]
+
+[resource]
+script = ExtResource("1_l5v3k")
+item_name = "Rainbow T-Shirt"
+item_description = "A cheerful striped T-shirt featuring bright rainbow colors. Simple, playful, and guaranteed to brighten up any outfit."
+item_texture = ExtResource("1_rgwxl")
+item_category = 4
+item_base_value = 18
+metadata/_custom_type_script = "uid://douidrhumyjry"

@@ -9,6 +9,8 @@ enum StorefrontCondition { ITEM_QUALITY, NEW, LIKE_NEW, GOOD, FAIR, POOR }
 @export var has_asking_price: bool = false
 @export var asking_price: float = 0.0
 
+var is_player_listing := false
+
 var purchase_price: float = 0.0
 var pending_buyer_name: String = ""
 var pending_quantity: int = 0
@@ -20,14 +22,22 @@ var pending_quantity: int = 0
 @export var display_old_price: float = 0.0
 @export var storefront_condition: StorefrontCondition = StorefrontCondition.ITEM_QUALITY
 
-var current_price: float:
+## Hand-priced deals already include their advertised discount.
+var regular_price: float:
 	get:
 		if has_asking_price:
 			return asking_price
-		var market_price: float = MarketManager.get_price(self)
-		if market_price < 0:
-			return float(market_price)
-		return market_price * (1.0 - clampf(deal_discount_percent, 0.0, 100.0) / 100.0)
+		return price_with_adjustment(base_price, -deal_discount_percent)
+
+var current_price: float:
+	get:
+		if is_player_listing:
+			return asking_price
+		return GameManagerScene.get_market_manager().get_store_price(self, regular_price)
+
+static func price_with_adjustment(price: float, adjustment_percent: float) -> float:
+	var multiplier := 1.0 + adjustment_percent / 100.0
+	return roundf(maxf(0.0, price * multiplier) * 100.0) / 100.0
 
 static func from_item(source: Item) -> Listing:
 	var listing := Listing.new()

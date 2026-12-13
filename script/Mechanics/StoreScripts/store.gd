@@ -2,14 +2,17 @@ class_name Store
 extends Control
 
 @export var listing_card_scene: PackedScene = preload("res://scene/webpages/listing_card.tscn")
+@export var site_id: StringName
 
 var site_inventory: SiteInventory
 var _balance_label: Label
 var _listing_grid: GridContainer
+var _market_manager: MarketManagerService
 var _cards_by_listing: Dictionary = {}
 var _listings_by_card: Dictionary = {}
 
 func _ready() -> void:
+	_market_manager = GameManagerScene.get_market_manager()
 	_balance_label = find_child("BalanceLabel", true, false) as Label
 	if _balance_label != null:
 		if not PlayerStats.money_changed.is_connected(_update_balance):
@@ -28,14 +31,14 @@ func _ready() -> void:
 	site_inventory.item_listed.connect(_on_item_listed)
 	site_inventory.item_removed.connect(_on_item_removed)
 	site_inventory.item_purchased.connect(_on_item_purchased)
-	MarketManager.modifier_started.connect(_on_market_modifier_changed)
-	MarketManager.modifier_ended.connect(_on_market_modifier_changed)
+	_market_manager.modifier_started.connect(_on_market_modifier_changed)
+	_market_manager.modifier_ended.connect(_on_market_modifier_changed)
 	var buyer := site_inventory.get_node_or_null("Buyer") as Buyer
 	if buyer == null:
 		push_error("Store requires a Buyer child under SiteInventory.")
 		return
 	buyer.purchase_warning.connect(_on_purchase_warning)
-	for listing: Listing in site_inventory.get_listed_items():
+	for listing: Listing in site_inventory.get_storefront_items():
 		_add_listing_card(listing)
 
 func _update_balance() -> void:
@@ -79,7 +82,7 @@ func _on_purchase_warning(
 		card.show_buyer_warning(buyer_name, quantity, countdown)
 
 func _on_market_modifier_changed(_id: StringName, _modifier: Modifier) -> void:
-	for listing: Listing in site_inventory.get_listed_items():
+	for listing: Listing in site_inventory.get_storefront_items():
 		_add_listing_card(listing)
 
 func _add_listing_card(listing: Listing) -> void:
@@ -94,13 +97,20 @@ func _add_listing_card(listing: Listing) -> void:
 	card.item_name = listing.item_name
 	card.item_texture = listing.item_texture
 	card.item_price = listing.current_price
-	card.old_price = listing.display_old_price
-	if card.old_price <= 0.0 and listing.deal_discount_percent > 0.0:
-		card.old_price = float(MarketManager.get_price(listing))
 	card.stock = listing.quantity
-	card.badge_text = listing.badge_text
-	if card.badge_text.is_empty() and listing.deal_discount_percent > 0.0:
-		card.badge_text = "-%s%%" % String.num(listing.deal_discount_percent)
+	var regular_price := listing.regular_price
+	if card.item_price < regular_price:
+		card.old_price = regular_price
+		var discount := 100.0 * (regular_price - card.item_price) / regular_price
+		card.badge_text = "-%s%%" % String.num(discount, 1).trim_suffix(".0")
+	else:
+		card.old_price = listing.display_old_price
+		card.badge_text = listing.badge_text
+		if listing.deal_discount_percent > 0.0:
+			if card.old_price <= 0.0:
+				card.old_price = listing.base_price
+			if card.badge_text.is_empty():
+				card.badge_text = "-%s%%" % String.num(listing.deal_discount_percent)
 	card.base_rotation = listing.base_rotation
 	card.seller_name = listing.seller_name if not listing.seller_name.is_empty() else "Marketplace"
 	card.description = listing.item_description
@@ -123,7 +133,10 @@ func _add_listing_card(listing: Listing) -> void:
 		_listing_grid.add_child(card)
 		_cards_by_listing[listing] = card
 		_listings_by_card[card] = listing
-	else:
+
+	if listing.quantity <= 0:
+		card.mark_sold()
+	elif card.sold:
 		card.mark_available()
 
 func _on_buy_pressed(panel: PanelContainer) -> void:
@@ -133,20 +146,31 @@ func _on_buy_pressed(panel: PanelContainer) -> void:
 
 	var listing := _listings_by_card.get(card) as Listing
 	if listing == null or listing.quantity < 1:
+		SFX.play(&"shop_sold_out")
 		card.shake()
 		return
 
 	var price := listing.current_price
+
 	if not is_finite(price) or price < 0.0:
 		push_error("Store cannot sell an item with an invalid price.")
+		SFX.play(&"ui_error")
 		card.shake()
 		return
-	if not GameManager.try_remove_money(price):
+
+	if not GameManagerScene.try_remove_money(price):
+		SFX.play(&"ui_error")
 		card.shake()
 		return
+
 	if not site_inventory.purchase_item(listing, 1, "Player"):
 		PlayerStats.Money += price
+		SFX.play(&"ui_error")
 		card.shake()
 		return
+
 	if not PlayerInventory.add_purchased_item(listing, price):
 		push_error("Store could not transfer the purchased item to the player inventory.")
+		return
+
+	SFX.play(&"shop_purchase")

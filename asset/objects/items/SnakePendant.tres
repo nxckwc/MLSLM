@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://b0s8586yiejdd"]
+
+[ext_resource type="Texture2D" uid="uid://csx66r8xkn4ne" path="res://asset/game/item/Jewellery_4.png" id="1_dbvv7"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_flvli"]
+
+[resource]
+script = ExtResource("1_flvli")
+item_name = "Snake Pendant"
+item_texture = ExtResource("1_dbvv7")
+item_category = 10
+item_base_value = 130
+metadata/_custom_type_script = "uid://douidrhumyjry"

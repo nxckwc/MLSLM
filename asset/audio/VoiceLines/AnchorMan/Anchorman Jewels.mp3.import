@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ba0hdmmkv4ubf"
+path="res://.godot/imported/Anchorman Jewels.mp3-9d05be4b0e66c4b6b00ea9a7c90e3979.mp3str"
+
+[deps]
+
+source_file="res://asset/audio/VoiceLines/AnchorMan/Anchorman Jewels.mp3"
+dest_files=["res://.godot/imported/Anchorman Jewels.mp3-9d05be4b0e66c4b6b00ea9a7c90e3979.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

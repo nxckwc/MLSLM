@@ -10,4 +10,5 @@ headline = "DELIVERY SO FAST IT MIGHT KILL YOU."
 blurb = "Your item has been shipped, lost, found, stolen, resold and shipped again. Our delivery guarantee is simple: if it doesn't arrive, we'll dance at your funeral."
 bg = Color(0, 0, 0, 1)
 accent = Color(0.117583275, 0.85, 0.051000003, 1)
+bait_spawn_count = 7
 metadata/_custom_type_script = "uid://cauctoh7qglyw"

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://ykmq8781afx4"]
+
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_4td01"]
+[ext_resource type="Texture2D" uid="uid://bhphattl4tbwm" path="res://asset/game/item/bad-samaritan-game.png" id="1_haxhh"]
+
+[resource]
+script = ExtResource("1_4td01")
+item_name = "Bad Samaritan"
+item_description = "Over-the-shoulder survival horror where you roundhouse-kick angry villagers and manage an attaché case in a shameless genre knockoff."
+item_texture = ExtResource("1_haxhh")
+item_category = 3
+item_base_value = 38
+metadata/_custom_type_script = "uid://douidrhumyjry"

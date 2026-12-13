@@ -11,10 +11,11 @@ func _on_play_pressed() -> void:
 	if game_scene == null:
 		push_error("MainMenu: Game scene is not assigned.")
 		return
-	var error := get_tree().change_scene_to_packed(game_scene)
-	if error != OK:
-		push_error("MainMenu: Could not open game scene: %s" % error_string(error))
+
+	# Fire and forget: this node is freed when the scene changes.
+	SceneTransition.change_scene(game_scene)
 
 
 func _on_quit_pressed() -> void:
+	await SceneTransition.fade_out()
 	get_tree().quit()

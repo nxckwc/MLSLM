@@ -1,0 +1,200 @@
+[gd_scene format=3 uid="uid://nysqwu6nbyp3"]
+
+[ext_resource type="Script" uid="uid://gu1jwnxkxfj0" path="res://script/Mechanics/StoreScripts/store.gd" id="1_4efvd"]
+[ext_resource type="Texture2D" uid="uid://dc3m5b20l7etj" path="res://asset/UI/UI Websites/hotel back.png" id="2_nssu8"]
+[ext_resource type="Script" uid="uid://pw284lwfrvsm" path="res://script/Mechanics/StoreScripts/site_inventory.gd" id="3_i3vm6"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="4_3bc16"]
+[ext_resource type="Resource" uid="uid://bt2a3ar3gbpxr" path="res://asset/objects/items/Aquamarine_ring.tres" id="20_aquamarine_ring"]
+[ext_resource type="Resource" uid="uid://bj5c1yoseu3el" path="res://asset/objects/items/Black_pearl_bracelet.tres" id="21_black_pearl_bracelet"]
+[ext_resource type="Resource" uid="uid://gg0rbi6dkbru" path="res://asset/objects/items/Diamond.tres" id="22_diamond"]
+[ext_resource type="Resource" uid="uid://vvyf0ymtrl4o" path="res://asset/objects/items/Emerald.tres" id="23_emerald"]
+[ext_resource type="Resource" uid="uid://o5i71o1oehbi" path="res://asset/objects/items/Goldbar.tres" id="24_goldbar"]
+[ext_resource type="Resource" uid="uid://btoivr7fo8v0s" path="res://asset/objects/items/Sapphire-ring.tres" id="25_sapphire_ring"]
+[ext_resource type="Resource" uid="uid://daex3py082y82" path="res://asset/objects/items/Sapphire_necklace.tres" id="26_sapphire_necklace"]
+[ext_resource type="Resource" uid="uid://b0s8586yiejdd" path="res://asset/objects/items/SnakePendant.tres" id="27_snakependant"]
+[ext_resource type="Resource" uid="uid://bjvni1m8wmods" path="res://asset/objects/items/amythyst_crystal.tres" id="28_amythyst_crystal"]
+[ext_resource type="Resource" uid="uid://cg8p3534eyigw" path="res://asset/objects/items/blue_pearl_earrings.tres" id="29_blue_pearl_earrings"]
+[ext_resource type="Resource" uid="uid://fee13a666c6m" path="res://asset/objects/items/emerald_earrings.tres" id="30_emerald_earrings"]
+[ext_resource type="Resource" uid="uid://ylock4ph0mrg" path="res://asset/objects/items/emerald_necklace.tres" id="31_emerald_necklace"]
+[ext_resource type="Resource" uid="uid://b2c57knu45uft" path="res://asset/objects/items/moon_earrings.tres" id="32_moon_earrings"]
+[ext_resource type="Resource" uid="uid://da7of8lomar8a" path="res://asset/objects/items/Jewelery_shop/Jewellery_07.tres" id="46_jewellery_07"]
+[ext_resource type="Resource" uid="uid://cqes5arye8kra" path="res://asset/objects/items/Jewelery_shop/Jewellery_09.tres" id="48_jewellery_09"]
+[ext_resource type="Resource" uid="uid://dadscy0q312at" path="res://asset/objects/items/Rare_Gems_shop/rare_gem_05.tres" id="54_rare_gem_05"]
+[ext_resource type="Script" uid="uid://db7vc3v3pjx2c" path="res://script/Mechanics/StoreScripts/buyer.gd" id="10_tw3eh"]
+[ext_resource type="Script" uid="uid://dj2rfenenhl1h" path="res://script/Mechanics/StoreScripts/restocker.gd" id="11_urcbp"]
+[ext_resource type="FontFile" uid="uid://bfsid3ly3t72i" path="res://asset/UI/UI Fonts/Butler-Free-Bd.otf" id="12_kpodn"]
+[ext_resource type="FontFile" uid="uid://cex3l6reugq73" path="res://asset/UI/UI Fonts/LiberationSerif-Bold.ttf" id="12_y8fce"]
+[ext_resource type="FontFile" uid="uid://bgm84p5k73tnc" path="res://asset/UI/UI Fonts/Butler-Free-Med.otf" id="13_ngjm2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ly3w"]
+content_margin_left = 28.0
+content_margin_top = 8.0
+content_margin_right = 28.0
+content_margin_bottom = 10.0
+bg_color = Color(0.5803922, 0.6392157, 0.6666667, 1)
+border_width_bottom = 4
+border_color = Color(0.84313726, 0.827451, 0.8117647, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_l1f8f"]
+font = ExtResource("12_y8fce")
+font_size = 56
+font_color = Color(0.07450981, 0.09803922, 0.09803922, 1)
+shadow_color = Color(0.9019608, 0.9019608, 0.9019608, 1)
+shadow_offset = Vector2(2, 2)
+
+[sub_resource type="LabelSettings" id="Trade"]
+font = ExtResource("13_ngjm2")
+font_size = 15
+font_color = Color(0.98, 0.88, 0.7, 1)
+
+[sub_resource type="LabelSettings" id="Caption"]
+font = ExtResource("13_ngjm2")
+font_size = 12
+font_color = Color(0.98, 0.95, 0.87, 0.75)
+
+[sub_resource type="LabelSettings" id="Balance"]
+font = ExtResource("12_kpodn")
+font_size = 22
+font_color = Color(0.98, 0.95, 0.87, 1)
+
+[sub_resource type="StyleBoxFlat" id="Banner"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+bg_color = Color(0.063, 0.031, 0.031, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.282, 0.455, 0.455, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(0.831, 0.384, 0.275, 1)
+shadow_size = 1
+shadow_offset = Vector2(3, 3)
+
+[sub_resource type="LabelSettings" id="Shelf"]
+font = ExtResource("12_kpodn")
+font_size = 22
+font_color = Color(0.95, 0.8, 0.55, 1)
+
+[node name="Hierloom Hotel" type="Control" unique_id=572802226]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4efvd")
+metadata/_custom_type_script = "uid://gu1jwnxkxfj0"
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=191207858]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 56.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_nssu8")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="SiteInventory" type="Node" parent="." unique_id=835410316]
+script = ExtResource("3_i3vm6")
+item_pool = Array[ExtResource("4_3bc16")]([ExtResource("20_aquamarine_ring"), ExtResource("21_black_pearl_bracelet"), ExtResource("22_diamond"), ExtResource("23_emerald"), ExtResource("24_goldbar"), ExtResource("25_sapphire_ring"), ExtResource("26_sapphire_necklace"), ExtResource("27_snakependant"), ExtResource("28_amythyst_crystal"), ExtResource("29_blue_pearl_earrings"), ExtResource("30_emerald_earrings"), ExtResource("31_emerald_necklace"), ExtResource("32_moon_earrings"), ExtResource("46_jewellery_07"), ExtResource("48_jewellery_09"), ExtResource("54_rare_gem_05")])
+
+[node name="Buyer" type="Node" parent="SiteInventory" unique_id=61333650]
+script = ExtResource("10_tw3eh")
+
+[node name="Restocker" type="Node" parent="SiteInventory" unique_id=928748939]
+script = ExtResource("11_urcbp")
+
+[node name="Page" type="VBoxContainer" parent="." unique_id=2006540734]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="ShopSign" type="PanelContainer" parent="Page" unique_id=449291120]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8ly3w")
+
+[node name="Header" type="HBoxContainer" parent="Page/ShopSign" unique_id=1867727156]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Store" type="VBoxContainer" parent="Page/ShopSign/Header" unique_id=1599296407]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = -3
+
+[node name="SiteName" type="Label" parent="Page/ShopSign/Header/Store" unique_id=377662480]
+layout_mode = 2
+text = "Heirloom Hotel"
+label_settings = SubResource("LabelSettings_l1f8f")
+
+[node name="Trade" type="Label" parent="Page/ShopSign/Header/Store" unique_id=636404922]
+layout_mode = 2
+label_settings = SubResource("Trade")
+
+[node name="Wallet" type="VBoxContainer" parent="Page/ShopSign/Header" unique_id=1716673925]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = -2
+
+[node name="Caption" type="Label" parent="Page/ShopSign/Header/Wallet" unique_id=44207010]
+layout_mode = 2
+text = "Balance"
+label_settings = SubResource("Caption")
+horizontal_alignment = 2
+
+[node name="BalanceLabel" type="Label" parent="Page/ShopSign/Header/Wallet" unique_id=828332330]
+layout_mode = 2
+text = "$999.00"
+label_settings = SubResource("Balance")
+horizontal_alignment = 2
+
+[node name="ListingScroll" type="ScrollContainer" parent="Page" unique_id=258049539]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Inset" type="MarginContainer" parent="Page/ListingScroll" unique_id=296298643]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 20
+
+[node name="Stock" type="VBoxContainer" parent="Page/ListingScroll/Inset" unique_id=1906629454]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ShelfBanner" type="PanelContainer" parent="Page/ListingScroll/Inset/Stock" unique_id=405700739]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_styles/panel = SubResource("Banner")
+
+[node name="ShelfTitle" type="Label" parent="Page/ListingScroll/Inset/Stock/ShelfBanner" unique_id=192419175]
+visible = false
+layout_mode = 2
+text = "Now Spinning"
+label_settings = SubResource("Shelf")
+
+[node name="ListingGrid" type="GridContainer" parent="Page/ListingScroll/Inset/Stock" unique_id=1589768228]
+layout_mode = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
+columns = 2

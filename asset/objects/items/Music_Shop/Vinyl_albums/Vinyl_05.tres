@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://b67i5wcbb63k0"]
+
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_h7cgn"]
+[ext_resource type="Texture2D" uid="uid://cptpcpa1bhx2g" path="res://asset/game/item/Album_5.png" id="1_wet6n"]
+
+[resource]
+script = ExtResource("1_h7cgn")
+item_name = "Prism (Vinyl)"
+item_description = "Minimalist ambient electronica with soft, overlapping pastel rhythms."
+item_texture = ExtResource("1_wet6n")
+item_category = 9
+item_base_value = 35
+metadata/_custom_type_script = "uid://douidrhumyjry"

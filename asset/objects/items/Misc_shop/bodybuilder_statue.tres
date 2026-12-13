@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://buxr10w8q0rhh"]
+
+[ext_resource type="Texture2D" uid="uid://boikq7dyp04yt" path="res://asset/game/item/golden trophy.png" id="1_gnifc"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_t4abl"]
+
+[resource]
+script = ExtResource("1_t4abl")
+item_name = "Bodybuilder Trophy"
+item_description = "A prestigious award celebrating the finest achievements in the world of muscle, dedication, and excessive protein consumption. "
+item_texture = ExtResource("1_gnifc")
+item_category = 7
+item_base_value = 38
+metadata/_custom_type_script = "uid://douidrhumyjry"

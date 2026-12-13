@@ -1,0 +1,203 @@
+[gd_scene format=3 uid="uid://wfr36amn4fb3"]
+
+[ext_resource type="Script" uid="uid://gu1jwnxkxfj0" path="res://script/Mechanics/StoreScripts/store.gd" id="1_8snuf"]
+[ext_resource type="Texture2D" uid="uid://c5ym6wn4t62so" path="res://asset/UI/UI Websites/tune house background.png" id="2_d5bep"]
+[ext_resource type="Script" uid="uid://pw284lwfrvsm" path="res://script/Mechanics/StoreScripts/site_inventory.gd" id="3_8b6du"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="4_m7mnk"]
+[ext_resource type="Resource" uid="uid://q7fghwatgos7" path="res://asset/objects/items/Music_Shop/CDs_Albums/CD_01.tres" id="40_cd_01"]
+[ext_resource type="Resource" uid="uid://0xny0k0jewkq" path="res://asset/objects/items/Music_Shop/CDs_Albums/CD_02.tres" id="41_cd_02"]
+[ext_resource type="Resource" uid="uid://duecv5f0tjlb6" path="res://asset/objects/items/Music_Shop/CDs_Albums/CD_03.tres" id="42_cd_03"]
+[ext_resource type="Resource" uid="uid://bhom3m71frueg" path="res://asset/objects/items/Music_Shop/CDs_Albums/CD_04.tres" id="43_cd_04"]
+[ext_resource type="Resource" uid="uid://8u11dvxx03b8" path="res://asset/objects/items/Music_Shop/CDs_Albums/CD_05.tres" id="44_cd_05"]
+[ext_resource type="Resource" uid="uid://depskitu2eosk" path="res://asset/objects/items/Music_Shop/CDs_Albums/CD_06.tres" id="45_cd_06"]
+[ext_resource type="Resource" uid="uid://clkvidmrw8ynt" path="res://asset/objects/items/Music_Shop/CDs_Albums/CD_07.tres" id="46_cd_07"]
+[ext_resource type="Resource" uid="uid://dw5d0exgij47h" path="res://asset/objects/items/Music_Shop/CDs_Albums/CD_08.tres" id="47_cd_08"]
+[ext_resource type="Resource" uid="uid://bpwgll3arrhyj" path="res://asset/objects/items/Music_Shop/CDs_Albums/CD_09.tres" id="48_cd_09"]
+[ext_resource type="Resource" uid="uid://hgeokwpnvo76" path="res://asset/objects/items/Music_Shop/CDs_Albums/CD_10.tres" id="49_cd_10"]
+[ext_resource type="Resource" uid="uid://babkbv2c5a15v" path="res://asset/objects/items/Music_Shop/Music_Hardwares/Music_Hardware_01.tres" id="50_music_hardware_01"]
+[ext_resource type="Resource" uid="uid://r8vj4r7n3wws" path="res://asset/objects/items/Music_Shop/Music_Hardwares/Music_Hardware_02.tres" id="51_music_hardware_02"]
+[ext_resource type="Resource" uid="uid://dgk5fp3gvef3a" path="res://asset/objects/items/Music_Shop/Vinyl_albums/Vinyl_01.tres" id="52_vinyl_01"]
+[ext_resource type="Resource" uid="uid://bsg617ornxvfk" path="res://asset/objects/items/Music_Shop/Vinyl_albums/Vinyl_02.tres" id="53_vinyl_02"]
+[ext_resource type="Resource" uid="uid://7pnpv0i4eygx" path="res://asset/objects/items/Music_Shop/Vinyl_albums/Vinyl_03.tres" id="54_vinyl_03"]
+[ext_resource type="Resource" uid="uid://danqc5ttv5f5l" path="res://asset/objects/items/Music_Shop/Vinyl_albums/Vinyl_04.tres" id="55_vinyl_04"]
+[ext_resource type="Resource" uid="uid://b67i5wcbb63k0" path="res://asset/objects/items/Music_Shop/Vinyl_albums/Vinyl_05.tres" id="56_vinyl_05"]
+[ext_resource type="Resource" uid="uid://cblbaprlmys50" path="res://asset/objects/items/Music_Shop/Vinyl_albums/Vinyl_06.tres" id="57_vinyl_06"]
+[ext_resource type="Resource" uid="uid://f6kwvfnhal1n" path="res://asset/objects/items/Music_Shop/Vinyl_albums/Vinyl_07.tres" id="58_vinyl_07"]
+[ext_resource type="Resource" uid="uid://bmsb3vx4foqa5" path="res://asset/objects/items/Music_Shop/Vinyl_albums/Vinyl_08.tres" id="59_vinyl_08"]
+[ext_resource type="Script" uid="uid://db7vc3v3pjx2c" path="res://script/Mechanics/StoreScripts/buyer.gd" id="6_d5bep"]
+[ext_resource type="Script" uid="uid://dj2rfenenhl1h" path="res://script/Mechanics/StoreScripts/restocker.gd" id="7_nderr"]
+[ext_resource type="FontFile" uid="uid://bfsid3ly3t72i" path="res://asset/UI/UI Fonts/Butler-Free-Bd.otf" id="12_d5bep"]
+[ext_resource type="FontFile" uid="uid://bgm84p5k73tnc" path="res://asset/UI/UI Fonts/Butler-Free-Med.otf" id="13_med"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ly3w"]
+content_margin_left = 28.0
+content_margin_top = 8.0
+content_margin_right = 28.0
+content_margin_bottom = 10.0
+bg_color = Color(0.831, 0.384, 0.275, 1)
+border_width_bottom = 4
+border_color = Color(0.816, 0.533, 0.282, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_l1f8f"]
+font = ExtResource("12_d5bep")
+font_size = 40
+font_color = Color(0.98, 0.95, 0.87, 1)
+shadow_color = Color(0.16, 0.08, 0.06, 1)
+shadow_offset = Vector2(2, 2)
+
+[sub_resource type="LabelSettings" id="Trade"]
+font = ExtResource("13_med")
+font_size = 15
+font_color = Color(0.98, 0.88, 0.7, 1)
+
+[sub_resource type="LabelSettings" id="Caption"]
+font = ExtResource("13_med")
+font_size = 12
+font_color = Color(0.98, 0.95, 0.87, 0.75)
+
+[sub_resource type="LabelSettings" id="Balance"]
+font = ExtResource("12_d5bep")
+font_size = 22
+font_color = Color(0.98, 0.95, 0.87, 1)
+
+[sub_resource type="StyleBoxFlat" id="Banner"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+bg_color = Color(0.063, 0.031, 0.031, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.282, 0.455, 0.455, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(0.831, 0.384, 0.275, 1)
+shadow_size = 1
+shadow_offset = Vector2(3, 3)
+
+[sub_resource type="LabelSettings" id="Shelf"]
+font = ExtResource("12_d5bep")
+font_size = 22
+font_color = Color(0.95, 0.8, 0.55, 1)
+
+[node name="TuneHouse" type="Control" unique_id=572802226]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8snuf")
+site_id = &"tuneHouse"
+metadata/_custom_type_script = "uid://gu1jwnxkxfj0"
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=191207858]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 56.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_d5bep")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="SiteInventory" type="Node" parent="." unique_id=835410316]
+script = ExtResource("3_8b6du")
+item_pool = Array[ExtResource("4_m7mnk")]([ExtResource("40_cd_01"), ExtResource("41_cd_02"), ExtResource("42_cd_03"), ExtResource("43_cd_04"), ExtResource("44_cd_05"), ExtResource("45_cd_06"), ExtResource("46_cd_07"), ExtResource("47_cd_08"), ExtResource("48_cd_09"), ExtResource("49_cd_10"), ExtResource("50_music_hardware_01"), ExtResource("51_music_hardware_02"), ExtResource("52_vinyl_01"), ExtResource("53_vinyl_02"), ExtResource("54_vinyl_03"), ExtResource("55_vinyl_04"), ExtResource("56_vinyl_05"), ExtResource("57_vinyl_06"), ExtResource("58_vinyl_07"), ExtResource("59_vinyl_08")])
+
+[node name="Buyer" type="Node" parent="SiteInventory" unique_id=61333650]
+script = ExtResource("6_d5bep")
+
+[node name="Restocker" type="Node" parent="SiteInventory" unique_id=928748939]
+script = ExtResource("7_nderr")
+
+[node name="Page" type="VBoxContainer" parent="." unique_id=2006540734]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="ShopSign" type="PanelContainer" parent="Page" unique_id=449291120]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8ly3w")
+
+[node name="Header" type="HBoxContainer" parent="Page/ShopSign" unique_id=1867727156]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Store" type="VBoxContainer" parent="Page/ShopSign/Header" unique_id=1599296407]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = -3
+
+[node name="SiteName" type="Label" parent="Page/ShopSign/Header/Store" unique_id=377662480]
+layout_mode = 2
+text = "Tune House"
+label_settings = SubResource("LabelSettings_l1f8f")
+
+[node name="Trade" type="Label" parent="Page/ShopSign/Header/Store" unique_id=636404922]
+layout_mode = 2
+text = "Records  ·  Tapes  ·  Hi-Fi"
+label_settings = SubResource("Trade")
+
+[node name="Wallet" type="VBoxContainer" parent="Page/ShopSign/Header" unique_id=1716673925]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = -2
+
+[node name="Caption" type="Label" parent="Page/ShopSign/Header/Wallet" unique_id=44207010]
+layout_mode = 2
+text = "Balance"
+label_settings = SubResource("Caption")
+horizontal_alignment = 2
+
+[node name="BalanceLabel" type="Label" parent="Page/ShopSign/Header/Wallet" unique_id=828332330]
+layout_mode = 2
+text = "$999.00"
+label_settings = SubResource("Balance")
+horizontal_alignment = 2
+
+[node name="ListingScroll" type="ScrollContainer" parent="Page" unique_id=258049539]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Inset" type="MarginContainer" parent="Page/ListingScroll" unique_id=296298643]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 20
+
+[node name="Stock" type="VBoxContainer" parent="Page/ListingScroll/Inset" unique_id=1906629454]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ShelfBanner" type="PanelContainer" parent="Page/ListingScroll/Inset/Stock" unique_id=405700739]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_styles/panel = SubResource("Banner")
+
+[node name="ShelfTitle" type="Label" parent="Page/ListingScroll/Inset/Stock/ShelfBanner" unique_id=192419175]
+layout_mode = 2
+text = "Now Spinning"
+label_settings = SubResource("Shelf")
+
+[node name="ListingGrid" type="GridContainer" parent="Page/ListingScroll/Inset/Stock" unique_id=1589768228]
+layout_mode = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
+columns = 3

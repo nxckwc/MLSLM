@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://c1abu1svw11cb"]
+
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_7v86w"]
+[ext_resource type="Texture2D" uid="uid://c6sgymucj75d2" path="res://asset/game/item/gamebox-1.png" id="1_m225g"]
+
+[resource]
+script = ExtResource("1_7v86w")
+item_name = "BoxBoy: 555"
+item_description = "Flip greasy burgers while fending off haunted fryer baskets in this chaotic midnight diner simulator."
+item_texture = ExtResource("1_m225g")
+item_category = 3
+item_base_value = 32
+metadata/_custom_type_script = "uid://douidrhumyjry"

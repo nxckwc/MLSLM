@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://f6kwvfnhal1n"]
+
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_5ps2b"]
+[ext_resource type="Texture2D" uid="uid://c1nhe505ka4jm" path="res://asset/game/item/Album_7.png" id="1_jye5l"]
+
+[resource]
+script = ExtResource("1_5ps2b")
+item_name = "Hits From The Moon (Vinyl)"
+item_description = "Retro space-age pop and quirky sci-fi melodies straight out of orbit."
+item_texture = ExtResource("1_jye5l")
+item_category = 9
+item_base_value = 45
+metadata/_custom_type_script = "uid://douidrhumyjry"

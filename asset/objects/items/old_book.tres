@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://dc6slinu31e4d"]
+
+[ext_resource type="Texture2D" uid="uid://btxyd0ib7gfcm" path="res://asset/game/item/cursed book.png" id="1_cf2sv"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_lotxj"]
+
+[resource]
+script = ExtResource("1_lotxj")
+item_name = "Old Book"
+item_texture = ExtResource("1_cf2sv")
+item_category = 0
+item_base_value = 30
+metadata/_custom_type_script = "uid://douidrhumyjry"

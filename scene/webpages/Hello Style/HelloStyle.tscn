@@ -1,0 +1,170 @@
+[gd_scene format=3 uid="uid://c016yqgc7m3qd"]
+
+[ext_resource type="Script" uid="uid://gu1jwnxkxfj0" path="res://script/Mechanics/StoreScripts/store.gd" id="1_q2kqt"]
+[ext_resource type="PackedScene" uid="uid://cv5i8gjt2ysu2" path="res://scene/webpages/Hello Style/listing_card_Hello_Style.tscn" id="2_7qcan"]
+[ext_resource type="Texture2D" uid="uid://dxljosr7t57fx" path="res://asset/UI/UI Websites/hello style background.png" id="3_7qcan"]
+[ext_resource type="Script" uid="uid://pw284lwfrvsm" path="res://script/Mechanics/StoreScripts/site_inventory.gd" id="3_hkme5"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="5_3kate"]
+[ext_resource type="Resource" uid="uid://ckhljhcdsl6fo" path="res://asset/objects/items/Dazzle_Bag.tres" id="20_dazzle_bag"]
+[ext_resource type="Resource" uid="uid://bkvd5xw5o4ea6" path="res://asset/objects/items/Old_Boot.tres" id="21_old_boot"]
+[ext_resource type="Resource" uid="uid://cfr5rcrlga78w" path="res://asset/objects/items/Puuurse.tres" id="22_puuurse"]
+[ext_resource type="Resource" uid="uid://bos27veouokue" path="res://asset/objects/items/Clothing_shop/bags/bag_1.tres" id="40_bag_1"]
+[ext_resource type="Resource" uid="uid://d0nlt82v1r3tb" path="res://asset/objects/items/Clothing_shop/bags/bag_2.tres" id="41_bag_2"]
+[ext_resource type="Resource" uid="uid://cj7pf0e2ey81p" path="res://asset/objects/items/Clothing_shop/bags/bag_3.tres" id="42_bag_3"]
+[ext_resource type="Resource" uid="uid://b2it505g4hlmt" path="res://asset/objects/items/Clothing_shop/bags/bag_4.tres" id="43_bag_4"]
+[ext_resource type="Resource" uid="uid://bgek41n6jp0ww" path="res://asset/objects/items/Clothing_shop/bags/bag_6.tres" id="45_bag_6"]
+[ext_resource type="Resource" uid="uid://cmdqo4pfn0qn3" path="res://asset/objects/items/Clothing_shop/bags/bag_7.tres" id="46_bag_7"]
+[ext_resource type="Resource" uid="uid://dh6i2mf6addcy" path="res://asset/objects/items/Clothing_shop/bags/bag_8.tres" id="47_bag_8"]
+[ext_resource type="Resource" uid="uid://djfimlyv4t2e6" path="res://asset/objects/items/Clothing_shop/clothing/Shorts.tres" id="49_shorts"]
+[ext_resource type="Resource" uid="uid://labav3sc283a" path="res://asset/objects/items/Clothing_shop/clothing/Sunglasses.tres" id="50_sunglasses"]
+[ext_resource type="Resource" uid="uid://p2jb0p5qsge1" path="res://asset/objects/items/Clothing_shop/clothing/bracelet.tres" id="51_bracelet"]
+[ext_resource type="Resource" uid="uid://bd7yxcqrjrph3" path="res://asset/objects/items/Clothing_shop/clothing/hoodie.tres" id="53_hoodie"]
+[ext_resource type="Resource" uid="uid://bxun5hfvwgx7p" path="res://asset/objects/items/Clothing_shop/clothing/roller_skates.tres" id="54_roller_skates"]
+[ext_resource type="Resource" uid="uid://dvut0s6r3mw4t" path="res://asset/objects/items/Clothing_shop/clothing/skirt.tres" id="55_skirt"]
+[ext_resource type="Resource" uid="uid://nvveg4gytvgh" path="res://asset/objects/items/Clothing_shop/clothing/socks.tres" id="56_socks"]
+[ext_resource type="Resource" uid="uid://bx2tpvikaqije" path="res://asset/objects/items/Clothing_shop/clothing/sweater.tres" id="57_sweater"]
+[ext_resource type="Resource" uid="uid://cmaknqf2kfhq1" path="res://asset/objects/items/Clothing_shop/clothing/t-shirt.tres" id="58_t_shirt"]
+[ext_resource type="Script" uid="uid://db7vc3v3pjx2c" path="res://script/Mechanics/StoreScripts/buyer.gd" id="8_7r7u5"]
+[ext_resource type="Script" uid="uid://dj2rfenenhl1h" path="res://script/Mechanics/StoreScripts/restocker.gd" id="9_s64bl"]
+[ext_resource type="FontFile" uid="uid://ddp32cec6huho" path="res://asset/UI/UI Fonts/LinLibertine_RZ.ttf" id="11_nc8xo"]
+
+[sub_resource type="StyleBoxFlat" id="Paper"]
+bg_color = Color(0.96, 0.94, 0.89, 1)
+
+[sub_resource type="StyleBoxFlat" id="ShopSign"]
+content_margin_left = 36.0
+content_margin_top = 14.0
+content_margin_right = 36.0
+content_margin_bottom = 18.0
+bg_color = Color(0.5568628, 0.6, 0.69803923, 1)
+border_width_bottom = 3
+border_color = Color(0.67, 0.55, 0.34, 1)
+
+[sub_resource type="SystemFont" id="Serif"]
+font_names = PackedStringArray("Georgia", "Liberation Serif", "DejaVu Serif")
+subpixel_positioning = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_ir5wq"]
+font = ExtResource("11_nc8xo")
+font_size = 50
+font_color = Color(0.9764706, 0.9254902, 0.7411765, 1)
+outline_color = Color(0.31061712, 0.31061712, 0.3106171, 1)
+shadow_size = 5
+shadow_color = Color(0.92558056, 0.63918775, 0.5033105, 1)
+shadow_offset = Vector2(2, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_vh757"]
+font = ExtResource("11_nc8xo")
+font_size = 22
+font_color = Color(0.9764706, 0.9254902, 0.7411765, 1)
+shadow_size = 2
+shadow_color = Color(0.9254902, 0.6392157, 0.5019608, 1)
+shadow_offset = Vector2(2, 2)
+
+[node name="Hello Style" type="PanelContainer" unique_id=2025102415]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("Paper")
+script = ExtResource("1_q2kqt")
+listing_card_scene = ExtResource("2_7qcan")
+site_id = &"helloStyle"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1476329771]
+layout_mode = 2
+texture = ExtResource("3_7qcan")
+
+[node name="SiteInventory" type="Node" parent="." unique_id=872936434]
+script = ExtResource("3_hkme5")
+item_pool = Array[ExtResource("5_3kate")]([ExtResource("20_dazzle_bag"), ExtResource("21_old_boot"), ExtResource("22_puuurse"), ExtResource("40_bag_1"), ExtResource("41_bag_2"), ExtResource("42_bag_3"), ExtResource("43_bag_4"), ExtResource("45_bag_6"), ExtResource("46_bag_7"), ExtResource("47_bag_8"), ExtResource("49_shorts"), ExtResource("50_sunglasses"), ExtResource("51_bracelet"), ExtResource("53_hoodie"), ExtResource("54_roller_skates"), ExtResource("55_skirt"), ExtResource("56_socks"), ExtResource("57_sweater"), ExtResource("58_t_shirt")])
+
+[node name="Buyer" type="Node" parent="SiteInventory" unique_id=807306051]
+script = ExtResource("8_7r7u5")
+
+[node name="Restocker" type="Node" parent="SiteInventory" unique_id=1783765572]
+script = ExtResource("9_s64bl")
+
+[node name="Page" type="VBoxContainer" parent="." unique_id=489989063]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="ShopSign" type="PanelContainer" parent="Page" unique_id=334485801]
+layout_mode = 2
+theme_override_styles/panel = SubResource("ShopSign")
+
+[node name="Header" type="HBoxContainer" parent="Page/ShopSign" unique_id=1996625815]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Store" type="VBoxContainer" parent="Page/ShopSign/Header" unique_id=1289086078]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="SiteName" type="Label" parent="Page/ShopSign/Header/Store" unique_id=703698930]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.95, 0.87, 1)
+theme_override_fonts/font = SubResource("Serif")
+theme_override_font_sizes/font_size = 40
+text = "Hello Style"
+label_settings = SubResource("LabelSettings_ir5wq")
+horizontal_alignment = 1
+
+[node name="Trade" type="Label" parent="Page/ShopSign/Header/Store" unique_id=704214960]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.87, 0.81, 0.67, 1)
+theme_override_font_sizes/font_size = 15
+text = "Say It With Style"
+label_settings = SubResource("LabelSettings_vh757")
+horizontal_alignment = 1
+
+[node name="Wallet" type="VBoxContainer" parent="Page/ShopSign/Header" unique_id=1014362199]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 0
+
+[node name="Caption" type="Label" parent="Page/ShopSign/Header/Wallet" unique_id=990928515]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.87, 0.81, 0.67, 1)
+theme_override_font_sizes/font_size = 14
+text = "Balance"
+horizontal_alignment = 2
+
+[node name="BalanceLabel" type="Label" parent="Page/ShopSign/Header/Wallet" unique_id=229977342]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.95, 0.87, 1)
+theme_override_fonts/font = SubResource("Serif")
+theme_override_font_sizes/font_size = 28
+text = "$999.00"
+horizontal_alignment = 2
+
+[node name="ListingScroll" type="ScrollContainer" parent="Page" unique_id=1989883746]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Inset" type="MarginContainer" parent="Page/ListingScroll" unique_id=1457470787]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 30
+
+[node name="Stock" type="VBoxContainer" parent="Page/ListingScroll/Inset" unique_id=1072761862]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ShelfTitle" type="Label" parent="Page/ListingScroll/Inset/Stock" unique_id=221899271]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.27, 0.23, 0.18, 1)
+theme_override_fonts/font = SubResource("Serif")
+theme_override_font_sizes/font_size = 28
+
+[node name="ListingGrid" type="GridContainer" parent="Page/ListingScroll/Inset/Stock" unique_id=500779558]
+layout_mode = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 24
+columns = 4

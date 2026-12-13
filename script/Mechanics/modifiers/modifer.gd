@@ -14,6 +14,17 @@ extends Resource
 @export var min_value_modifier: float = 1
 @export var max_value_modifier: float = 1.5
 
+@export_category("Modifier News")
+enum NewsAnchor { MAN, WOMAN }
+@export var news_anchor: NewsAnchor = NewsAnchor.MAN
+@export var news_item: Item
+@export var news_texture: Texture2D
+@export var voiceline: AudioStream
+@export var end_voiceline: AudioStream
+
+@export_category("Site Blackout")
+@export var blackout_sites: Array[StringName] = []
+
 var _active_price_multiplier: float = 1.0
 
 func begin_effect() -> void:
@@ -21,3 +32,16 @@ func begin_effect() -> void:
 
 func apply(_item: Item, current_price: float) -> float:
 	return current_price * _active_price_multiplier
+
+func get_news_texture() -> Texture2D:
+	if news_texture != null:
+		return news_texture
+
+	return news_item.item_texture if news_item != null else null
+
+func get_voiceline(started: bool) -> AudioStream:
+	return voiceline if started else end_voiceline
+
+func blocks_site(site_id: StringName) -> bool:
+	return blackout_sites.has(site_id)
+	

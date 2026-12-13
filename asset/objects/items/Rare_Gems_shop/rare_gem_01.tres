@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://baywrqhilps15"]
+
+[ext_resource type="Texture2D" uid="uid://c67whj5l6ayum" path="res://asset/game/item/diamond.png" id="1_djfxp"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_xyaeu"]
+
+[resource]
+script = ExtResource("1_xyaeu")
+item_name = "Diamond"
+item_description = "A crisp, sparkling diamond cut to catch every eye and fetch top coin at the market."
+item_texture = ExtResource("1_djfxp")
+item_category = 2
+metadata/_custom_type_script = "uid://douidrhumyjry"

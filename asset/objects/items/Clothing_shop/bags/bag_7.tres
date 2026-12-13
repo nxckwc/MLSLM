@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://cmdqo4pfn0qn3"]
+
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_4xakt"]
+[ext_resource type="Texture2D" uid="uid://ly68s277rys3" path="res://asset/game/item/Bag_07.png" id="1_jl11l"]
+
+[resource]
+script = ExtResource("1_4xakt")
+item_name = "Casual Blue Bag"
+item_description = "A relaxed dark-blue bag with a soft shape and practical design. Perfect for carrying your essentials without sacrificing style."
+item_texture = ExtResource("1_jl11l")
+item_category = 4
+item_base_value = 32
+metadata/_custom_type_script = "uid://douidrhumyjry"

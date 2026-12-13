@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://b0kmsqeas46sc"]
+
+[ext_resource type="Texture2D" uid="uid://cugtl20gqq67m" path="res://asset/game/item/Painting_2.png" id="1_cnndg"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_yusqg"]
+
+[resource]
+script = ExtResource("1_yusqg")
+item_name = "The Dance Class"
+item_description = "Graceful ballerinas mid rehearsal, captured in warm, dreamy brushstrokes."
+item_texture = ExtResource("1_cnndg")
+item_category = 8
+item_base_value = 110
+metadata/_custom_type_script = "uid://douidrhumyjry"

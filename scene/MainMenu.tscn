@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://6bru5hid4ihx" path="res://script/main_menu.gd" id="1_menu"]
 [ext_resource type="PackedScene" uid="uid://bl51ags1sdl6o" path="res://scene/main.tscn" id="2_game"]
-[ext_resource type="Texture2D" uid="uid://cs5r1u21p6uvh" path="res://asset/game/environment/mainmenu.png" id="3_sks6p"]
+[ext_resource type="Texture2D" uid="uid://dqnm2sw4j1jcj" path="res://asset/game/Backgrounds/MainMenu.png" id="3_background"]
+[ext_resource type="AudioStream" uid="uid://rgeedc2jm8l6" path="res://asset/audio/music/main menu.wav" id="3_tf3dk"]
+[ext_resource type="Theme" uid="uid://dw54ele62fqtw" path="res://asset/material/theme/main_menu_theme.tres" id="4_theme"]
 
 [node name="MainMenu" type="Control" unique_id=744489284]
 layout_mode = 3
@@ -13,6 +15,10 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_menu")
 game_scene = ExtResource("2_game")
+
+[node name="Background Music" type="AudioStreamPlayer2D" parent="." unique_id=1072360246]
+stream = ExtResource("3_tf3dk")
+autoplay = true
 
 [node name="Background" type="TextureRect" parent="." unique_id=388646179]
 layout_mode = 1
@@ -37,11 +43,13 @@ theme_override_constants/separation = 8
 [node name="PlayButton" type="Button" parent="VBoxContainer" unique_id=626268906]
 custom_minimum_size = Vector2(200, 40)
 layout_mode = 2
+theme_type_variation = &"MainMenuPlayButton"
 text = "Play"
 
 [node name="QuitButton" type="Button" parent="VBoxContainer" unique_id=523369873]
 custom_minimum_size = Vector2(200, 40)
 layout_mode = 2
+theme_type_variation = &"MainMenuQuitButton"
 text = "Quit"
 
 [connection signal="pressed" from="VBoxContainer/PlayButton" to="." method="_on_play_pressed"]

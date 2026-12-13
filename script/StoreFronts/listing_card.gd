@@ -4,6 +4,7 @@ extends PanelContainer
 
 signal buy_pressed(card: PanelContainer)
 signal resale_price_selected(item: Listing, adjustment_percent: float)
+signal cancel_pressed
 
 enum Condition { NEW, LIKE_NEW, GOOD, FAIR, POOR }
 const CONDITION_NAMES := ["New", "Like new", "Good", "Fair", "Poor"]
@@ -69,6 +70,7 @@ var sold := false
 var _can_be_purchased := true
 var _is_owned_inventory_item := false
 var _owned_listing: Listing
+var _is_player_listing := false
 var _warning_remaining: float = 0.0
 var _warning_buyer_name: String = ""
 var _warning_quantity: int = 0
@@ -89,13 +91,15 @@ func _ready() -> void:
 	resized.connect(func(): pivot_offset = size / 2.0)
 	_refresh()
 	if not Engine.is_editor_hint():
-		if _can_be_purchased:
+		if _is_player_listing:
+			buy_button.text = "CANCEL"
+			buy_button.theme_type_variation = &"ListingCancelButton"
+			buy_button.pressed.connect(func(): cancel_pressed.emit())
+		elif _can_be_purchased:
 			buy_button.pressed.connect(func(): buy_pressed.emit(self))
 			_start_pulse()
 		else:
 			buy_button.disabled = true
-			if not _is_owned_inventory_item:
-				buy_button.text = "YOUR LISTING"
 		_build_tooltip()
 
 func _refresh() -> void:
@@ -123,7 +127,7 @@ func configure_for_player_inventory(item: Listing, price_tiers: Array[Dictionary
 	_can_be_purchased = false
 	item_texture = item.item_texture
 	item_name = item.item_name
-	item_price = item.purchase_price
+	item_price = item.base_price
 	stock = item.quantity
 	badge_text = "BASE"
 	seller_name = "Your inventory"
@@ -136,7 +140,7 @@ func configure_for_player_inventory(item: Listing, price_tiers: Array[Dictionary
 		_pulse.kill()
 	var tier_grid := GridContainer.new()
 	tier_grid.name = "PriceTiers"
-	tier_grid.columns = 3
+	tier_grid.columns = maxi(1, mini(price_tiers.size(), 3))
 	tier_grid.add_theme_constant_override("h_separation", 4)
 	tier_grid.add_theme_constant_override("v_separation", 4)
 	get_node("Content").add_child(tier_grid)
@@ -154,15 +158,10 @@ func configure_for_player_inventory(item: Listing, price_tiers: Array[Dictionary
 		)
 		tier_grid.add_child(price_button)
 
+## Call before adding the card to the tree. The button becomes CANCEL in _ready().
 func configure_as_player_listing() -> void:
 	_can_be_purchased = false
-	if not is_node_ready():
-		return
-
-	buy_button.disabled = true
-	buy_button.text = "YOUR LISTING"
-	if _pulse != null:
-		_pulse.kill()
+	_is_player_listing = true
 
 func _on_resale_button_pressed(adjustment_percent: float) -> void:
 	resale_price_selected.emit(_owned_listing, adjustment_percent)

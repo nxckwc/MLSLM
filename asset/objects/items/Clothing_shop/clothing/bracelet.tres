@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://p2jb0p5qsge1"]
+
+[ext_resource type="Texture2D" uid="uid://cgmk0yk4f0ehu" path="res://asset/game/item/Untitled216_20261207133435.png" id="1_xr3of"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="2_3bsea"]
+
+[resource]
+script = ExtResource("2_3bsea")
+item_name = "Turquoise Bracelet"
+item_description = "Bracelet with a simple design and a beautiful shimmering finish. A subtle accessory that adds a touch of color."
+item_texture = ExtResource("1_xr3of")
+item_category = 4
+item_base_value = 45
+metadata/_custom_type_script = "uid://douidrhumyjry"

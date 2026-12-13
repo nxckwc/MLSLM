@@ -1,5 +1,7 @@
 extends Control
 
+const UIZoom = preload("res://script/UI/ui_zoom.gd")
+
 @onready var room: AspectRatioContainer = $Room
 @onready var monitor: TextureButton = $Room/Artwork/Monitor
 @onready var browser: Control = $PageViewport/Browser  # tabs + ad layer, moved together
@@ -7,11 +9,11 @@ extends Control
 @onready var page_view: SubViewport = $PageViewport
 
 var site_open := false
-var zoom_amount := 0.0
 var zoom_tween: Tween
 
 
 func _ready() -> void:
+	open_site.hide()
 	monitor.pressed.connect(_set_site_open.bind(true))
 	resized.connect(_size_preview)
 	monitor.texture_normal = page_view.get_texture()
@@ -35,20 +37,9 @@ func _set_site_open(opened: bool) -> void:
 		browser.reparent(page_view, false)
 	open_site.hide()
 	room.show()
-	_apply_zoom(zoom_amount)
-	var target := 1.0 if opened else 0.0
-	zoom_tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	zoom_tween.tween_method(_apply_zoom, zoom_amount, target, 0.32 * absf(target - zoom_amount))
-	zoom_tween.tween_callback(_finish_zoom)
-
-
-func _apply_zoom(amount: float) -> void:
-	zoom_amount = amount
 	var monitor_origin: Vector2 = monitor.get_parent().position + monitor.position
-	var end_scale := size / monitor.size.max(Vector2.ONE)
-	room.scale = Vector2.ONE.lerp(end_scale, amount)
-	room.position = (-monitor_origin * end_scale) * amount
-
+	zoom_tween = UIZoom.zoom_towards(room, monitor_origin, monitor.size, size, opened)
+	zoom_tween.chain().tween_callback(_finish_zoom)
 
 func _finish_zoom() -> void:
 	if site_open:
@@ -62,6 +53,8 @@ func _finish_zoom() -> void:
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	if site_open and event.is_action_pressed(&"ui_cancel"):
+	if not event.is_action_pressed(&"ui_cancel"):
+		return
+	if site_open:
 		_set_site_open(false)
 		get_viewport().set_input_as_handled()

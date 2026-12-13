@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://bpwgll3arrhyj"]
+
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_47cam"]
+[ext_resource type="Texture2D" uid="uid://bm7iuh82bswp4" path="res://asset/game/item/CD_9.png" id="1_ba5m8"]
+
+[resource]
+script = ExtResource("1_47cam")
+item_name = "T (CD)"
+item_description = "A compilation packed with heavy basslines and underground club tracks."
+item_texture = ExtResource("1_ba5m8")
+item_category = 9
+item_base_value = 10
+metadata/_custom_type_script = "uid://douidrhumyjry"

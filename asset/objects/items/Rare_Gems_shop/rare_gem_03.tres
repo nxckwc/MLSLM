@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://b5ymb2mvxp5oh"]
+
+[ext_resource type="Texture2D" uid="uid://u366frojxq5y" path="res://asset/game/item/goldbar.png" id="1_5ghvr"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_kawmj"]
+
+[resource]
+script = ExtResource("1_kawmj")
+item_name = "Gold Bar"
+item_description = "A heavy stamped gold ingot; reliable value when cash feels too light."
+item_texture = ExtResource("1_5ghvr")
+item_category = 2
+metadata/_custom_type_script = "uid://douidrhumyjry"

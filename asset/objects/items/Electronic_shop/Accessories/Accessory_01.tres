@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://cmb028y16xcb5"]
+
+[ext_resource type="Texture2D" uid="uid://dvc85jj31dl8q" path="res://asset/game/item/game controller.png" id="1_a2p2s"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_l0m03"]
+
+[resource]
+script = ExtResource("1_l0m03")
+item_name = "Wired Controller"
+item_description = "A classic gray gamepad with a knotted cord; wiggling the cable mid-boss-fight triggers an accidental turbo boost."
+item_texture = ExtResource("1_a2p2s")
+item_category = 3
+item_base_value = 45
+metadata/_custom_type_script = "uid://douidrhumyjry"

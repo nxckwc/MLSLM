@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://dd4a2wxuwlqou"]
+
+[ext_resource type="Texture2D" uid="uid://ca7ehjvo3kyyw" path="res://asset/game/item/hairbrush.png" id="1_eluq3"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_uvds0"]
+
+[resource]
+script = ExtResource("1_uvds0")
+item_name = "Hair Comb"
+item_texture = ExtResource("1_eluq3")
+item_category = 0
+item_base_value = 22
+metadata/_custom_type_script = "uid://douidrhumyjry"

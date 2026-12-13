@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://dh6i2mf6addcy"]
+
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_gf28y"]
+[ext_resource type="Texture2D" uid="uid://bys7ucaibiamn" path="res://asset/game/item/Bag_08.png" id="1_h033m"]
+
+[resource]
+script = ExtResource("1_gf28y")
+item_name = "Clasp Bag"
+item_description = "A sophisticated brown handbag featuring a striking golden circular clasp. A classic design with a luxurious touch."
+item_texture = ExtResource("1_h033m")
+item_category = 4
+item_base_value = 55
+metadata/_custom_type_script = "uid://douidrhumyjry"

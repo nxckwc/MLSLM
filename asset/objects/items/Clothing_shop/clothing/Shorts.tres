@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://djfimlyv4t2e6"]
+
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_43515"]
+[ext_resource type="Texture2D" uid="uid://ip48cn013svj" path="res://asset/game/item/Untitled216_20261207133436.png" id="1_i76pk"]
+
+[resource]
+script = ExtResource("1_43515")
+item_name = "Denim Shorts"
+item_description = "A classic pair of blue denim shorts with a relaxed fit and rolled-up details. An effortless summer essential."
+item_texture = ExtResource("1_i76pk")
+item_category = 4
+item_base_value = 24
+metadata/_custom_type_script = "uid://douidrhumyjry"

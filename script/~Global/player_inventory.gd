@@ -14,9 +14,17 @@ func _ready() -> void:
 		push_error("Player inventory requires a Buyer child.")
 		return
 	buyer.purchase_one_at_a_time = true
+	buyer.purchase_warning.connect(_on_market_offer)
 	if not item_purchased.is_connected(_on_listing_purchased):
 		item_purchased.connect(_on_listing_purchased)
 
+func _on_market_offer(
+	_item: Listing,
+	_buyer_name: String,
+	_quantity: int,
+	_countdown: float
+) -> void:
+	SFX.play(&"market_offer")
 
 func get_owned_items() -> Array[Listing]:
 	return _owned_items.duplicate()
@@ -54,13 +62,7 @@ func get_asking_price(item: Listing, adjustment_percent: float) -> float:
 		push_error("Cannot calculate a player listing price from invalid input.")
 		return -1.0
 
-	var base_price := item.purchase_price
-
-	if base_price <= 0.0:
-		base_price = float(item.item_base_value)
-
-	var multiplier := 1.0 + adjustment_percent / 100.0
-	return _round_currency(maxf(0.0, base_price * multiplier))
+	return Listing.price_with_adjustment(item.base_price, adjustment_percent)
 
 
 func list_owned_item(item: Listing, adjustment_percent: float) -> bool:
@@ -85,6 +87,9 @@ func list_owned_item(item: Listing, adjustment_percent: float) -> bool:
 			push_error("Player inventory could not duplicate an owned item for listing.")
 			return false
 		listing.quantity = 1
+		# Not exported, so duplicate() drops it. Keep it so cancelling restores the cost.
+		listing.purchase_price = item.purchase_price
+		listing.is_player_listing = true
 		listing.has_asking_price = true
 		listing.asking_price = price
 		listing.pending_buyer_name = ""
@@ -92,31 +97,55 @@ func list_owned_item(item: Listing, adjustment_percent: float) -> bool:
 		if not list_item(listing):
 			return false
 
+	# Take one unit out of the owned stack in BOTH cases.
+	# (Before, this only ran when a new listing was created, so adding to an
+	# existing listing duplicated the item.)
 	item.quantity -= 1
+
 	if item.quantity == 0:
 		_owned_items.erase(item)
+
 	owned_items_changed.emit()
+
+	SFX.play(&"market_list_item")
+
 	return true
 
 
-func _find_matching_listing(item: Item, price: float) -> Listing:
+## Takes a listing off the market and returns every unsold unit to the inventory.
+func cancel_listing(listing: Listing) -> bool:
+	# Removing it also cancels any buyer who was about to purchase it.
+	if not remove_item(listing, "Player"):
+		return false
+	return grant_item(listing, listing.quantity, listing.purchase_price)
+
+
+func _find_matching_listing(item: Listing, price: float) -> Listing:
 	for listing: Listing in get_listed_items():
-		if _same_item(listing, item) and is_equal_approx(listing.current_price, price):
+		if listing.is_player_listing \
+		and _can_stack(listing, item) \
+		and is_equal_approx(listing.asking_price, price):
 			return listing
 	return null
 
 
-func _on_listing_purchased(item: Listing, quantity: int, buyer_name: String) -> void:
+func _on_listing_purchased(
+	item: Listing,
+	quantity: int,
+	buyer_name: String
+) -> void:
 	if buyer_name == "Player":
 		return
 
 	var payout := _round_currency(item.current_price * quantity)
+
 	if not is_finite(payout) or payout < 0.0:
 		push_error("Player listing generated an invalid sale payout.")
 		return
 
 	PlayerStats.Money += payout
 
+	SFX.play(&"market_sale")
 
 func _can_stack(left: Listing, right: Listing) -> bool:
 	return _same_item(left, right) \
@@ -128,7 +157,8 @@ func _same_item(left: Item, right: Item) -> bool:
 		and left.item_description == right.item_description \
 		and left.item_texture == right.item_texture \
 		and left.item_category == right.item_category \
-		and left.item_quality == right.item_quality
+		and left.item_quality == right.item_quality \
+		and left.item_base_value == right.item_base_value
 
 
 func _round_currency(value: float) -> float:

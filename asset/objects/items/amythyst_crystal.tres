@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://bjvni1m8wmods"]
+
+[ext_resource type="Texture2D" uid="uid://dn3jxj1gprkek" path="res://asset/game/item/amethyst.png" id="1_8lh0g"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_sfgsi"]
+
+[resource]
+script = ExtResource("1_sfgsi")
+item_name = "Amethyst_Crystal"
+item_texture = ExtResource("1_8lh0g")
+item_category = 10
+item_base_value = 110
+metadata/_custom_type_script = "uid://douidrhumyjry"

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://buxe1x7w05otq"
+path="res://.godot/imported/Hospital No Money.mp3-e67150c5a9dc8cc173d89fea50fcd344.mp3str"
+
+[deps]
+
+source_file="res://asset/audio/VoiceLines/Phone/Spam/Hospital No Money.mp3"
+dest_files=["res://.godot/imported/Hospital No Money.mp3-e67150c5a9dc8cc173d89fea50fcd344.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

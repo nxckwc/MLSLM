@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ddopgy4rmdbg1"
+path="res://.godot/imported/Anchorw Bags.mp3-9472fd6273f08336999b94d92bae33d0.mp3str"
+
+[deps]
+
+source_file="res://asset/audio/VoiceLines/AnchorWoman/Anchorw Bags.mp3"
+dest_files=["res://.godot/imported/Anchorw Bags.mp3-9472fd6273f08336999b94d92bae33d0.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

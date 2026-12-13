@@ -10,4 +10,7 @@ headline = "SIX SEVEN PERCENT OFF!!!"
 blurb = "6%? 7%? WHO KNOWS?! Nobody knows! That's the beauty of it! Redeem this coupon for a random discount between 0 and 67%. Absolute cinema."
 bg = Color(0.25, 1, 0.5500001, 1)
 accent = Color(0.022200001, 0.033793334, 0.37, 1)
+outcome = 1
+money_min = 26
+money_max = 341
 metadata/_custom_type_script = "uid://cauctoh7qglyw"

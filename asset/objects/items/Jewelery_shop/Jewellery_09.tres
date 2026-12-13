@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://cqes5arye8kra"]
+
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_1o1sl"]
+[ext_resource type="Texture2D" uid="uid://df5wwottsc47i" path="res://asset/game/item/Untitled216_20261208213318.png" id="1_73x4f"]
+
+[resource]
+script = ExtResource("1_1o1sl")
+item_name = "Crescent Hoop Earrings"
+item_description = "Twin gold crescent hoops with subtle bead accents for a sharp, modern look."
+item_texture = ExtResource("1_73x4f")
+item_category = 10
+item_base_value = 105
+metadata/_custom_type_script = "uid://douidrhumyjry"

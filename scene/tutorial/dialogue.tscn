@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://c524jub6b7jcc"]
+
+[ext_resource type="Script" uid="uid://bacsxm1hthg4c" path="res://script/Mechanics/dialogue/dialogue.gd" id="1_4omnx"]
+[ext_resource type="Texture2D" uid="uid://bp4c3mvdtemcf" path="res://asset/game/tutorial/image.png" id="3_e3jyq"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yyy0d"]
+texture = ExtResource("3_e3jyq")
+texture_margin_left = 63.0
+texture_margin_top = 63.0
+texture_margin_right = 63.0
+texture_margin_bottom = 63.0
+
+[sub_resource type="Theme" id="Theme_1bj4x"]
+Panel/styles/panel = SubResource("StyleBoxTexture_yyy0d")
+
+[sub_resource type="Theme" id="Theme_wp4xf"]
+RichTextLabel/colors/default_color = Color(0, 0, 0, 1)
+
+[node name="Dialogue" type="Control" unique_id=158333043]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4omnx")
+
+[node name="DialogueBox" type="Panel" parent="." unique_id=1348398521]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 480.0
+offset_right = 1226.0
+offset_bottom = 705.0
+theme = SubResource("Theme_1bj4x")
+
+[node name="Dialogue" type="RichTextLabel" parent="DialogueBox" unique_id=205072863]
+layout_mode = 0
+offset_left = 63.0
+offset_top = 47.0
+offset_right = 1112.0
+offset_bottom = 176.0
+theme = SubResource("Theme_wp4xf")

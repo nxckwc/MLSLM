@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://bx2tpvikaqije"]
+
+[ext_resource type="Texture2D" uid="uid://bf8wgpy4fe5mv" path="res://asset/game/item/Untitled216_20261206213903.png" id="1_4y8wr"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_5p8jp"]
+
+[resource]
+script = ExtResource("1_5p8jp")
+item_name = "Dotted Sweater"
+item_description = "A cozy blue sweater covered in white polka dots. A charming combination of comfort and vintage-inspired style."
+item_texture = ExtResource("1_4y8wr")
+item_category = 4
+item_base_value = 35
+metadata/_custom_type_script = "uid://douidrhumyjry"

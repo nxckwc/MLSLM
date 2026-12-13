@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://bcifc1iims13m"]
+
+[ext_resource type="Script" uid="uid://ceurym0nhnxel" path="res://script/tutorial/tutorial.gd" id="1_7agcb"]
+[ext_resource type="Script" uid="uid://dskqbjlvvkvyd" path="res://script/tutorial/tutorial_page.gd" id="3_rkbay"]
+[ext_resource type="Texture2D" uid="uid://coj0hh7rx7x8d" path="res://asset/Characters/whaleshark_sprites.png" id="4_raclm"]
+[ext_resource type="Texture2D" uid="uid://bp4c3mvdtemcf" path="res://asset/game/tutorial/image.png" id="4_yyy0d"]
+
+[sub_resource type="Resource" id="Resource_rkbay"]
+script = ExtResource("3_rkbay")
+dialogue = "Hey you, it sounds like you’re in a bit of a pickle, so I got an idea for ya, he said 11 hours right? Well why don’t you browse on over here and take a look. You got more than pocket lint dont’cha? So what do you think about reselling stuff until you can make back what you owe, ‘em? Now I know you might be a little nervous but this’ll take a few seconds, besides you got half the day left so you got no choice than to take my advice!"
+metadata/_custom_type_script = "uid://dskqbjlvvkvyd"
+
+[sub_resource type="Resource" id="Resource_ap38n"]
+script = ExtResource("3_rkbay")
+dialogue = "Now You see the stores there? You should click ‘buy and see what happens. Perfect now its in your website, thats right a website all for you. Here you will sell what you bought and try to make a profit."
+metadata/_custom_type_script = "uid://dskqbjlvvkvyd"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yyy0d"]
+texture = ExtResource("4_yyy0d")
+texture_margin_left = 63.0
+texture_margin_top = 63.0
+texture_margin_right = 63.0
+texture_margin_bottom = 63.0
+
+[sub_resource type="Theme" id="Theme_1bj4x"]
+Panel/styles/panel = SubResource("StyleBoxTexture_yyy0d")
+
+[sub_resource type="Theme" id="Theme_wp4xf"]
+RichTextLabel/colors/default_color = Color(0, 0, 0, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rkbay"]
+atlas = ExtResource("4_raclm")
+region = Rect2(225, 0, 225, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ap38n"]
+atlas = ExtResource("4_raclm")
+region = Rect2(0, 0, 225, 160)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_grvn0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rkbay")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ap38n")
+}],
+"loop": 1,
+"name": &"talk",
+"speed": 5.0
+}]
+
+[node name="Tutorial" type="Control" unique_id=158333043]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7agcb")
+pages = Array[ExtResource("3_rkbay")]([SubResource("Resource_rkbay"), SubResource("Resource_ap38n")])
+
+[node name="DialogueBox" type="Panel" parent="." unique_id=1348398521]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 480.0
+offset_right = 1198.0
+offset_bottom = 705.0
+theme = SubResource("Theme_1bj4x")
+
+[node name="Dialogue" type="RichTextLabel" parent="DialogueBox" unique_id=205072863]
+layout_mode = 0
+offset_left = 63.0
+offset_top = 47.0
+offset_right = 1068.0
+offset_bottom = 176.0
+theme = SubResource("Theme_wp4xf")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1579311431]
+position = Vector2(1122, 424.99997)
+scale = Vector2(1.5299997, 1.7406248)
+sprite_frames = SubResource("SpriteFrames_grvn0")
+animation = &"talk"
+frame_progress = 0.9268993

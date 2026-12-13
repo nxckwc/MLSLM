@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://da7of8lomar8a"]
+
+[ext_resource type="Texture2D" uid="uid://dnwl7wmt5j671" path="res://asset/game/item/Untitled216_20261206210322.png" id="1_2tpeh"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_odit4"]
+
+[resource]
+script = ExtResource("1_odit4")
+item_name = "Solitaire Ring"
+item_description = "A sleek silver band with a single raised gem, timeless and understated."
+item_texture = ExtResource("1_2tpeh")
+item_category = 10
+item_base_value = 185
+metadata/_custom_type_script = "uid://douidrhumyjry"

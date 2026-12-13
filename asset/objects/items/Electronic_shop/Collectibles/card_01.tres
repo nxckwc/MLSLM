@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://b008f8aipq8ki"]
+
+[ext_resource type="Texture2D" uid="uid://c4bqm8nbjhym7" path="res://asset/game/item/gubgub-card.png" id="1_xf8in"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="2_hubgx"]
+
+[resource]
+script = ExtResource("2_hubgx")
+item_name = "Gub Gub Card"
+item_description = "A low tier dueling card: deals zero damage on its own, yet somehow wins every third match by pure luck."
+item_texture = ExtResource("1_xf8in")
+item_category = 1
+item_base_value = 30
+metadata/_custom_type_script = "uid://douidrhumyjry"

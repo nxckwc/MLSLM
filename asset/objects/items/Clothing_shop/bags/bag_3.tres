@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://cj7pf0e2ey81p"]
+
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_qql3g"]
+[ext_resource type="Texture2D" uid="uid://b2paxem586alf" path="res://asset/game/item/Bag_03.png" id="1_sutun"]
+
+[resource]
+script = ExtResource("1_qql3g")
+item_name = "Patterned Tote"
+item_description = "A warm-toned handbag featuring an eye-catching pattern and bold red handles. A playful accessory with plenty of personality."
+item_texture = ExtResource("1_sutun")
+item_category = 4
+item_base_value = 40
+metadata/_custom_type_script = "uid://douidrhumyjry"

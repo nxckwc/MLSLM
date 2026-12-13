@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://iphxw73uy07k"]
+
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_glpiw"]
+[ext_resource type="Texture2D" uid="uid://wl7wymp5kwxx" path="res://asset/game/item/brown_boots.png" id="1_i14hq"]
+
+[resource]
+script = ExtResource("1_glpiw")
+item_name = "Old School Boots"
+item_description = "A rugged brown pair of boots with a classic worn-out look. Made for adventures, muddy paths, and questionable fashion decisions."
+item_texture = ExtResource("1_i14hq")
+item_category = 4
+metadata/_custom_type_script = "uid://douidrhumyjry"

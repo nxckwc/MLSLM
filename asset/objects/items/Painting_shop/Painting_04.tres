@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://cc0rpqnyrf3km"]
+
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_27wrb"]
+[ext_resource type="Texture2D" uid="uid://vdiknd0vfy4g" path="res://asset/game/item/Painting_4.png" id="1_qu0fw"]
+
+[resource]
+script = ExtResource("1_27wrb")
+item_name = "Lady with a Parasol"
+item_description = "A breezy stroll through a sunlit meadow, parasol tilted against the summer wind."
+item_texture = ExtResource("1_qu0fw")
+item_category = 8
+item_base_value = 105
+metadata/_custom_type_script = "uid://douidrhumyjry"

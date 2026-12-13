@@ -1,0 +1,196 @@
+[gd_scene format=3 uid="uid://csh1fkorfnprn"]
+
+[ext_resource type="Texture2D" uid="uid://do0kcdlfpcwu2" path="res://asset/UI/UI Websites/thegame background.png" id="1_6tr8y"]
+[ext_resource type="Script" uid="uid://gu1jwnxkxfj0" path="res://script/Mechanics/StoreScripts/store.gd" id="1_kuo3s"]
+[ext_resource type="Script" uid="uid://pw284lwfrvsm" path="res://script/Mechanics/StoreScripts/site_inventory.gd" id="2_kuo3s"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="3_33e1p"]
+[ext_resource type="Resource" uid="uid://dyccvuvgv4kun" path="res://asset/objects/items/Phone.tres" id="40_phone"]
+[ext_resource type="Resource" uid="uid://cmb028y16xcb5" path="res://asset/objects/items/Electronic_shop/Accessories/Accessory_01.tres" id="41_accessory_01"]
+[ext_resource type="Resource" uid="uid://b8cccuckukjec" path="res://asset/objects/items/Electronic_shop/Accessories/Accessory_02.tres" id="42_accessory_02"]
+[ext_resource type="Resource" uid="uid://b008f8aipq8ki" path="res://asset/objects/items/Electronic_shop/Collectibles/card_01.tres" id="43_card_01"]
+[ext_resource type="Resource" uid="uid://d0xb771f033li" path="res://asset/objects/items/Electronic_shop/Collectibles/plush_01.tres" id="44_plush_01"]
+[ext_resource type="Resource" uid="uid://5r2t0ksuwopl" path="res://asset/objects/items/Electronic_shop/Consoles/Console_01.tres" id="45_console_01"]
+[ext_resource type="Resource" uid="uid://dlei0ahhgpnfy" path="res://asset/objects/items/Electronic_shop/Consoles/Console_02.tres" id="46_console_02"]
+[ext_resource type="Resource" uid="uid://c1abu1svw11cb" path="res://asset/objects/items/Electronic_shop/Games/Game_01.tres" id="47_game_01"]
+[ext_resource type="Resource" uid="uid://dmwjstno0nw3r" path="res://asset/objects/items/Electronic_shop/Games/Game_02.tres" id="48_game_02"]
+[ext_resource type="Resource" uid="uid://dq301vfga00lm" path="res://asset/objects/items/Electronic_shop/Games/Game_03.tres" id="49_game_03"]
+[ext_resource type="Resource" uid="uid://dm2i5728lae2v" path="res://asset/objects/items/Electronic_shop/Games/Game_04.tres" id="50_game_04"]
+[ext_resource type="Resource" uid="uid://ykmq8781afx4" path="res://asset/objects/items/Electronic_shop/Games/Game_05.tres" id="51_game_05"]
+[ext_resource type="Resource" uid="uid://cyu2gyt5di8gw" path="res://asset/objects/items/Electronic_shop/Games/Game_06.tres" id="52_game_06"]
+[ext_resource type="Script" uid="uid://db7vc3v3pjx2c" path="res://script/Mechanics/StoreScripts/buyer.gd" id="7_x1s7h"]
+[ext_resource type="Script" uid="uid://dj2rfenenhl1h" path="res://script/Mechanics/StoreScripts/restocker.gd" id="8_mxsfl"]
+[ext_resource type="FontFile" uid="uid://dwd7qdpapiax4" path="res://asset/UI/UI Fonts/Smack Laideth Down 2024.otf" id="10_33e1p"]
+[ext_resource type="FontFile" uid="uid://bgm84p5k73tnc" path="res://asset/UI/UI Fonts/Butler-Free-Med.otf" id="11_33e1p"]
+[ext_resource type="FontFile" uid="uid://bfsid3ly3t72i" path="res://asset/UI/UI Fonts/Butler-Free-Bd.otf" id="12_bold"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8000q"]
+content_margin_left = 28.0
+content_margin_top = 8.0
+content_margin_right = 28.0
+content_margin_bottom = 10.0
+bg_color = Color(0.07, 0.09, 0.08, 1)
+border_width_bottom = 3
+border_color = Color(0.78, 0.443, 0.741, 1)
+expand_margin_right = 2.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_l1f8f"]
+font = ExtResource("10_33e1p")
+font_size = 40
+font_color = Color(0.78, 0.443, 0.741, 1)
+shadow_color = Color(0.58, 0.906, 0.796, 1)
+shadow_offset = Vector2(2, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8abvv"]
+font = ExtResource("11_33e1p")
+font_size = 15
+font_color = Color(0.58, 0.906, 0.796, 1)
+
+[sub_resource type="LabelSettings" id="Caption"]
+font = ExtResource("11_33e1p")
+font_size = 12
+font_color = Color(0.58, 0.906, 0.796, 0.7)
+
+[sub_resource type="LabelSettings" id="Balance"]
+font = ExtResource("12_bold")
+font_size = 22
+font_color = Color(0.58, 0.906, 0.796, 1)
+
+[sub_resource type="StyleBoxFlat" id="Banner"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+bg_color = Color(0.07, 0.09, 0.08, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.58, 0.906, 0.796, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(0.78, 0.443, 0.741, 1)
+shadow_size = 1
+shadow_offset = Vector2(3, 3)
+
+[sub_resource type="LabelSettings" id="Shelf"]
+font = ExtResource("10_33e1p")
+font_size = 22
+font_color = Color(0.58, 0.906, 0.796, 1)
+
+[node name="TheGame" type="Control" unique_id=214319563]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_kuo3s")
+site_id = &"theGame"
+metadata/_custom_type_script = "uid://gu1jwnxkxfj0"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=82599868]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_6tr8y")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="SiteInventory" type="Node" parent="." unique_id=411487043]
+script = ExtResource("2_kuo3s")
+item_pool = Array[ExtResource("3_33e1p")]([ExtResource("40_phone"), ExtResource("41_accessory_01"), ExtResource("42_accessory_02"), ExtResource("43_card_01"), ExtResource("44_plush_01"), ExtResource("45_console_01"), ExtResource("46_console_02"), ExtResource("47_game_01"), ExtResource("48_game_02"), ExtResource("49_game_03"), ExtResource("50_game_04"), ExtResource("51_game_05"), ExtResource("52_game_06")])
+
+[node name="Buyer" type="Node" parent="SiteInventory" unique_id=1554600945]
+script = ExtResource("7_x1s7h")
+
+[node name="Restocker" type="Node" parent="SiteInventory" unique_id=469776607]
+script = ExtResource("8_mxsfl")
+
+[node name="Page" type="VBoxContainer" parent="." unique_id=1053779969]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="ShopSign" type="PanelContainer" parent="Page" unique_id=324468991]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8000q")
+
+[node name="Header" type="HBoxContainer" parent="Page/ShopSign" unique_id=1604499534]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Store" type="VBoxContainer" parent="Page/ShopSign/Header" unique_id=1533921149]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = -3
+
+[node name="SiteName" type="Label" parent="Page/ShopSign/Header/Store" unique_id=976897834]
+layout_mode = 2
+text = "THE GAME"
+label_settings = SubResource("LabelSettings_l1f8f")
+
+[node name="Trade" type="Label" parent="Page/ShopSign/Header/Store" unique_id=489423605]
+layout_mode = 2
+text = "Electronics  ·  Video Games  ·  TCG"
+label_settings = SubResource("LabelSettings_8abvv")
+
+[node name="Wallet" type="VBoxContainer" parent="Page/ShopSign/Header" unique_id=735553956]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = -2
+
+[node name="Caption" type="Label" parent="Page/ShopSign/Header/Wallet" unique_id=397123273]
+layout_mode = 2
+text = "Balance"
+label_settings = SubResource("Caption")
+horizontal_alignment = 2
+
+[node name="BalanceLabel" type="Label" parent="Page/ShopSign/Header/Wallet" unique_id=710855824]
+layout_mode = 2
+text = "$999.00"
+label_settings = SubResource("Balance")
+horizontal_alignment = 2
+
+[node name="ListingScroll" type="ScrollContainer" parent="Page" unique_id=97565376]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Inset" type="MarginContainer" parent="Page/ListingScroll" unique_id=533624522]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 20
+
+[node name="Stock" type="VBoxContainer" parent="Page/ListingScroll/Inset" unique_id=93881625]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ShelfBanner" type="PanelContainer" parent="Page/ListingScroll/Inset/Stock" unique_id=575506364]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_styles/panel = SubResource("Banner")
+
+[node name="ShelfTitle" type="Label" parent="Page/ListingScroll/Inset/Stock/ShelfBanner" unique_id=2044662408]
+layout_mode = 2
+text = "Fresh Drops"
+label_settings = SubResource("Shelf")
+
+[node name="ListingGrid" type="GridContainer" parent="Page/ListingScroll/Inset/Stock" unique_id=22605302]
+layout_mode = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
+columns = 5

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://wx6mtso4c2s5"]
+
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_8bvr1"]
+[ext_resource type="Texture2D" uid="uid://dtiiaebuerhtf" path="res://asset/game/item/Painting_11.png" id="1_af21l"]
+
+[resource]
+script = ExtResource("1_8bvr1")
+item_name = "Girl with a Pearl Earring"
+item_description = "A timeless over the shoulder glance anchored by one suspiciously large pearl."
+item_texture = ExtResource("1_af21l")
+item_category = 8
+item_base_value = 150
+metadata/_custom_type_script = "uid://douidrhumyjry"

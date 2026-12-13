@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://bily4ab2roj2b"]
+
+[ext_resource type="Texture2D" uid="uid://dpgu7blndngax" path="res://asset/game/item/Painting_12.png" id="1_rl4kd"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_vowvl"]
+
+[resource]
+script = ExtResource("1_vowvl")
+item_name = "Swirly Night"
+item_description = "A turbulent sky of glowing stars and rolling clouds above a sleepy midnight village."
+item_texture = ExtResource("1_rl4kd")
+item_category = 8
+item_base_value = 180
+metadata/_custom_type_script = "uid://douidrhumyjry"

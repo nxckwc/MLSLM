@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://o5i71o1oehbi"]
+
+[ext_resource type="Texture2D" uid="uid://u366frojxq5y" path="res://asset/game/item/goldbar.png" id="1_kg72s"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_vlo21"]
+
+[resource]
+script = ExtResource("1_vlo21")
+item_name = "Goldbar"
+item_texture = ExtResource("1_kg72s")
+item_category = 10
+item_base_value = 200
+metadata/_custom_type_script = "uid://douidrhumyjry"

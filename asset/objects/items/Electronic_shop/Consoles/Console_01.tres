@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://5r2t0ksuwopl"]
+
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_1fmrk"]
+[ext_resource type="Texture2D" uid="uid://crl0n65nk8ebp" path="res://asset/game/item/gamekid.png" id="1_lewk2"]
+
+[resource]
+script = ExtResource("1_1fmrk")
+item_name = "GameKid"
+item_description = "Tiny unlit screen best played under a blanket at midnight, using streetlights to spot incoming jumps."
+item_texture = ExtResource("1_lewk2")
+item_category = 3
+item_base_value = 175
+metadata/_custom_type_script = "uid://douidrhumyjry"

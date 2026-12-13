@@ -10,4 +10,7 @@ headline = "YOUR PC IS IN DANGER! ACT IMMEDIATELY!"
 blurb = "We detected 847 viruses on your computer! Your files are being stolen! Download SUPER ANTIVIRUS PRO MAX 2026 now to save your PC! Only $99.99"
 bg = Color(0.5947142, 0.989808, 0.96310645, 1)
 accent = Color(0, 0, 0, 1)
+outcome = 3
+scam_min = 99
+scam_max = 100
 metadata/_custom_type_script = "uid://cauctoh7qglyw"

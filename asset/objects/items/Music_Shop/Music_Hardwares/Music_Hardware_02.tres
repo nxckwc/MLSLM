@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://r8vj4r7n3wws"]
+
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_4xtx6"]
+[ext_resource type="Texture2D" uid="uid://b4xgfnssjwips" path="res://asset/game/item/speaker.png" id="1_rnvge"]
+
+[resource]
+script = ExtResource("1_4xtx6")
+item_name = "Studio Speaker"
+item_description = "A sturdy black bookshelf speaker that delivers punchy bass and clear highs."
+item_texture = ExtResource("1_rnvge")
+item_category = 9
+item_base_value = 160
+metadata/_custom_type_script = "uid://douidrhumyjry"
