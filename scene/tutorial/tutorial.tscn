@@ -7,12 +7,12 @@
 
 [sub_resource type="Resource" id="Resource_rkbay"]
 script = ExtResource("3_rkbay")
-dialogue = "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+dialogue = "Hey you, it sounds like you’re in a bit of a pickle, so I got an idea for ya, he said 11 hours right? Well why don’t you browse on over here and take a look. You got more than pocket lint dont’cha? So what do you think about reselling stuff until you can make back what you owe, ‘em? Now I know you might be a little nervous but this’ll take a few seconds, besides you got half the day left so you got no choice than to take my advice!"
 metadata/_custom_type_script = "uid://dskqbjlvvkvyd"
 
 [sub_resource type="Resource" id="Resource_ap38n"]
 script = ExtResource("3_rkbay")
-dialogue = "wwwwwwqwewdasdawdawdaw"
+dialogue = "Now You see the stores there? You should click ‘buy and see what happens. Perfect now its in your website, thats right a website all for you. Here you will sell what you bought and try to make a profit."
 metadata/_custom_type_script = "uid://dskqbjlvvkvyd"
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yyy0d"]

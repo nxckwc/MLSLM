@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://6bru5hid4ihx" path="res://script/main_menu.gd" id="1_menu"]
 [ext_resource type="PackedScene" uid="uid://bl51ags1sdl6o" path="res://scene/main.tscn" id="2_game"]
+[ext_resource type="Texture2D" uid="uid://dqnm2sw4j1jcj" path="res://asset/game/Backgrounds/MainMenu.png" id="3_background"]
+[ext_resource type="AudioStream" uid="uid://rgeedc2jm8l6" path="res://asset/audio/music/main menu.wav" id="3_tf3dk"]
+[ext_resource type="Theme" uid="uid://dw54ele62fqtw" path="res://asset/material/theme/main_menu_theme.tres" id="4_theme"]
 
 [node name="MainMenu" type="Control" unique_id=744489284]
 layout_mode = 3
@@ -13,6 +16,10 @@ grow_vertical = 2
 script = ExtResource("1_menu")
 game_scene = ExtResource("2_game")
 
+[node name="Background Music" type="AudioStreamPlayer2D" parent="." unique_id=1072360246]
+stream = ExtResource("3_tf3dk")
+autoplay = true
+
 [node name="Background" type="TextureRect" parent="." unique_id=388646179]
 layout_mode = 1
 anchors_preset = 15
@@ -21,30 +28,40 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+texture = ExtResource("3_background")
 expand_mode = 1
 stretch_mode = 6
 
 [node name="Content" type="CenterContainer" parent="." unique_id=1106731160]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = -1
+anchor_left = 0.29
+anchor_top = 0.47
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -0.19998169
+offset_top = -1.3999939
+offset_right = -0.19995117
+offset_bottom = -1.4000244
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+theme = ExtResource("4_theme")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Content" unique_id=515174445]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 16
 
 [node name="PlayButton" type="Button" parent="Content/VBoxContainer" unique_id=626268906]
-custom_minimum_size = Vector2(200, 40)
+custom_minimum_size = Vector2(260, 64)
 layout_mode = 2
+theme_type_variation = &"MainMenuPlayButton"
 text = "Play"
 
 [node name="QuitButton" type="Button" parent="Content/VBoxContainer" unique_id=523369873]
-custom_minimum_size = Vector2(200, 40)
+custom_minimum_size = Vector2(260, 64)
 layout_mode = 2
+theme_type_variation = &"MainMenuQuitButton"
 text = "Quit"
 
 [connection signal="pressed" from="Content/VBoxContainer/PlayButton" to="." method="_on_play_pressed"]
