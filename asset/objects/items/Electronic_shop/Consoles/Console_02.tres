@@ -9,4 +9,6 @@ item_name = "Z-Box 5 pro"
 item_description = "A matte-black living-room box with a matching controller, built for marathon co-op nights and rival high scores."
 item_texture = ExtResource("1_ddkqk")
 item_category = 3
+item_quality = 1
+item_base_value = 500
 metadata/_custom_type_script = "uid://douidrhumyjry"

@@ -8,4 +8,7 @@ script = ExtResource("1_35200")
 title = "BRO HAS ZERO FINANCIAL FOCUS."
 headline = "YOUR CURRENT INVESTMENTS ARE BORING. LOOK AT THIS!"
 blurb = "Forget your current deals! Forget your responsibilities! Look at this shiny new limited-edition total golden face brush! Only $499.99! Your girlfriend will love it!"
+outcome = 3
+scam_min = 499
+scam_max = 500
 metadata/_custom_type_script = "uid://cauctoh7qglyw"

@@ -10,4 +10,7 @@ headline = "You have been selected to receive $5,000,000!"
 blurb = "I am a prince from a very rich country. My money is temporarily stuck. Please send a small transfer fee and I will reward you handsomely. Trust me, brother."
 bg = Color(0.06267965, 0.7209649, 0.98641235, 1)
 accent = Color(0.8784314, 0.07058824, 0.08235294, 1)
+outcome = 3
+money_min = 43
+money_max = 186
 metadata/_custom_type_script = "uid://cauctoh7qglyw"
