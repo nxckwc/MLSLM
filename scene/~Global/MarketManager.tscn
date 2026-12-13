@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://daqtjnp56gdxa" path="res://script/~Global/market_manager.gd" id="1_market"]
 [ext_resource type="Script" uid="uid://bj0djgb8f4fl1" path="res://script/gameLoop/mini_quota_settings.gd" id="2_bbbl6"]
 [ext_resource type="Script" uid="uid://cyxg16euh2jq6" path="res://script/gameLoop/gameManager.gd" id="2_game"]
-[ext_resource type="Resource" path="res://asset/material/modifier/market_modifiers.tres" id="catalog"]
+[ext_resource type="Resource" uid="uid://bp36vyhmfykc0" path="res://asset/material/modifier/market_modifiers.tres" id="catalog"]
 
 [sub_resource type="Resource" id="Resource_m2oj3"]
 script = ExtResource("2_bbbl6")
@@ -11,6 +11,7 @@ metadata/_custom_type_script = "uid://bj0djgb8f4fl1"
 
 [node name="GameManager" type="Node" unique_id=206367923]
 script = ExtResource("2_game")
+game_duration = 660.0
 mini_quota_settings = SubResource("Resource_m2oj3")
 metadata/_custom_type_script = "uid://cyxg16euh2jq6"
 
