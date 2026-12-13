@@ -44,6 +44,8 @@ func _set_screen_on(on: bool) -> void:
 
 
 func _enqueue(modifier: Modifier, started: bool) -> void:
+	if not modifier.blackout_sites.is_empty() and modifier.get_voiceline(started) == null:
+		return
 	if modifier.get_news_texture() == null:
 		push_warning("Modifier '%s' has no news_item, skipping broadcast." % modifier.modifier_name)
 		return
