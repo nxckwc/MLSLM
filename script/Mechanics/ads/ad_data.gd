@@ -10,6 +10,7 @@ enum Outcome { BAIT, MONEY_REWARD, ITEM_REWARD, SCAM }
 
 @export var title := "NEW AD"
 @export var headline := "HEADLINE"
+@export var reward_store_name: String = "Mega Dealz"
 @export_multiline var blurb := ""
 @export var cta := "CLICK"
 @export_group("Colors")
@@ -85,21 +86,32 @@ func _roll_amount() -> int:
 	return randi_range(mini(lo, hi), maxi(lo, hi))
 
 
-## Headline shown while AdManager.show_debug_labels is on. "" = keep the normal headline.
-static func get_debug_text(rolled: Dictionary) -> String:
+## Generates a player-facing headline using the rolled reward.
+func get_reward_text(rolled: Dictionary) -> String:
 	match rolled.get("type", Outcome.BAIT):
 		Outcome.MONEY_REWARD:
-			return "DEBUG: REWARD $%d" % rolled.amount
+			return "$%d %s Coupon!" % [
+				rolled.amount,
+				reward_store_name
+			]
+
 		Outcome.ITEM_REWARD:
 			if rolled.item == null:
-				return "DEBUG: REWARD (no item set)"
-			return "DEBUG: REWARD %s x%d" % [rolled.item.item_name, rolled.quantity]
-		Outcome.SCAM:
-			if rolled.percent > 0.0:
-				return "DEBUG: SCAM -%d%%" % roundi(rolled.percent * 100.0)
-			return "DEBUG: SCAM -$%d" % rolled.amount
-	return ""
+				return ""
 
+			if rolled.quantity > 1:
+				return "Get FREE %s x%d from %s!" % [
+					rolled.item.item_name,
+					rolled.quantity,
+					reward_store_name
+				]
+
+			return "Get FREE %s from %s!" % [
+				rolled.item.item_name,
+				reward_store_name
+			]
+
+	return ""
 
 ## Runs the outcome. Returns a summary for whoever listens (always has a "type" key).
 ## `manager` is the AdManager (typed as Node on purpose: naming AdManager here causes a circular load).

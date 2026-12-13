@@ -8,6 +8,7 @@
 script = ExtResource("1_nua7y")
 title = "FREE DIDTEKO DS! LIMITED STOCK!"
 headline = "WE'RE GIVING AWAY 500 CONSOLES!"
+reward_store_name = "THE GAME"
 blurb = "Get your hands on the hottest gaming console for absolutely NOTHING! Just enter your email, password, credit card and your grandma's maiden name. EASY!"
 bg = Color(0.94, 0.893, 0.89378333, 1)
 accent = Color(0.70351666, 0.051000003, 0.85, 1)

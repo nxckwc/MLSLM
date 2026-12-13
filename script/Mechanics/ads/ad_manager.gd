@@ -16,8 +16,6 @@ const DEFAULT_AD_SCENE := "res://scene/Mechanics/ads/ad_popup.tscn"
 ## All possible ads. Click "Add Element" and pick "New AdData" (or drag in a saved .tres).
 ## Each AdData sets its own Outcome (bait / reward / scam) and spawn_weight.
 @export var ad_pool: Array[AdData] = []
-## Show "DEBUG: REWARD X" style headlines so special ads stick out. Turn off once they have real art.
-@export var show_debug_labels: bool = true
 
 @export_category("Timing")
 ## Seconds before the very first ad.
@@ -253,15 +251,16 @@ func _spawn_ad_at(center: Vector2) -> AdPopup:
 	if pool.is_empty():
 		return null
 	var ad: AdPopup = ad_scene.instantiate()
-	ad.data = _pick_ad_data(pool).to_dict()
-	if show_debug_labels:
-		var debug_text := AdData.get_debug_text(ad.data.outcome)
+	var entry := _pick_ad_data(pool)
+	ad.data = entry.to_dict()
 
-		if not debug_text.is_empty():
-			ad.data["headline"] = debug_text
+	var reward_text := entry.get_reward_text(ad.data.outcome)
 
-			if ad.data.get("body_texture") != null:
-				ad.tooltip_text = debug_text
+	if not reward_text.is_empty():
+		ad.data["headline"] = reward_text
+
+		if ad.data.get("body_texture") != null:
+			ad.tooltip_text = reward_text
 	ad.format = _pick_format()
 	if randf() < delayed_close_chance_end * progress():
 		ad.close_delay = randf_range(1.5, 3.5)
