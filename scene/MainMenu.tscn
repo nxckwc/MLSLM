@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://6bru5hid4ihx" path="res://script/main_menu.gd" id="1_menu"]
 [ext_resource type="PackedScene" uid="uid://bl51ags1sdl6o" path="res://scene/main.tscn" id="2_game"]
+[ext_resource type="Texture2D" uid="uid://cs5r1u21p6uvh" path="res://asset/game/environment/mainmenu.png" id="3_sks6p"]
 
 [node name="MainMenu" type="Control" unique_id=744489284]
 layout_mode = 3
@@ -21,31 +22,27 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+texture = ExtResource("3_sks6p")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="Content" type="CenterContainer" parent="." unique_id=1106731160]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Content" unique_id=515174445]
-layout_mode = 2
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=515174445]
+layout_mode = 0
+offset_left = 135.0
+offset_top = 516.0
+offset_right = 382.0
+offset_bottom = 644.0
 theme_override_constants/separation = 8
 
-[node name="PlayButton" type="Button" parent="Content/VBoxContainer" unique_id=626268906]
+[node name="PlayButton" type="Button" parent="VBoxContainer" unique_id=626268906]
 custom_minimum_size = Vector2(200, 40)
 layout_mode = 2
 text = "Play"
 
-[node name="QuitButton" type="Button" parent="Content/VBoxContainer" unique_id=523369873]
+[node name="QuitButton" type="Button" parent="VBoxContainer" unique_id=523369873]
 custom_minimum_size = Vector2(200, 40)
 layout_mode = 2
 text = "Quit"
 
-[connection signal="pressed" from="Content/VBoxContainer/PlayButton" to="." method="_on_play_pressed"]
-[connection signal="pressed" from="Content/VBoxContainer/QuitButton" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="VBoxContainer/PlayButton" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="VBoxContainer/QuitButton" to="." method="_on_quit_pressed"]
