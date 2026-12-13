@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://btoivr7fo8v0s"]
+
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_3cn5l"]
+[ext_resource type="Texture2D" uid="uid://bfgdslo2tfe33" path="res://asset/game/item/Jewellery_5.png" id="1_o50oe"]
+
+[resource]
+script = ExtResource("1_3cn5l")
+item_name = "Sapphire Ring"
+item_texture = ExtResource("1_o50oe")
+item_category = 10
+item_base_value = 125
+metadata/_custom_type_script = "uid://douidrhumyjry"

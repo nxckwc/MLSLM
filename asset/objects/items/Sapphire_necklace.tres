@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://daex3py082y82"]
+
+[ext_resource type="Texture2D" uid="uid://klbumd77iaty" path="res://asset/game/item/necklace.png" id="1_a1gtg"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_isq7w"]
+
+[resource]
+script = ExtResource("1_isq7w")
+item_name = "Sapphire Necklace"
+item_texture = ExtResource("1_a1gtg")
+item_category = 10
+metadata/_custom_type_script = "uid://douidrhumyjry"

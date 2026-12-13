@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://cv5i8gjt2ysu2" path="res://scene/webpages/Hello Style/listing_card_Hello_Style.tscn" id="2_7qcan"]
 [ext_resource type="Texture2D" uid="uid://dxljosr7t57fx" path="res://asset/UI/UI Websites/hello style background.png" id="3_7qcan"]
 [ext_resource type="Script" uid="uid://pw284lwfrvsm" path="res://script/Mechanics/StoreScripts/site_inventory.gd" id="3_hkme5"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="5_3kate"]
+[ext_resource type="Resource" uid="uid://cx8l3ybgjb6uh" path="res://asset/objects/items/testitem.tres" id="6_7vudy"]
 [ext_resource type="Script" uid="uid://db7vc3v3pjx2c" path="res://script/Mechanics/StoreScripts/buyer.gd" id="8_7r7u5"]
 [ext_resource type="Script" uid="uid://dj2rfenenhl1h" path="res://script/Mechanics/StoreScripts/restocker.gd" id="9_s64bl"]
 [ext_resource type="FontFile" uid="uid://ddp32cec6huho" path="res://asset/UI/UI Fonts/LinLibertine_RZ.ttf" id="11_nc8xo"]
@@ -49,8 +51,8 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("Paper")
 script = ExtResource("1_q2kqt")
-site_id = &"helloStyle"
 listing_card_scene = ExtResource("2_7qcan")
+site_id = &"helloStyle"
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1476329771]
 layout_mode = 2
@@ -58,6 +60,7 @@ texture = ExtResource("3_7qcan")
 
 [node name="SiteInventory" type="Node" parent="." unique_id=872936434]
 script = ExtResource("3_hkme5")
+item_pool = Array[ExtResource("5_3kate")]([ExtResource("6_7vudy")])
 
 [node name="Buyer" type="Node" parent="SiteInventory" unique_id=807306051]
 script = ExtResource("8_7r7u5")

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://ckhljhcdsl6fo"]
+
+[ext_resource type="Texture2D" uid="uid://ju6vocv6cbah" path="res://asset/game/item/Bag_09.png" id="1_ft34e"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_obv6r"]
+
+[resource]
+script = ExtResource("1_obv6r")
+item_name = "Dazzle_Bag"
+item_texture = ExtResource("1_ft34e")
+item_category = 4
+item_base_value = 120
+metadata/_custom_type_script = "uid://douidrhumyjry"

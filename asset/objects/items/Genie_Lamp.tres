@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://cmwe4iiwhoqas"]
+
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_tfyq0"]
+[ext_resource type="Texture2D" uid="uid://bs7kt1sr63xqp" path="res://asset/game/item/Genie bottle.png" id="1_u34da"]
+
+[resource]
+script = ExtResource("1_tfyq0")
+item_name = "Genie_Lamp"
+item_texture = ExtResource("1_u34da")
+item_category = 0
+item_base_value = 95
+metadata/_custom_type_script = "uid://douidrhumyjry"

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://b8gjhlgmhqxje"]
+
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_587fq"]
+[ext_resource type="Texture2D" uid="uid://ce1oclcj0pj6t" path="res://asset/game/item/Roses_fan.png" id="1_ufgmi"]
+
+[resource]
+script = ExtResource("1_587fq")
+item_name = "Vintage Fan"
+item_texture = ExtResource("1_ufgmi")
+item_category = 0
+item_base_value = 45
+metadata/_custom_type_script = "uid://douidrhumyjry"
