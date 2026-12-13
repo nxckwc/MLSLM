@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bjof5av3ihfg2" path="res://script/credits.gd" id="1_credits"]
 [ext_resource type="Theme" uid="uid://dw54ele62fqtw" path="res://asset/material/theme/main_menu_theme.tres" id="2_theme"]
+[ext_resource type="AudioStream" uid="uid://rgeedc2jm8l6" path="res://asset/audio/music/main menu.wav" id="3_6vquc"]
 [ext_resource type="VideoStream" uid="uid://y4nwqx81xlea" path="res://asset/endings/credits.ogv" id="3_pt2rv"]
 
 [node name="Credits" type="Control" unique_id=333286644]
@@ -23,6 +24,10 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=546815099]
+stream = ExtResource("3_6vquc")
+autoplay = true
 
 [node name="AspectRatioContainer" type="AspectRatioContainer" parent="." unique_id=521412874]
 layout_mode = 1

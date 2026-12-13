@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://d6ggqbcmf28l"
+path="res://.godot/imported/bad end.mp3-01e8765be7668dea0a1c041c80494643.mp3str"
+
+[deps]
+
+source_file="res://asset/audio/music/bad end.mp3"
+dest_files=["res://.godot/imported/bad end.mp3-01e8765be7668dea0a1c041c80494643.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4
