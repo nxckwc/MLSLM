@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://duh2rvwof7s0s"]
+
+[ext_resource type="Script" uid="uid://bjof5av3ihfg2" path="res://script/credits.gd" id="1_credits"]
+[ext_resource type="Theme" uid="uid://dw54ele62fqtw" path="res://asset/material/theme/main_menu_theme.tres" id="2_theme"]
+[ext_resource type="VideoStream" uid="uid://y4nwqx81xlea" path="res://asset/endings/credits.ogv" id="3_pt2rv"]
+
+[node name="Credits" type="Control" unique_id=333286644]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_credits")
+
+[node name="Background" type="ColorRect" parent="." unique_id=774760099]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="." unique_id=521412874]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+ratio = 1.7777778
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="AspectRatioContainer" unique_id=301570926]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+stream = ExtResource("3_pt2rv")
+expand = true
+
+[node name="SkipButton" type="Button" parent="." unique_id=681679708]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -180.0
+offset_top = -72.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 20
+text = "Skip"
+
+[connection signal="finished" from="AspectRatioContainer/VideoStreamPlayer" to="." method="_return_to_menu"]
+[connection signal="pressed" from="SkipButton" to="." method="_return_to_menu"]
