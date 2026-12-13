@@ -14,6 +14,7 @@ func _on_play_pressed() -> void:
 		return
 
 	# Fire and forget: this node is freed when the scene changes.
+	GameReset.resetValues()
 	SceneTransition.change_scene(game_scene)
 
 

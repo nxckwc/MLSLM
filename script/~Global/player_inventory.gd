@@ -22,6 +22,24 @@ func _ready() -> void:
 		item_purchased.connect(_on_listing_purchased)
 
 
+func reset() -> void:
+	for listing: Listing in get_listed_items().duplicate():
+		remove_item(listing, "Player")
+	_owned_items.clear()
+	owned_items_changed.emit()
+	_reset_bots()
+
+
+func _reset_bots() -> void:
+	var buyer := get_node_or_null("Buyer") as Buyer
+	if buyer == null:
+		return
+	for i in range(buyer._bot_timers.size()):
+		buyer._bot_timers[i].stop()
+		buyer._pending_listings[i] = null
+		buyer._schedule_bot_timer(i, randf_range(0.1, buyer._get_random_warning_time()))
+
+
 func _add_extra_bots(buyer: Buyer, extra_count: int) -> void:
 	for _i in range(extra_count):
 		var bot_index: int = buyer._bot_timers.size()

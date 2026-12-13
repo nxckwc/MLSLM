@@ -31,6 +31,26 @@ var is_game_over: bool = false
 func get_market_manager() -> MarketManagerService:
 	return market_manager
 
+func reset_all() -> void:
+	is_game_over = false
+	current_quota_target = 0.0
+	current_mini_quota_amount = 0.0
+	current_mini_quota_deadline_seconds = 0.0
+	completed_mini_quota_count = 0
+	has_active_mini_quota = false
+
+	PlayerInventory.reset()
+
+	var market := market_manager
+	if market == null:
+		market = get_node_or_null("MarketManager") as MarketManagerService
+	if market != null:
+		market.reset()
+
+	PlayerStats.reset()
+	quota_changed.emit()
+	mini_quota_changed.emit()
+
 func _ready() -> void:
 	var scene_root := get_parent()
 	if scene_root != null:

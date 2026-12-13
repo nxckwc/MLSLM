@@ -19,12 +19,19 @@ var _next_random_modifier_id := 0
 # Reroll timer ---------------------------------------------------------------
 
 func _ready() -> void:
-	_reroll_timer.wait_time = mdofier_reroll_interval * randf_range(1 - modifer_reroll_variation, 1 + modifer_reroll_variation)
-	_reroll_timer.start()
+	_restart_reroll_timer()
+
+func reset() -> void:
+	for id: StringName in _active_modifiers.keys():
+		remove_modifier(id)
+	_next_random_modifier_id = 0
+	_restart_reroll_timer()
+
+func _restart_reroll_timer() -> void:
+	_reroll_timer.start(mdofier_reroll_interval * randf_range(1 - modifer_reroll_variation, 1 + modifer_reroll_variation))
 
 func _on_reroll_timer_timeout() -> void:
-	_reroll_timer.wait_time = mdofier_reroll_interval * randf_range(1 - modifer_reroll_variation, 1 + modifer_reroll_variation)
-	_reroll_timer.start()
+	_restart_reroll_timer()
 	add_random_modifier()
 
 
