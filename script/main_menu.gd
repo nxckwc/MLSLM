@@ -4,7 +4,7 @@ extends Control
 
 
 func _ready() -> void:
-	$Content/VBoxContainer/PlayButton.grab_focus()
+	$VBoxContainer/PlayButton.grab_focus()
 
 
 func _on_play_pressed() -> void:
