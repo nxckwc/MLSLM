@@ -270,8 +270,10 @@ script = ExtResource("2_script")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1081998170]
 stream = ExtResource("2_koctm")
+volume_db = -17.0
 autoplay = true
 script = ExtResource("3_ntgvv")
+duck_amount_db = 20.0
 
 [node name="Backdrop" type="ColorRect" parent="." unique_id=1232151695]
 layout_mode = 0

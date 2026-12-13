@@ -3,9 +3,9 @@
 [ext_resource type="Script" uid="uid://6bru5hid4ihx" path="res://script/main_menu.gd" id="1_menu"]
 [ext_resource type="PackedScene" uid="uid://bl51ags1sdl6o" path="res://scene/main.tscn" id="2_game"]
 [ext_resource type="Texture2D" uid="uid://dqnm2sw4j1jcj" path="res://asset/game/Backgrounds/MainMenu.png" id="3_background"]
+[ext_resource type="AudioStream" uid="uid://rgeedc2jm8l6" path="res://asset/audio/music/main menu.wav" id="3_tf3dk"]
 [ext_resource type="Theme" uid="uid://dw54ele62fqtw" path="res://asset/material/theme/main_menu_theme.tres" id="4_theme"]
 [ext_resource type="PackedScene" uid="uid://duh2rvwof7s0s" path="res://scene/Credits.tscn" id="5_credits"]
-[ext_resource type="AudioStream" uid="uid://74kimwc6vnya" path="res://asset/audio/music/fun.mp3" id="5_rvc10"]
 
 [node name="MainMenu" type="Control" unique_id=744489284]
 layout_mode = 3
@@ -20,7 +20,7 @@ game_scene = ExtResource("2_game")
 credits_scene = ExtResource("5_credits")
 
 [node name="Background Music" type="AudioStreamPlayer" parent="." unique_id=1746914489]
-stream = ExtResource("5_rvc10")
+stream = ExtResource("3_tf3dk")
 autoplay = true
 
 [node name="Background" type="TextureRect" parent="." unique_id=388646179]

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://drl5x6nds67j"]
 
 [ext_resource type="Texture2D" uid="uid://c2xoy46imoeip" path="res://asset/endings/badend.png" id="1_2ltkc"]
+[ext_resource type="AudioStream" uid="uid://d6ggqbcmf28l" path="res://asset/audio/music/bad end.mp3" id="1_3qocv"]
 [ext_resource type="PackedScene" uid="uid://c524jub6b7jcc" path="res://scene/tutorial/dialogue.tscn" id="2_p3fsu"]
 [ext_resource type="Script" uid="uid://dskqbjlvvkvyd" path="res://script/tutorial/tutorial_page.gd" id="3_llhad"]
 [ext_resource type="PackedScene" uid="uid://hhpyl7ps5qq1" path="res://scene/endings/bankrupt.tscn" id="4_3ehuy"]
@@ -22,6 +23,10 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1301508035]
+stream = ExtResource("1_3qocv")
+autoplay = true
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=429916823]
 layout_mode = 1

@@ -18,7 +18,7 @@ call_pool = Array[ExtResource("2_okcrl")]([ExtResource("3_call"), ExtResource("4
 
 [node name="RandomCallTime" type="Timer" parent="." unique_id=495174153]
 
-[node name="CallTimeout" type="Timer" parent="."]
+[node name="CallTimeout" type="Timer" parent="." unique_id=1647490674]
 wait_time = 10.0
 one_shot = true
 
@@ -54,7 +54,7 @@ flat = true
 layout_mode = 2
 color = Color(0, 0, 0, 1)
 
-[node name="CallAudio" type="AudioStreamPlayer2D" parent="." unique_id=219277711]
+[node name="CallAudio" type="AudioStreamPlayer2D" parent="." unique_id=219277711 groups=["voiceline"]]
 volume_db = 3.0
 
 [connection signal="timeout" from="RandomCallTime" to="." method="_on_random_call_time_timeout"]

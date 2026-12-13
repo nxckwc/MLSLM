@@ -8,8 +8,8 @@
 [ext_resource type="Script" uid="uid://sf72eabhnixr" path="res://script/Mechanics/newsanchor/crt_overlay.gd" id="5_4l5yy"]
 [ext_resource type="Shader" uid="uid://dwvt5fmgk5jdp" path="res://asset/material/shader/news/crt_boot.gdshader" id="6_yq0dh"]
 [ext_resource type="Texture2D" uid="uid://btl3v2xg7clky" path="res://asset/game/news/satatic.png" id="8_j8dti"]
-[ext_resource type="Texture2D" path="res://asset/Characters/closed mouth girl anchor.png" id="woman_idle"]
-[ext_resource type="Texture2D" path="res://asset/Characters/speaking girl anchor.png" id="woman_talk"]
+[ext_resource type="Texture2D" uid="uid://fmdags8t6xws" path="res://asset/Characters/closed mouth girl anchor.png" id="woman_idle"]
+[ext_resource type="Texture2D" uid="uid://deuf7cxyg73r5" path="res://asset/Characters/speaking girl anchor.png" id="woman_talk"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_j5hax"]
 atlas = ExtResource("1_ljqw6")
@@ -47,11 +47,11 @@ animations = [{
 [node name="NewsAnchor" type="TextureButton" unique_id=462127266]
 offset_right = 164.0
 offset_bottom = 123.0
+mouse_filter = 2
 script = ExtResource("1_11non")
 fallback_talk_time = 1.0
 
-[node name="Voice" type="AudioStreamPlayer" parent="."]
-bus = &"NewsTV"
+[node name="Voice" type="AudioStreamPlayer" parent="." unique_id=51092250 groups=["voiceline"]]
 
 [node name="BG" type="TextureRect" parent="." unique_id=1732852282]
 layout_mode = 0
