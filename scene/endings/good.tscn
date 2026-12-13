@@ -89,12 +89,13 @@ layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.12200001
 anchor_bottom = 0.20500001
-offset_left = 575.0
-offset_top = 225.0
-offset_right = 561.83997
-offset_bottom = 303.4
+offset_left = 528.0
+offset_top = 231.0
+offset_right = 597.83997
+offset_bottom = 309.4
+scale = Vector2(1.2, 1)
 texture = ExtResource("6_rve2u")
-expand_mode = 1
+expand_mode = 2
 script = ExtResource("6_hatlk")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=2036449019]
