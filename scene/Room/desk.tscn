@@ -1,22 +1,29 @@
 [gd_scene format=3 uid="uid://bwxqpmrfuxgng"]
 
 [ext_resource type="Texture2D" uid="uid://560wgsr1ni80" path="res://asset/game/Backgrounds/pc_coloured.png" id="2_e4o10"]
+[ext_resource type="AudioStream" uid="uid://c3k273ouoiv" path="res://asset/audio/music/chilling.mp3" id="2_koctm"]
 [ext_resource type="Script" uid="uid://de3aibux7dvox" path="res://script/desk.gd" id="2_script"]
 [ext_resource type="Texture2D" uid="uid://ckh641ui485ow" path="res://asset/game/Backgrounds/backgroundSheet.png" id="3_et061"]
 [ext_resource type="PackedScene" uid="uid://cx872arobkktb" path="res://scene/UI/IPadHUD.tscn" id="3_gb4hd"]
+[ext_resource type="Script" uid="uid://dey2dxhfwuejf" path="res://script/Mechanics/music/bgtrack.gd" id="3_ntgvv"]
 [ext_resource type="PackedScene" uid="uid://b185r2agmt6uo" path="res://scene/UI/PhoneHUD.tscn" id="3_qdvsa"]
 [ext_resource type="PackedScene" uid="uid://dum1l445faq0r" path="res://scene/Room/TabGroup.tscn" id="3_tabs"]
 [ext_resource type="Script" uid="uid://bvcesssjar8wd" path="res://script/Mechanics/ads/ad_manager.gd" id="4_ads"]
 [ext_resource type="Shader" uid="uid://sqtthvnr6dl4" path="res://asset/material/shader/environment/pc_screen.gdshader" id="4_w6urs"]
 [ext_resource type="Script" uid="uid://cauctoh7qglyw" path="res://script/Mechanics/ads/ad_data.gd" id="5_8vu8e"]
 [ext_resource type="Resource" uid="uid://b5s6fojilnhue" path="res://asset/material/PopUp_ADS/Scam_AD_1.tres" id="6_27a6x"]
+[ext_resource type="Script" uid="uid://cwgrvgfki5un1" path="res://script/Mechanics/phone/call.gd" id="7_o7fob"]
 [ext_resource type="Resource" uid="uid://dv51drcl4xx5q" path="res://asset/material/PopUp_ADS/Scam_AD_2.tres" id="7_qpyso"]
 [ext_resource type="Resource" uid="uid://ojheuro12ld4" path="res://asset/material/PopUp_ADS/Scam_AD_3.tres" id="8_jkpna"]
+[ext_resource type="Texture2D" uid="uid://pv2inconecaf" path="res://asset/UI/UI Phone/PhoneMother.png" id="8_ly4ol"]
+[ext_resource type="Texture2D" uid="uid://c0anksvnviq8r" path="res://asset/UI/UI Phone/PhoneMotherActive.png" id="9_ave1b"]
 [ext_resource type="Texture2D" uid="uid://dp2jelm2aqmgl" path="res://asset/game/Websites/MorrowFinch.png" id="9_nv61g"]
 [ext_resource type="Resource" uid="uid://677so1s4mic0" path="res://asset/material/PopUp_ADS/Scam_AD_4.tres" id="9_r3r4u"]
+[ext_resource type="Texture2D" uid="uid://dv2a4ljfyk34j" path="res://asset/UI/UI Phone/PhoneNoCallerID.png" id="10_j2le5"]
 [ext_resource type="Resource" uid="uid://pm2xhhxjbuli" path="res://asset/material/PopUp_ADS/Scam_AD_5.tres" id="10_r3r4u"]
 [ext_resource type="Resource" uid="uid://bdcyxa6cchgqi" path="res://asset/material/PopUp_ADS/Meme_AD_1.tres" id="11_7uhgt"]
 [ext_resource type="Resource" uid="uid://c0naqc8so5wmv" path="res://asset/material/PopUp_ADS/Scam_AD_6.tres" id="11_c2vfu"]
+[ext_resource type="Texture2D" uid="uid://dh3oyw8ffaa8j" path="res://asset/UI/UI Phone/PhoneNoCallerIDActive.png" id="11_pkp8y"]
 [ext_resource type="Resource" uid="uid://2b7uxk03l8x2" path="res://asset/material/PopUp_ADS/Meme_AD_2.tres" id="12_askme"]
 [ext_resource type="Resource" uid="uid://cjv0ldote1v8o" path="res://asset/material/PopUp_ADS/Scam_AD_7.tres" id="12_f23hg"]
 [ext_resource type="Resource" uid="uid://do4wdvvfmpx88" path="res://asset/material/PopUp_ADS/Meme_AD_3.tres" id="13_askme"]
@@ -47,6 +54,19 @@
 [ext_resource type="Texture2D" uid="uid://dy4rdwlu0a55w" path="res://asset/game/ads/Popup_3.png" id="44_ntgvv"]
 [ext_resource type="Texture2D" uid="uid://btferkol68kab" path="res://asset/game/ads/Popup_2.png" id="45_u2ewr"]
 [ext_resource type="Texture2D" uid="uid://bnxxtknd6wxq5" path="res://asset/game/ads/happy-pill.png" id="46_n87g2"]
+
+[sub_resource type="Resource" id="Resource_8ifky"]
+script = ExtResource("7_o7fob")
+is_mother = true
+caller_image = ExtResource("8_ly4ol")
+caller_imgae_active = ExtResource("9_ave1b")
+metadata/_custom_type_script = "uid://cwgrvgfki5un1"
+
+[sub_resource type="Resource" id="Resource_fix0g"]
+script = ExtResource("7_o7fob")
+caller_image = ExtResource("10_j2le5")
+caller_imgae_active = ExtResource("11_pkp8y")
+metadata/_custom_type_script = "uid://cwgrvgfki5un1"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wvu6v"]
 atlas = ExtResource("3_et061")
@@ -186,6 +206,7 @@ shader_parameter/reflection_offset = -0.2
 script = ExtResource("5_8vu8e")
 title = "FREE ROBUX!!"
 headline = ""
+spawn_weight = 102.5
 body_texture = ExtResource("37_8r16e")
 metadata/_custom_type_script = "uid://cauctoh7qglyw"
 
@@ -193,6 +214,7 @@ metadata/_custom_type_script = "uid://cauctoh7qglyw"
 script = ExtResource("5_8vu8e")
 title = "FREE STUFF"
 headline = ""
+spawn_weight = 145.5
 body_texture = ExtResource("39_m5pil")
 metadata/_custom_type_script = "uid://cauctoh7qglyw"
 
@@ -246,6 +268,11 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2_script")
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1081998170]
+stream = ExtResource("2_koctm")
+autoplay = true
+script = ExtResource("3_ntgvv")
+
 [node name="Backdrop" type="ColorRect" parent="." unique_id=1232151695]
 layout_mode = 0
 anchor_right = 1.0
@@ -288,6 +315,7 @@ offset_bottom = 676.0
 offset_transform_enabled = true
 offset_transform_scale = Vector2(0.14, 0.14)
 offset_transform_visual_only = false
+call_pool = Array[ExtResource("7_o7fob")]([SubResource("Resource_8ifky"), SubResource("Resource_fix0g")])
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Room/Artwork" unique_id=1804371370]
 position = Vector2(640, 360)
