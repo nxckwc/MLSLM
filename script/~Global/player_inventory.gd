@@ -87,7 +87,6 @@ func list_owned_item(item: Listing, adjustment_percent: float) -> bool:
 			push_error("Player inventory could not duplicate an owned item for listing.")
 			return false
 		listing.quantity = 1
-		# Not exported, so duplicate() drops it. Keep it so cancelling restores the cost.
 		listing.purchase_price = item.purchase_price
 		listing.is_player_listing = true
 		listing.has_asking_price = true
@@ -110,7 +109,6 @@ func list_owned_item(item: Listing, adjustment_percent: float) -> bool:
 
 
 func cancel_listing(listing: Listing) -> bool:
-	# Removing it cancels any buyer who was about to purchase it.
 	if not remove_item(listing, "Player"):
 		return false
 	return grant_item(listing, listing.quantity, listing.purchase_price)

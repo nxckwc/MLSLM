@@ -16,7 +16,7 @@ var _active_modifiers: Dictionary = {} # id -> Modifier
 var _modifier_timers: Dictionary = {} # id -> SceneTreeTimer
 var _next_random_modifier_id := 0
 
-# Reroll timer management functions ---------------------------------------------------------------
+# Reroll timer ---------------------------------------------------------------
 
 func _ready() -> void:
 	_reroll_timer.wait_time = mdofier_reroll_interval * randf_range(1 - modifer_reroll_variation, 1 + modifer_reroll_variation)
@@ -28,7 +28,7 @@ func _on_reroll_timer_timeout() -> void:
 	add_random_modifier()
 
 
-# Price calculation functions ---------------------------------------------------------------
+# Price functions ---------------------------------------------------------------
 
 func get_store_price(item: Item, regular_price: float) -> float:
 	var price := regular_price
@@ -41,10 +41,9 @@ func get_store_price(item: Item, regular_price: float) -> float:
 				return -1
 	return roundf(price * 100.0) / 100.0
 
-# Modifer management functions ---------------------------------------------------------------
+# Modifer functions ---------------------------------------------------------------
 
 func add_random_modifier() -> void:
-	# Alternate announcements for the same category share one sale at a time.
 	var active_categories: Array[Item.ItemCategory] = []
 	for active: Modifier in _active_modifiers.values():
 		if active.modifier_category != Item.ItemCategory.ALL:
@@ -75,13 +74,11 @@ func add_modifier(id: StringName, modifier: Modifier) -> void:
 	modifier.begin_effect()
 	_active_modifiers[id] = modifier
 
-	# Create a timer for the modifier duration with a slight random variation to avoid all modifiers expiring always at the same time
 	var timer := get_tree().create_timer(
 		modifier.duaration * randf_range(0.95, 1.05),
 		false
 	)
 	_modifier_timers[id] = timer
-	# Dynamically bind the modifier and timer to the timeout signal to ensure the correct modifier is removed when the timer ends
 	timer.timeout.connect(_on_modifier_timer_timeout.bind(id, modifier, timer))
 	modifier_started.emit(id, modifier)
 

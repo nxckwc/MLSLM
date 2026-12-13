@@ -22,7 +22,6 @@ var pending_quantity: int = 0
 @export var display_old_price: float = 0.0
 @export var storefront_condition: StorefrontCondition = StorefrontCondition.ITEM_QUALITY
 
-## Hand-priced deals already include their advertised discount.
 var regular_price: float:
 	get:
 		if has_asking_price:

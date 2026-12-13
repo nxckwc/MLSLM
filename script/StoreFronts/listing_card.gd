@@ -27,22 +27,18 @@ const HOVER_IMAGE_SCALE := Vector2(1.05, 1.05)
 		_refresh()
 
 @export_group("Sketchy sales tactics")
-## Fake "original" price shown crossed out. 0 hides it.
 @export var old_price: float = 0.0:
 	set(value):
 		old_price = value
 		_refresh()
-## Shows "ONLY N LEFT!". 0 hides it.
 @export var stock: int = 0:
 	set(value):
 		stock = value
 		_refresh()
-## Text on the pink sticker, e.g. "-99%". Empty hides it.
 @export var badge_text: String = "":
 	set(value):
 		badge_text = value
 		_refresh()
-## Resting tilt of the card in degrees.
 @export var base_rotation: float = 0.0:
 	set(value):
 		base_rotation = value
@@ -103,7 +99,6 @@ func _ready() -> void:
 		_build_tooltip()
 
 func _refresh() -> void:
-	# Setters can run before the node is in the tree.
 	if not is_node_ready():
 		return
 	button.icon = item_texture
@@ -118,8 +113,6 @@ func _refresh() -> void:
 		stock_label.text = "LAST ONE!!!" if stock == 1 else "ONLY %d LEFT!" % stock
 	badge.visible = badge_text != ""
 	badge_label.text = badge_text
-
-# ---- Called by the shop ----
 
 func configure_for_player_inventory(item: Listing, price_tiers: Array[Dictionary]) -> void:
 	_owned_listing = item
@@ -158,7 +151,6 @@ func configure_for_player_inventory(item: Listing, price_tiers: Array[Dictionary
 		)
 		tier_grid.add_child(price_button)
 
-## Call before adding the card to the tree. The button becomes CANCEL in _ready().
 func configure_as_player_listing() -> void:
 	_can_be_purchased = false
 	_is_player_listing = true

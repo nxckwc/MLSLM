@@ -90,7 +90,6 @@ func purchase_item(item: Listing, quantity: int, buyer_name: String = "Player") 
 func get_listed_items() -> Array[Listing]:
 	return _active_listings.duplicate()
 
-# Include empty shelves without offering them to buyers or blocking restocks.
 func get_storefront_items() -> Array[Listing]:
 	var items := get_listed_items()
 	for source: Item in _get_available_items():

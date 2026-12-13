@@ -59,6 +59,12 @@ func stop (
 		if player.stream == sounds.get(sound_name):
 			player.stop()
 
+func stop_all() -> void:
+	for sound in get_children():
+		if not player is AudioStreamPlayer:
+			continue
+		sound.stop()
+
 
 # Automatic UI --------------------------------------------
 

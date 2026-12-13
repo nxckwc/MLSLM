@@ -20,11 +20,9 @@ var _listed_cards: Dictionary = {}
 
 
 func _ready() -> void:
-	# Containers reset rotation when they sort, so tilt the cards again afterwards.
 	for grid: GridContainer in [owned_grid, listed_grid]:
 		grid.sort_children.connect(_tilt_cards.bind(grid))
 
-	# One option only: list at the quality-adjusted base price.
 	_price_tiers = [
 		{"label": "SELL", "adjustment_percent": 0.0},
 	]
@@ -85,7 +83,6 @@ func _refresh_owned_items() -> void:
 
 		card.configure_for_player_inventory(item, item_price_tiers)
 
-		# The price is already on the sticker, so keep the sell button short.
 		for button: Button in card.get_node("Content/PriceTiers").get_children():
 			button.text = "SELL IT!"
 			button.add_theme_font_size_override("font_size", 18)
