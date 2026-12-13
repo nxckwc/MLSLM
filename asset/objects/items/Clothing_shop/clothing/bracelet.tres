@@ -9,4 +9,5 @@ item_name = "Turquoise Bracelet"
 item_description = "Bracelet with a simple design and a beautiful shimmering finish. A subtle accessory that adds a touch of color."
 item_texture = ExtResource("1_xr3of")
 item_category = 4
+item_base_value = 45
 metadata/_custom_type_script = "uid://douidrhumyjry"

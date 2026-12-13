@@ -9,4 +9,5 @@ item_name = "Elysium (Vinyl)"
 item_description = "Hypnotic psychedelic synths and swirling melodies best spun on a slow afternoon."
 item_texture = ExtResource("1_mnvlb")
 item_category = 9
+item_base_value = 38
 metadata/_custom_type_script = "uid://douidrhumyjry"

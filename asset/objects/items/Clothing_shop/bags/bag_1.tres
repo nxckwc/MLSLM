@@ -9,4 +9,5 @@ item_name = "Vintage Barrel Bag"
 item_description = "A unique brown leather bag with a rounded shape and classic vintage details. Compact, elegant, and full of character."
 item_texture = ExtResource("1_l0x8s")
 item_category = 4
+item_base_value = 85
 metadata/_custom_type_script = "uid://douidrhumyjry"

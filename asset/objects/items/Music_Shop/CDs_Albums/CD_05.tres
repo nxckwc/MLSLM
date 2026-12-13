@@ -9,4 +9,5 @@ item_name = "Prism (CD)"
 item_description = "Minimalist ambient electronica with soft, overlapping pastel rhythms."
 item_texture = ExtResource("1_ojdb5")
 item_category = 9
+item_base_value = 14
 metadata/_custom_type_script = "uid://douidrhumyjry"

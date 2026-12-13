@@ -9,4 +9,5 @@ item_name = "My Place (Vinyl)"
 item_description = "Breezy indie folk acoustic tunes inspired by quiet parks and sunlit mornings."
 item_texture = ExtResource("1_ocrq2")
 item_category = 9
+item_base_value = 28
 metadata/_custom_type_script = "uid://douidrhumyjry"

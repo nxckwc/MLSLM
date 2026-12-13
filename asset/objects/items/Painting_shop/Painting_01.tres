@@ -9,4 +9,5 @@ item_name = "Pond Lilies"
 item_description = "Soft pastel water lilies floating in a quiet pond; brings instant calm to any cluttered wall."
 item_texture = ExtResource("1_bsog6")
 item_category = 8
+item_base_value = 95
 metadata/_custom_type_script = "uid://douidrhumyjry"

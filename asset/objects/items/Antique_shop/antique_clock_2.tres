@@ -9,4 +9,5 @@ item_name = "Old Clock"
 item_description = "A nostalgic reminder of simpler times, when snoozing wasn't even an option."
 item_texture = ExtResource("1_3mc5a")
 item_category = 0
+item_base_value = 48
 metadata/_custom_type_script = "uid://douidrhumyjry"

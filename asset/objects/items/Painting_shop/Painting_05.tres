@@ -9,4 +9,5 @@ item_name = "Granny in Black"
 item_description = "A stern looking elderly woman sitting in profile, judging your interior design choices."
 item_texture = ExtResource("1_hwk3r")
 item_category = 8
+item_base_value = 85
 metadata/_custom_type_script = "uid://douidrhumyjry"

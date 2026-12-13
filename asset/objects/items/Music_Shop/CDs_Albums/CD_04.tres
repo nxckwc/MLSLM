@@ -9,4 +9,5 @@ item_name = "My Place (CD)"
 item_description = "Breezy indie folk acoustic tunes inspired by quiet parks and sunlit mornings."
 item_texture = ExtResource("1_6ggrr")
 item_category = 9
+item_base_value = 12
 metadata/_custom_type_script = "uid://douidrhumyjry"

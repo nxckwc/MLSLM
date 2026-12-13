@@ -9,4 +9,5 @@ item_name = "Casual Blue Bag"
 item_description = "A relaxed dark-blue bag with a soft shape and practical design. Perfect for carrying your essentials without sacrificing style."
 item_texture = ExtResource("1_jl11l")
 item_category = 4
+item_base_value = 32
 metadata/_custom_type_script = "uid://douidrhumyjry"

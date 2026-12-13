@@ -9,4 +9,5 @@ item_name = "BoxBoy: 555"
 item_description = "Flip greasy burgers while fending off haunted fryer baskets in this chaotic midnight diner simulator."
 item_texture = ExtResource("1_m225g")
 item_category = 3
+item_base_value = 32
 metadata/_custom_type_script = "uid://douidrhumyjry"

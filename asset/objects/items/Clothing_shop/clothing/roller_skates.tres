@@ -9,4 +9,5 @@ item_name = "Rainbow Roller Skates"
 item_description = "A colorful pair of roller skates with bright rainbow details and playful pink wheels. A perfect mix of retro vibes and fun."
 item_texture = ExtResource("1_1b370")
 item_category = 4
+item_base_value = 65
 metadata/_custom_type_script = "uid://douidrhumyjry"

@@ -9,4 +9,5 @@ item_name = "Dotted Sweater"
 item_description = "A cozy blue sweater covered in white polka dots. A charming combination of comfort and vintage-inspired style."
 item_texture = ExtResource("1_4y8wr")
 item_category = 4
+item_base_value = 35
 metadata/_custom_type_script = "uid://douidrhumyjry"

@@ -9,4 +9,5 @@ item_name = "Portable Turntable"
 item_description = "A suitcase record player; compact, charming, and ready to spin anywhere."
 item_texture = ExtResource("1_mljfk")
 item_category = 9
+item_base_value = 125
 metadata/_custom_type_script = "uid://douidrhumyjry"

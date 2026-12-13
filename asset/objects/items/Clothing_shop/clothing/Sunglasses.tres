@@ -9,4 +9,5 @@ item_name = "Sunglasses"
 item_description = "Dark tinted shades that block harsh glare and add instant cool points to any outfit."
 item_texture = ExtResource("1_ctt7g")
 item_category = 4
+item_base_value = 30
 metadata/_custom_type_script = "uid://douidrhumyjry"

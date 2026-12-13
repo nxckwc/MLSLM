@@ -9,4 +9,5 @@ item_name = "Fallin 3"
 item_description = "Scavenge bottlecaps, patch up rusty armor, and barter with mutants across a sun-bleached wasteland."
 item_texture = ExtResource("1_8iqes")
 item_category = 3
+item_base_value = 50
 metadata/_custom_type_script = "uid://douidrhumyjry"

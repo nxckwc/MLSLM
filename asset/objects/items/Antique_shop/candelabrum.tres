@@ -9,4 +9,5 @@ item_name = "Candelabrum"
 item_description = "Once the star of fancy dinners and mysterious rituals, now just a collection of candles fighting for their last breath."
 item_texture = ExtResource("1_aed38")
 item_category = 0
+item_base_value = 65
 metadata/_custom_type_script = "uid://douidrhumyjry"

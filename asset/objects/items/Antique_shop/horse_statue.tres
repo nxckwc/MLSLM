@@ -9,4 +9,5 @@ item_name = "Horse Statue"
 item_description = "Clearly more interested in snacks than galloping, but still carrying itself with the confidence of a champion."
 item_texture = ExtResource("1_c1pgj")
 item_category = 0
+item_base_value = 70
 metadata/_custom_type_script = "uid://douidrhumyjry"

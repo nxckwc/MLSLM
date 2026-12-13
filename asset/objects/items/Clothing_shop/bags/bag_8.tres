@@ -9,4 +9,5 @@ item_name = "Clasp Bag"
 item_description = "A sophisticated brown handbag featuring a striking golden circular clasp. A classic design with a luxurious touch."
 item_texture = ExtResource("1_h033m")
 item_category = 4
+item_base_value = 55
 metadata/_custom_type_script = "uid://douidrhumyjry"

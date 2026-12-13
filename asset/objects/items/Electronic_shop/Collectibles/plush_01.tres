@@ -9,4 +9,5 @@ item_name = "Alien Plush"
 item_description = "A soft green extraterrestrial in a party hat; said to hum softly whenever a rare secret is nearby."
 item_texture = ExtResource("1_kmkt0")
 item_category = 1
+item_base_value = 24
 metadata/_custom_type_script = "uid://douidrhumyjry"

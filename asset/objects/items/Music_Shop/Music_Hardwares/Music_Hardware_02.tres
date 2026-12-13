@@ -9,4 +9,5 @@ item_name = "Studio Speaker"
 item_description = "A sturdy black bookshelf speaker that delivers punchy bass and clear highs."
 item_texture = ExtResource("1_rnvge")
 item_category = 9
+item_base_value = 160
 metadata/_custom_type_script = "uid://douidrhumyjry"

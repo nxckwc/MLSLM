@@ -9,4 +9,5 @@ item_name = "Bad Samaritan"
 item_description = "Over-the-shoulder survival horror where you roundhouse-kick angry villagers and manage an attaché case in a shameless genre knockoff."
 item_texture = ExtResource("1_haxhh")
 item_category = 3
+item_base_value = 38
 metadata/_custom_type_script = "uid://douidrhumyjry"

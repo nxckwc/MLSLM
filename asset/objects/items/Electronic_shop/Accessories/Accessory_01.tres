@@ -9,4 +9,5 @@ item_name = "Wired Controller"
 item_description = "A classic gray gamepad with a knotted cord; wiggling the cable mid-boss-fight triggers an accidental turbo boost."
 item_texture = ExtResource("1_a2p2s")
 item_category = 3
+item_base_value = 45
 metadata/_custom_type_script = "uid://douidrhumyjry"

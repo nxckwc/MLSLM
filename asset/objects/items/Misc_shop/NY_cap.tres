@@ -9,4 +9,5 @@ item_name = "I<3NY Cap"
 item_description = "Perfect for those who visited New York, dreams of visiting, or simply wants people to think they've been there."
 item_texture = ExtResource("1_2sr80")
 item_category = 7
+item_base_value = 15
 metadata/_custom_type_script = "uid://douidrhumyjry"

@@ -9,4 +9,5 @@ item_name = "Crescent Hoop Earrings"
 item_description = "Twin gold crescent hoops with subtle bead accents for a sharp, modern look."
 item_texture = ExtResource("1_73x4f")
 item_category = 10
+item_base_value = 105
 metadata/_custom_type_script = "uid://douidrhumyjry"

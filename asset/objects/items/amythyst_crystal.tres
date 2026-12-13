@@ -8,4 +8,5 @@ script = ExtResource("1_sfgsi")
 item_name = "Amethyst_Crystal"
 item_texture = ExtResource("1_8lh0g")
 item_category = 10
+item_base_value = 110
 metadata/_custom_type_script = "uid://douidrhumyjry"

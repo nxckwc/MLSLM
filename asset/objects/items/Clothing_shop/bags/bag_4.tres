@@ -9,4 +9,5 @@ item_name = "Silver Bag"
 item_description = "A shiny silver handbag with a quilted finish and elegant top handles. A little touch of glamour for any occasion."
 item_texture = ExtResource("1_j3fdk")
 item_category = 4
+item_base_value = 95
 metadata/_custom_type_script = "uid://douidrhumyjry"

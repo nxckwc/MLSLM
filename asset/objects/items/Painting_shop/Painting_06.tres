@@ -9,4 +9,5 @@ item_name = "Blue Balloon Dog"
 item_description = "A glossy, oversized inflatable pup frozen in time as high-concept pop art."
 item_texture = ExtResource("1_qybgi")
 item_category = 8
+item_base_value = 75
 metadata/_custom_type_script = "uid://douidrhumyjry"

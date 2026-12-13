@@ -9,4 +9,5 @@ item_name = "Frist (Vinyl)"
 item_description = "Punchy garage rock tracks pressed on heavy wax, raw and full of analog grit."
 item_texture = ExtResource("1_311w6")
 item_category = 9
+item_base_value = 25
 metadata/_custom_type_script = "uid://douidrhumyjry"

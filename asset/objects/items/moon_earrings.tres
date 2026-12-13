@@ -8,4 +8,5 @@ script = ExtResource("1_ye37f")
 item_name = "Moon Earrings"
 item_texture = ExtResource("1_lyrpa")
 item_category = 10
+item_base_value = 95
 metadata/_custom_type_script = "uid://douidrhumyjry"

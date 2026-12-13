@@ -9,4 +9,5 @@ item_name = "Prism (Vinyl)"
 item_description = "Minimalist ambient electronica with soft, overlapping pastel rhythms."
 item_texture = ExtResource("1_wet6n")
 item_category = 9
+item_base_value = 35
 metadata/_custom_type_script = "uid://douidrhumyjry"

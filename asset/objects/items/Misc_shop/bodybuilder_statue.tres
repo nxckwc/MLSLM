@@ -9,4 +9,5 @@ item_name = "Bodybuilder Trophy"
 item_description = "A prestigious award celebrating the finest achievements in the world of muscle, dedication, and excessive protein consumption. "
 item_texture = ExtResource("1_gnifc")
 item_category = 7
+item_base_value = 38
 metadata/_custom_type_script = "uid://douidrhumyjry"

@@ -9,4 +9,5 @@ item_name = "Purple Hoodie"
 item_description = "A vibrant purple hoodie with an oversized hood and pretty ears. Cozy, colorful, and perfect for hiding from the world."
 item_texture = ExtResource("1_j56i7")
 item_category = 4
+item_base_value = 38
 metadata/_custom_type_script = "uid://douidrhumyjry"

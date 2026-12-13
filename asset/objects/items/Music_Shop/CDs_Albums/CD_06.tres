@@ -9,4 +9,5 @@ item_name = "Crystal (CD)"
 item_description = "Dreamy lo-fi chillhop beats with a nostalgic, shimmering synth glow."
 item_texture = ExtResource("1_kfs32")
 item_category = 9
+item_base_value = 16
 metadata/_custom_type_script = "uid://douidrhumyjry"

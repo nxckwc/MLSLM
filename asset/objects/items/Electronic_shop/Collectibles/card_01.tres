@@ -9,4 +9,5 @@ item_name = "Gub Gub Card"
 item_description = "A low tier dueling card: deals zero damage on its own, yet somehow wins every third match by pure luck."
 item_texture = ExtResource("1_xf8in")
 item_category = 1
+item_base_value = 30
 metadata/_custom_type_script = "uid://douidrhumyjry"

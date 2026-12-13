@@ -9,4 +9,5 @@ item_name = "Pink Skirt"
 item_description = "A lovely pink skirt with a flowy shape and delicate details. Perfect for adding a little elegance to everyday outfits."
 item_texture = ExtResource("1_i4rg5")
 item_category = 4
+item_base_value = 28
 metadata/_custom_type_script = "uid://douidrhumyjry"

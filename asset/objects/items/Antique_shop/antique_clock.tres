@@ -9,4 +9,5 @@ item_name = "Antique Clock"
 item_description = "Older than your grandparents' excuses for being late. Nobody knows if it still works, if it's been wound up, or if it's just there to look expensive."
 item_texture = ExtResource("1_01lxp")
 item_category = 0
+item_base_value = 95
 metadata/_custom_type_script = "uid://douidrhumyjry"

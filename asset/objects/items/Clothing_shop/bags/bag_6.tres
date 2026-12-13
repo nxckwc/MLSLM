@@ -9,4 +9,5 @@ item_name = "Blue Classic Bag"
 item_description = "A simple royal-blue handbag with a clean shape and understated details. A timeless everyday accessory."
 item_texture = ExtResource("1_n372x")
 item_category = 4
+item_base_value = 70
 metadata/_custom_type_script = "uid://douidrhumyjry"

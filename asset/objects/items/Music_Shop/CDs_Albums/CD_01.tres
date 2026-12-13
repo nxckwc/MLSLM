@@ -9,4 +9,5 @@ item_name = "Jazz (CD)"
 item_description = "A warm, smoky brass and upright bass record that fills the room with late night lounge vibes."
 item_texture = ExtResource("1_3eptv")
 item_category = 9
+item_base_value = 12
 metadata/_custom_type_script = "uid://douidrhumyjry"

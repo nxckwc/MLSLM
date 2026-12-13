@@ -9,4 +9,5 @@ item_name = "Broken Mirror"
 item_description = "Still reflective, just a little emotionally damaged."
 item_texture = ExtResource("1_jpl6y")
 item_category = 7
+item_base_value = 8
 metadata/_custom_type_script = "uid://douidrhumyjry"

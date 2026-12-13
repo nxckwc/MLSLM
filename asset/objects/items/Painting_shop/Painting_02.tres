@@ -9,4 +9,5 @@ item_name = "The Dance Class"
 item_description = "Graceful ballerinas mid rehearsal, captured in warm, dreamy brushstrokes."
 item_texture = ExtResource("1_cnndg")
 item_category = 8
+item_base_value = 110
 metadata/_custom_type_script = "uid://douidrhumyjry"

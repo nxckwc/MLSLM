@@ -9,4 +9,5 @@ item_name = "The Giant Pear"
 item_description = "A massive, glossy green pear that will make you raise more questions than it answers."
 item_texture = ExtResource("1_7ahqr")
 item_category = 8
+item_base_value = 55
 metadata/_custom_type_script = "uid://douidrhumyjry"

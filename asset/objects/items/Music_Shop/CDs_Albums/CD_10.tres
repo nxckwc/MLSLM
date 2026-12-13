@@ -9,4 +9,5 @@ item_name = "Under the Sky (CD)"
 item_description = "Atmospheric post rock and acoustic ballads inspired by stargazing in the woods."
 item_texture = ExtResource("1_nd3w0")
 item_category = 9
+item_base_value = 14
 metadata/_custom_type_script = "uid://douidrhumyjry"

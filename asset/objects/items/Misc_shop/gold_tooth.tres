@@ -9,4 +9,5 @@ item_name = "Golden Tooth"
 item_description = "Did someone wear it? Maybe. Did someone steal it? Possibly. Does anyone know where it is now? Absolutely not."
 item_texture = ExtResource("1_m11xq")
 item_category = 7
+item_base_value = 55
 metadata/_custom_type_script = "uid://douidrhumyjry"

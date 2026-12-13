@@ -9,4 +9,5 @@ item_name = "The Yell"
 item_description = "A frantic figure clutching their cheeks under a fiery orange sky (relatable on Mondays)."
 item_texture = ExtResource("1_3fxxk")
 item_category = 8
+item_base_value = 145
 metadata/_custom_type_script = "uid://douidrhumyjry"

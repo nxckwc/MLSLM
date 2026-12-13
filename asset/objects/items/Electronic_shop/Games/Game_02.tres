@@ -9,4 +9,5 @@ item_name = "BoxBoy: Mush"
 item_description = "Bounce across toxic bogs and outsmart grumpy spore-lords in a brisk side-scrolling platformer."
 item_texture = ExtResource("1_g67xq")
 item_category = 3
+item_base_value = 25
 metadata/_custom_type_script = "uid://douidrhumyjry"

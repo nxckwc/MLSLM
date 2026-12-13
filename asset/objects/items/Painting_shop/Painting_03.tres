@@ -9,4 +9,5 @@ item_name = "Shapes & Chaos"
 item_description = "A bold jumble of geometric lines, primary colors, and pure abstract energy."
 item_texture = ExtResource("1_cw36n")
 item_category = 8
+item_base_value = 65
 metadata/_custom_type_script = "uid://douidrhumyjry"

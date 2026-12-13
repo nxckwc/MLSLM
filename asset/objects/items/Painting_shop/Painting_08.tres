@@ -9,4 +9,5 @@ item_name = "The Son of Apple"
 item_description = "A dapper gent in a bowler hat whose face is completely blocked by a crisp green apple."
 item_texture = ExtResource("1_i3pe3")
 item_category = 8
+item_base_value = 115
 metadata/_custom_type_script = "uid://douidrhumyjry"

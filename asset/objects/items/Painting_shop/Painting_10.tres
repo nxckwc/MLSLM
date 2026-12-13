@@ -9,4 +9,5 @@ item_name = "The Game Award"
 item_description = "A sleek, faceted winged statuette celebrating peak gaming glory (or questionable spending)."
 item_texture = ExtResource("1_wpa7l")
 item_category = 8
+item_base_value = 90
 metadata/_custom_type_script = "uid://douidrhumyjry"

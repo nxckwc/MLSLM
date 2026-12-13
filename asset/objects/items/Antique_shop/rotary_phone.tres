@@ -9,4 +9,5 @@ item_name = "Rotary Phone"
 item_description = "It brings back the golden age of conversations, when hanging up meant physically putting an entire phone back in its place."
 item_texture = ExtResource("1_kb0yk")
 item_category = 0
+item_base_value = 42
 metadata/_custom_type_script = "uid://douidrhumyjry"

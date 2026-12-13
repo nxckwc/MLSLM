@@ -9,4 +9,5 @@ item_name = "Pulse (CD)"
 item_description = "Deep, hypnotic club and synthwave grooves built for midnight drives."
 item_texture = ExtResource("1_8ldds")
 item_category = 9
+item_base_value = 12
 metadata/_custom_type_script = "uid://douidrhumyjry"

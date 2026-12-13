@@ -9,4 +9,5 @@ item_name = "Patterned Tote"
 item_description = "A warm-toned handbag featuring an eye-catching pattern and bold red handles. A playful accessory with plenty of personality."
 item_texture = ExtResource("1_sutun")
 item_category = 4
+item_base_value = 40
 metadata/_custom_type_script = "uid://douidrhumyjry"

@@ -9,4 +9,5 @@ item_name = "Melting Clocks"
 item_description = "Surreal pocket watches drooping like warm cheese in a quiet desert landscape."
 item_texture = ExtResource("1_p34np")
 item_category = 8
+item_base_value = 135
 metadata/_custom_type_script = "uid://douidrhumyjry"

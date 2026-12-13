@@ -9,4 +9,5 @@ item_name = "Pair of Socks"
 item_description = "A simple white sock with a bold red detail at the top. Nothing too fancy, just an essential piece with a little personality."
 item_texture = ExtResource("1_ceead")
 item_category = 4
+item_base_value = 8
 metadata/_custom_type_script = "uid://douidrhumyjry"

@@ -8,4 +8,5 @@ script = ExtResource("1_isq7w")
 item_name = "Sapphire Necklace"
 item_texture = ExtResource("1_a1gtg")
 item_category = 10
+item_base_value = 155
 metadata/_custom_type_script = "uid://douidrhumyjry"

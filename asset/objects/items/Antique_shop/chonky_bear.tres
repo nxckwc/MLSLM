@@ -9,4 +9,5 @@ item_name = "Chonky Plush Bear"
 item_description = "His name is Tommy! And he will bring a lot of joy to your life, as long as you feed him tho."
 item_texture = ExtResource("1_g1a75")
 item_category = 0
+item_base_value = 28
 metadata/_custom_type_script = "uid://douidrhumyjry"

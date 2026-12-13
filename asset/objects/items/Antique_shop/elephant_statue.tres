@@ -9,4 +9,5 @@ item_name = "Elephant Statue"
 item_description = "Small enough to fit anywhere, yet somehow carrying the presence of something much bigger."
 item_texture = ExtResource("1_ep65o")
 item_category = 0
+item_base_value = 55
 metadata/_custom_type_script = "uid://douidrhumyjry"

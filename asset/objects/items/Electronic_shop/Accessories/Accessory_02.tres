@@ -9,4 +9,5 @@ item_name = "Over-Ear Headphones"
 item_description = "Heavy stereo cans that muffle room noise and let you hear every footstep in stealth missions."
 item_texture = ExtResource("1_tt6d6")
 item_category = 3
+item_base_value = 85
 metadata/_custom_type_script = "uid://douidrhumyjry"

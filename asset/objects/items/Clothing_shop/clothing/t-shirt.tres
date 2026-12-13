@@ -9,4 +9,5 @@ item_name = "Rainbow T-Shirt"
 item_description = "A cheerful striped T-shirt featuring bright rainbow colors. Simple, playful, and guaranteed to brighten up any outfit."
 item_texture = ExtResource("1_rgwxl")
 item_category = 4
+item_base_value = 18
 metadata/_custom_type_script = "uid://douidrhumyjry"

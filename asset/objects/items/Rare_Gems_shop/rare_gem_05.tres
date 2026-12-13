@@ -9,4 +9,5 @@ item_name = "Treasure Chest"
 item_description = "A heavy, brass-bound oak chest overflowing with rare, glittering gems, a collector's jackpot in one box."
 item_texture = ExtResource("1_8gl3j")
 item_category = 2
+item_base_value = 275
 metadata/_custom_type_script = "uid://douidrhumyjry"

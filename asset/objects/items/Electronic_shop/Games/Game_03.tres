@@ -9,4 +9,5 @@ item_name = "BpxBoy: Space Farm"
 item_description = "Grow glowing space crops on a tiny asteroid while dodging rogue meteors and alien pests."
 item_texture = ExtResource("1_xjt63")
 item_category = 3
+item_base_value = 28
 metadata/_custom_type_script = "uid://douidrhumyjry"
