@@ -1,6 +1,7 @@
 extends Control
 
 @onready var timer: Timer = $Timer
+@onready var mainMenuPackedScene: PackedScene = preload("res://scene/MainMenu.tscn")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -9,4 +10,4 @@ func _ready() -> void:
 
 
 func _on_Timer_timeout() -> void:
-	get_tree().change_scene_to_file("res://scene/MainMenu.tscn")
+	SceneTransition.change_scene(mainMenuPackedScene)

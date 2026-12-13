@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://d10xd8wht4i03" path="res://asset/endings/trophir.png" id="6_rve2u"]
 [ext_resource type="Script" uid="uid://pga81vmbpv4i" path="res://scene/endings/color_rect.gd" id="8_oa8hm"]
 [ext_resource type="Shader" uid="uid://0ux5ginkkibf" path="res://asset/endings/confetti.gdshader" id="8_rve2u"]
+[ext_resource type="Script" uid="uid://dh4c5tdqthu7o" path="res://script/~Global/BackToMenu.gd" id="10_hngq0"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_oa8hm"]
 atlas = ExtResource("2_83bo7")
@@ -114,3 +115,12 @@ offset_bottom = 12.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("8_oa8hm")
+
+[node name="BackToMainMenu2" type="Control" parent="." unique_id=1402082948]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("10_hngq0")
+
+[node name="Timer" type="Timer" parent="BackToMainMenu2" unique_id=841868125]
+wait_time = 15.0
