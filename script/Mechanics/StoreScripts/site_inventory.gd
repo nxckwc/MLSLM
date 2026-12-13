@@ -12,7 +12,6 @@ signal item_stock_changed(item: Listing)
 var _active_listings: Array[Listing] = []
 var _source_item_by_listing: Dictionary = {}
 var _listing_cache_by_source: Dictionary = {}
-var _max_quantity_by_source: Dictionary = {}
 var _restocker: Restocker
 var _buyer: Buyer
 
@@ -32,10 +31,12 @@ func list_random_available_item() -> bool:
 		return false
 
 	var source_item: Item = available_items.pick_random()
-	var listing := _create_listing(source_item)
+	var listing := _get_or_create_listing(source_item)
 	if listing == null:
 		return false
 
+	listing.pending_buyer_name = ""
+	listing.pending_quantity = 0
 	listing.quantity = _restocker.get_random_restock_quantity()
 	_active_listings.append(listing)
 	_source_item_by_listing[listing] = source_item
@@ -89,6 +90,16 @@ func purchase_item(item: Listing, quantity: int, buyer_name: String = "Player") 
 func get_listed_items() -> Array[Listing]:
 	return _active_listings.duplicate()
 
+# Include empty shelves without offering them to buyers or blocking restocks.
+func get_storefront_items() -> Array[Listing]:
+	var items := get_listed_items()
+	for source: Item in _get_available_items():
+		var listing := _get_or_create_listing(source)
+		if listing != null:
+			listing.quantity = 0
+			items.append(listing)
+	return items
+
 func _setup_buyer() -> void:
 	_buyer = get_node_or_null("Buyer") as Buyer
 	if _buyer == null:
@@ -133,13 +144,9 @@ func _on_restock_requested() -> void:
 func _on_bot_purchase_requested(item: Listing, quantity: int, buyer_name: String) -> void:
 	purchase_item(item, quantity, buyer_name)
 
-func _create_listing(source_item: Item) -> Listing:
+func _get_or_create_listing(source_item: Item) -> Listing:
 	if _listing_cache_by_source.has(source_item):
-		var cached_listing := _listing_cache_by_source[source_item] as Listing
-		cached_listing.quantity = int(_max_quantity_by_source[source_item])
-		cached_listing.pending_buyer_name = ""
-		cached_listing.pending_quantity = 0
-		return cached_listing
+		return _listing_cache_by_source[source_item]
 
 	var listing: Listing
 	if source_item is Listing:
@@ -152,7 +159,6 @@ func _create_listing(source_item: Item) -> Listing:
 	listing.pending_buyer_name = ""
 	listing.pending_quantity = 0
 	_listing_cache_by_source[source_item] = listing
-	_max_quantity_by_source[source_item] = listing.quantity
 	return listing
 
 func _contains_item_type(items: Array, candidate: Item) -> bool:

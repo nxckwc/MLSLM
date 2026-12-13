@@ -38,7 +38,7 @@ func _ready() -> void:
 		push_error("Store requires a Buyer child under SiteInventory.")
 		return
 	buyer.purchase_warning.connect(_on_purchase_warning)
-	for listing: Listing in site_inventory.get_listed_items():
+	for listing: Listing in site_inventory.get_storefront_items():
 		_add_listing_card(listing)
 
 func _update_balance() -> void:
@@ -82,7 +82,7 @@ func _on_purchase_warning(
 		card.show_buyer_warning(buyer_name, quantity, countdown)
 
 func _on_market_modifier_changed(_id: StringName, _modifier: Modifier) -> void:
-	for listing: Listing in site_inventory.get_listed_items():
+	for listing: Listing in site_inventory.get_storefront_items():
 		_add_listing_card(listing)
 
 func _add_listing_card(listing: Listing) -> void:
@@ -133,7 +133,10 @@ func _add_listing_card(listing: Listing) -> void:
 		_listing_grid.add_child(card)
 		_cards_by_listing[listing] = card
 		_listings_by_card[card] = listing
-	else:
+
+	if listing.quantity <= 0:
+		card.mark_sold()
+	elif card.sold:
 		card.mark_available()
 
 func _on_buy_pressed(panel: PanelContainer) -> void:
