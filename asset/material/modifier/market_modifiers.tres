@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ModifierCatalog" format=3]
+
+[ext_resource type="Script" path="res://script/Mechanics/modifiers/modifier_catalog.gd" id="catalog"]
+[ext_resource type="Script" uid="uid://btuo25gmbc3uk" path="res://script/Mechanics/modifiers/modifer.gd" id="3_modifier"]
+[ext_resource type="Resource" uid="uid://c7a36dkhisfx8" path="res://asset/material/modifier/mega blackout.tres" id="4_m2oj3"]
+[ext_resource type="Resource" path="res://asset/material/modifier/sale_antiques.tres" id="Sale_Antiques"]
+[ext_resource type="Resource" path="res://asset/material/modifier/sale_games.tres" id="Sale_Games"]
+[ext_resource type="Resource" path="res://asset/material/modifier/sale_jewels.tres" id="Sale_Jewels"]
+[ext_resource type="Resource" path="res://asset/material/modifier/sale_technology.tres" id="Sale_Technology"]
+[ext_resource type="Resource" path="res://asset/material/modifier/sale_bags.tres" id="Sale_Bags"]
+[ext_resource type="Resource" path="res://asset/material/modifier/sale_clothes.tres" id="Sale_Clothes"]
+[ext_resource type="Resource" path="res://asset/material/modifier/sale_music.tres" id="Sale_Music"]
+[ext_resource type="Resource" path="res://asset/material/modifier/blackout_morrow_finch.tres" id="Blackout_morrowFinch"]
+[ext_resource type="Resource" path="res://asset/material/modifier/blackout_tune_house.tres" id="Blackout_tuneHouse"]
+[ext_resource type="Resource" path="res://asset/material/modifier/blackout_the_game.tres" id="Blackout_theGame"]
+[ext_resource type="Resource" path="res://asset/material/modifier/blackout_hello_style.tres" id="Blackout_helloStyle"]
+
+[resource]
+script = ExtResource("catalog")
+modifiers = Array[ExtResource("3_modifier")]([ExtResource("4_m2oj3"), ExtResource("Blackout_morrowFinch"), ExtResource("Blackout_tuneHouse"), ExtResource("Blackout_theGame"), ExtResource("Blackout_helloStyle"), ExtResource("Sale_Antiques"), ExtResource("Sale_Games"), ExtResource("Sale_Jewels"), ExtResource("Sale_Technology"), ExtResource("Sale_Bags"), ExtResource("Sale_Clothes"), ExtResource("Sale_Music")])

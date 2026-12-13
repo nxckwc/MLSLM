@@ -57,30 +57,12 @@ func add_purchased_item(source_item: Item, unit_purchase_price: float) -> bool:
 	return grant_item(source_item, 1, unit_purchase_price)
 
 
-## Live market price for an item (base value x quality x active modifiers).
-## Returns -1.0 if the market manager reports an error.
-func get_market_price(item: Item) -> float:
-	if item == null:
-		return -1.0
-
-	var market_manager := GameManagerScene.get_market_manager()
-	if market_manager == null:
-		return float(item.item_base_value)
-
-	return float(market_manager.get_price(item))
-
-
-## Price the player would get right now at the given +/- percent of the MARKET price.
 func get_asking_price(item: Listing, adjustment_percent: float) -> float:
 	if item == null or not is_finite(adjustment_percent):
 		push_error("Cannot calculate a player listing price from invalid input.")
 		return -1.0
 
-	var market_price := get_market_price(item)
-	if market_price < 0.0:
-		return -1.0
-
-	return Listing.price_with_adjustment(market_price, adjustment_percent)
+	return Listing.price_with_adjustment(item.base_price, adjustment_percent)
 
 
 func list_owned_item(item: Listing, adjustment_percent: float) -> bool:
@@ -95,7 +77,7 @@ func list_owned_item(item: Listing, adjustment_percent: float) -> bool:
 	if price < 0.0:
 		return false
 
-	var existing_listing := _find_matching_listing(item, adjustment_percent)
+	var existing_listing := _find_matching_listing(item, price)
 	if existing_listing != null:
 		existing_listing.quantity += 1
 		item_stock_changed.emit(existing_listing)
@@ -107,11 +89,9 @@ func list_owned_item(item: Listing, adjustment_percent: float) -> bool:
 		listing.quantity = 1
 		# Not exported, so duplicate() drops it. Keep it so cancelling restores the cost.
 		listing.purchase_price = item.purchase_price
-		# Price floats with the market; only the percent is stored.
-		listing.floats_with_market = true
-		listing.price_adjustment_percent = adjustment_percent
-		listing.has_asking_price = false
-		listing.asking_price = 0.0
+		listing.is_player_listing = true
+		listing.has_asking_price = true
+		listing.asking_price = price
 		listing.pending_buyer_name = ""
 		listing.pending_quantity = 0
 		if not list_item(listing):
@@ -140,11 +120,11 @@ func cancel_listing(listing: Listing) -> bool:
 	return grant_item(listing, listing.quantity, listing.purchase_price)
 
 
-func _find_matching_listing(item: Listing, adjustment_percent: float) -> Listing:
+func _find_matching_listing(item: Listing, price: float) -> Listing:
 	for listing: Listing in get_listed_items():
-		if listing.floats_with_market \
+		if listing.is_player_listing \
 		and _can_stack(listing, item) \
-		and is_equal_approx(listing.price_adjustment_percent, adjustment_percent):
+		and is_equal_approx(listing.asking_price, price):
 			return listing
 	return null
 
@@ -177,7 +157,8 @@ func _same_item(left: Item, right: Item) -> bool:
 		and left.item_description == right.item_description \
 		and left.item_texture == right.item_texture \
 		and left.item_category == right.item_category \
-		and left.item_quality == right.item_quality
+		and left.item_quality == right.item_quality \
+		and left.item_base_value == right.item_base_value
 
 
 func _round_currency(value: float) -> float:

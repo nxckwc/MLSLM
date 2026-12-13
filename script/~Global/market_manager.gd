@@ -4,7 +4,7 @@ extends Node
 signal modifier_started(id: StringName, modifier: Modifier)
 signal modifier_ended(id: StringName, modifier: Modifier)
 
-@export var modifier_list: Array[Modifier] = []
+@export var modifier_catalog: ModifierCatalog
 
 @export_category("Modifier Settings")
 @export var mdofier_reroll_interval: float = 30.0
@@ -30,12 +30,8 @@ func _on_reroll_timer_timeout() -> void:
 
 # Price calculation functions ---------------------------------------------------------------
 
-func get_price(item: Item) -> int:
-	if item == null:
-		push_error("Cannot calculate a price for a null item.")
-		return -1
-
-	var price: float = item.item_base_value * Item.QUALITY_MULT[item.item_quality]
+func get_store_price(item: Item, regular_price: float) -> float:
+	var price := regular_price
 	for modifier: Modifier in _active_modifiers.values():
 		if modifier.modifier_category == Item.ItemCategory.ALL \
 		or modifier.modifier_category == item.item_category:
@@ -43,13 +39,21 @@ func get_price(item: Item) -> int:
 			if not is_finite(price) or price < 0.0:
 				push_error("Modifier '%s' returned an invalid item price." % modifier.modifier_name)
 				return -1
-	return roundi(price)
+	return roundf(price * 100.0) / 100.0
 
 # Modifer management functions ---------------------------------------------------------------
 
 func add_random_modifier() -> void:
+	# Alternate announcements for the same category share one sale at a time.
+	var active_categories: Array[Item.ItemCategory] = []
+	for active: Modifier in _active_modifiers.values():
+		if active.modifier_category != Item.ItemCategory.ALL:
+			active_categories.append(active.modifier_category)
+
 	var available_modifiers: Array[Modifier] = []
-	for modifier: Modifier in modifier_list:
+	for modifier: Modifier in modifier_catalog.modifiers:
+		if modifier.modifier_category in active_categories:
+			continue
 		if not _active_modifiers.values().has(modifier):
 			available_modifiers.append(modifier)
 

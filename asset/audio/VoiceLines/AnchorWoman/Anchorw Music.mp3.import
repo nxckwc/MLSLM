@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c70mgspe2ixjn"
+path="res://.godot/imported/Anchorw Music.mp3-48dced5eaebde3ba60972d50af0f4563.mp3str"
+
+[deps]
+
+source_file="res://asset/audio/VoiceLines/AnchorWoman/Anchorw Music.mp3"
+dest_files=["res://.godot/imported/Anchorw Music.mp3-48dced5eaebde3ba60972d50af0f4563.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
