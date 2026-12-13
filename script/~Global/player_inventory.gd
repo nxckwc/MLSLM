@@ -3,6 +3,8 @@ extends SiteInventory
 
 signal owned_items_changed
 
+const EXTRA_BOTS := 3 # 1 existing bot timer + 3 extra = 4 bots total
+
 var _owned_items: Array[Listing] = []
 
 
@@ -13,10 +15,28 @@ func _ready() -> void:
 	if buyer == null:
 		push_error("Player inventory requires a Buyer child.")
 		return
+	_add_extra_bots(buyer, EXTRA_BOTS)
 	buyer.purchase_one_at_a_time = true
 	buyer.purchase_warning.connect(_on_market_offer)
 	if not item_purchased.is_connected(_on_listing_purchased):
 		item_purchased.connect(_on_listing_purchased)
+
+
+func _add_extra_bots(buyer: Buyer, extra_count: int) -> void:
+	for _i in range(extra_count):
+		var bot_index: int = buyer._bot_timers.size()
+		var timer := Timer.new()
+		timer.one_shot = true
+		timer.timeout.connect(buyer._on_purchase_timer_timeout.bind(bot_index))
+		buyer.add_child(timer)
+		buyer._bot_timers.append(timer)
+		buyer._pending_listings.append(null)
+
+		var initial_delay: float = buyer._get_random_warning_time()
+		if bot_index > 0:
+			initial_delay = randf_range(0.1, initial_delay)
+		buyer._schedule_bot_timer(bot_index, initial_delay)
+
 
 func _on_market_offer(
 	_item: Listing,
@@ -25,6 +45,7 @@ func _on_market_offer(
 	_countdown: float
 ) -> void:
 	SFX.play(&"market_offer")
+
 
 func get_owned_items() -> Array[Listing]:
 	return _owned_items.duplicate()
@@ -140,6 +161,7 @@ func _on_listing_purchased(
 	PlayerStats.Money += payout
 
 	SFX.play(&"market_sale")
+
 
 func _can_stack(left: Listing, right: Listing) -> bool:
 	return _same_item(left, right) \

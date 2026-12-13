@@ -35,7 +35,8 @@ func play(
 	var player := AudioStreamPlayer.new()
 
 	player.stream = stream
-	player.bus = &"SFX"
+	if AudioServer.get_bus_index(&"SFX") != -1:
+		player.bus = &"SFX"
 	player.volume_db = volume_db
 
 	if random_pitch:
@@ -49,21 +50,27 @@ func play(
 	player.finished.connect(player.queue_free)
 	player.play()
 
-func stop (
-	sound_name: StringName
-) -> void:
-	for player in get_children():
-		if not player is AudioStreamPlayer:
+
+func stop(sound_name: StringName) -> void:
+	var target_stream: AudioStream = sounds.get(sound_name)
+	for child in get_children():
+		if not child is AudioStreamPlayer:
 			continue
 
-		if player.stream == sounds.get(sound_name):
+		var player := child as AudioStreamPlayer
+		if player.stream == target_stream:
 			player.stop()
+			player.queue_free()
+
 
 func stop_all() -> void:
-	for sound in get_children():
-		if not player is AudioStreamPlayer:
+	for child in get_children():
+		if not child is AudioStreamPlayer:
 			continue
-		sound.stop()
+
+		var player := child as AudioStreamPlayer
+		player.stop()
+		player.queue_free()
 
 
 # Automatic UI --------------------------------------------
@@ -74,14 +81,11 @@ func _register_button(node: Node) -> void:
 
 	var button := node as BaseButton
 
-	var click_callback := _on_button_clicked.bind(button)
-	var hover_callback := _on_button_hovered.bind(button)
+	if not button.button_down.is_connected(_on_button_clicked):
+		button.button_down.connect(_on_button_clicked.bind(button))
 
-	if not button.button_down.is_connected(click_callback):
-		button.button_down.connect(click_callback)
-
-	if not button.mouse_entered.is_connected(hover_callback):
-		button.mouse_entered.connect(hover_callback)
+	if not button.mouse_entered.is_connected(_on_button_hovered):
+		button.mouse_entered.connect(_on_button_hovered.bind(button))
 
 
 func _on_button_clicked(button: BaseButton) -> void:

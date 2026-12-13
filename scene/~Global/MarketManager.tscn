@@ -17,6 +17,7 @@ metadata/_custom_type_script = "uid://cyxg16euh2jq6"
 [node name="MarketManager" type="Node" parent="." unique_id=641044996]
 script = ExtResource("1_market")
 modifier_catalog = ExtResource("catalog")
+mdofier_reroll_interval = 15.0
 
 [node name="RerollTimer" type="Timer" parent="MarketManager" unique_id=417116738]
 
