@@ -9,6 +9,7 @@ extends Control
 @export var next_scene: PackedScene
 
 @onready var dialogue: RichTextLabel = $DialogueBox/Dialogue
+@onready var timer: Timer = $Timer
 
 var _current_page: int = 0
 var _transitioning := false
@@ -27,6 +28,9 @@ func _ready() -> void:
 	set_process(false)
 
 	add_child(_voice_player)
+
+	if timer != null:
+		timer.timeout.connect(_finish)
 
 	# Wait for the screen fade-in so the typing is actually visible.
 	# Looked up by path so the tutorial still works if the autoload is missing.
@@ -75,6 +79,11 @@ func _show_page() -> void:
 		return
 
 	var page := pages[_current_page]
+
+	if timer != null:
+		timer.stop()
+		timer.wait_time = page.voice_line.get_length()
+		timer.start()
 
 	_play_voice(page.voice_line)
 	_animate_text(page.dialogue)
@@ -130,6 +139,7 @@ func _finish() -> void:
 	_transitioning = true
 
 	_voice_player.stop()
+
 	_complete_text()
 	set_process_input(false)
 

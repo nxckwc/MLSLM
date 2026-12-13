@@ -2,6 +2,7 @@
 
 [ext_resource type="AudioStream" uid="uid://d6ggqbcmf28l" path="res://asset/audio/music/bad end.mp3" id="1_3qocv"]
 [ext_resource type="Texture2D" uid="uid://c2juucdh2wkh5" path="res://asset/endings/good_nobox.jpg" id="2_2b80n"]
+[ext_resource type="AudioStream" uid="uid://c6xbfssv1wfk4" path="res://asset/audio/VoiceLines/Phone/LoanShark/Loan Shark Game Fail.mp3" id="2_6chu6"]
 [ext_resource type="PackedScene" uid="uid://c524jub6b7jcc" path="res://scene/tutorial/dialogue.tscn" id="2_p3fsu"]
 [ext_resource type="Texture2D" uid="uid://gytcxsh8f3md" path="res://asset/Characters/LoanShark.png" id="3_6chu6"]
 [ext_resource type="Script" uid="uid://dskqbjlvvkvyd" path="res://script/tutorial/tutorial_page.gd" id="3_llhad"]
@@ -9,12 +10,8 @@
 
 [sub_resource type="Resource" id="Resource_4omnx"]
 script = ExtResource("3_llhad")
-dialogue = "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
-metadata/_custom_type_script = "uid://dskqbjlvvkvyd"
-
-[sub_resource type="Resource" id="Resource_18dbv"]
-script = ExtResource("3_llhad")
-dialogue = "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwggggggggggggggggggggggggggggggg"
+dialogue = "Oooh so you ain’t got it huh? Well I think I can see that you USED to have it, you greedy prick. So how about this, instead of caving in your head, I’ll just help myself to all your goodies since you did technically use MY money hehheh"
+voice_line = ExtResource("2_6chu6")
 metadata/_custom_type_script = "uid://dskqbjlvvkvyd"
 
 [node name="Bad" type="Control" unique_id=273984525]
@@ -28,6 +25,9 @@ grow_vertical = 2
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1301508035]
 stream = ExtResource("1_3qocv")
 autoplay = true
+
+[node name="Voice" type="AudioStreamPlayer" parent="." unique_id=209457198 groups=["voiceline"]]
+stream = ExtResource("2_6chu6")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=429916823]
 layout_mode = 1
@@ -60,5 +60,7 @@ metadata/_edit_use_anchors_ = true
 layout_mode = 1
 offset_top = 1.0
 offset_bottom = 1.0
-pages = Array[ExtResource("3_llhad")]([SubResource("Resource_4omnx"), SubResource("Resource_18dbv")])
+pages = Array[ExtResource("3_llhad")]([SubResource("Resource_4omnx")])
 next_scene = ExtResource("4_3ehuy")
+
+[node name="Timer" type="Timer" parent="Dialogue" unique_id=1364507854]
