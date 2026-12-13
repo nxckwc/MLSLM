@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://c3mrreoed8rcw"]
+
+[ext_resource type="Texture2D" uid="uid://bas664f28w3cj" path="res://asset/game/item/phonograph.png" id="1_873g1"]
+[ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="1_b2qkd"]
+
+[resource]
+script = ExtResource("1_b2qkd")
+item_name = "phonograph"
+item_texture = ExtResource("1_873g1")
+item_category = 0
+item_base_value = 58
+metadata/_custom_type_script = "uid://douidrhumyjry"
