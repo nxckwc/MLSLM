@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://hhpyl7ps5qq1"]
 
 [ext_resource type="Texture2D" uid="uid://douq35gjn5g00" path="res://asset/endings/badend2.jpg" id="1_2rk8c"]
+[ext_resource type="AudioStream" uid="uid://d6ggqbcmf28l" path="res://asset/audio/music/bad end.mp3" id="1_mcbte"]
+[ext_resource type="Script" uid="uid://dh4c5tdqthu7o" path="res://script/~Global/BackToMenu.gd" id="1_u8iop"]
 
 [node name="Bankrupt" type="Control" unique_id=876831989]
 layout_mode = 3
@@ -9,9 +11,20 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_u8iop")
+
+[node name="Timer" type="Timer" parent="." unique_id=2078327991]
+wait_time = 20.0
+autostart = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1268159805]
+stream = ExtResource("1_mcbte")
+autoplay = true
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=980255364]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("1_2rk8c")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
