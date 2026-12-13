@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://d1m3yq7wd8xjw"
+path="res://.godot/imported/Mother 2 No Money.mp3-306564552d10bdb0e70b82bb0f985474.mp3str"
+
+[deps]
+
+source_file="res://asset/audio/VoiceLines/Phone/Mother/Mother 2 No Money.mp3"
+dest_files=["res://.godot/imported/Mother 2 No Money.mp3-306564552d10bdb0e70b82bb0f985474.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

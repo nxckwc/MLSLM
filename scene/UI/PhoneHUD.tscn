@@ -3,34 +3,18 @@
 [ext_resource type="Texture2D" uid="uid://pv2inconecaf" path="res://asset/UI/UI Phone/PhoneMother.png" id="1_lhaf0"]
 [ext_resource type="Script" uid="uid://0pby0a7tll57" path="res://script/Mechanics/phone/CallManager.gd" id="1_ovv4n"]
 [ext_resource type="Script" uid="uid://cwgrvgfki5un1" path="res://script/Mechanics/phone/call.gd" id="2_okcrl"]
-[ext_resource type="Texture2D" uid="uid://c0anksvnviq8r" path="res://asset/UI/UI Phone/PhoneMotherActive.png" id="4_7h3a7"]
-[ext_resource type="Texture2D" uid="uid://dv2a4ljfyk34j" path="res://asset/UI/UI Phone/PhoneNoCallerID.png" id="5_oj7tl"]
-[ext_resource type="Texture2D" uid="uid://dh3oyw8ffaa8j" path="res://asset/UI/UI Phone/PhoneNoCallerIDActive.png" id="6_62lgt"]
-
-[sub_resource type="Resource" id="Resource_8ifky"]
-script = ExtResource("2_okcrl")
-is_mother = true
-outcome = 2
-caller_image = ExtResource("1_lhaf0")
-caller_imgae_active = ExtResource("4_7h3a7")
-metadata/_custom_type_script = "uid://cwgrvgfki5un1"
-
-[sub_resource type="Resource" id="Resource_fix0g"]
-script = ExtResource("2_okcrl")
-outcome = 1
-caller_image = ExtResource("5_oj7tl")
-caller_imgae_active = ExtResource("6_62lgt")
-metadata/_custom_type_script = "uid://cwgrvgfki5un1"
-
-[sub_resource type="Resource" id="Resource_neutral"]
-script = ExtResource("2_okcrl")
-caller_image = ExtResource("5_oj7tl")
-caller_imgae_active = ExtResource("6_62lgt")
-metadata/_custom_type_script = "uid://cwgrvgfki5un1"
+[ext_resource type="Resource" path="res://asset/objects/calls/Mother 1 No Money.tres" id="3_call"]
+[ext_resource type="Resource" path="res://asset/objects/calls/Mother 2 No Money.tres" id="4_call"]
+[ext_resource type="Resource" path="res://asset/objects/calls/Mother 3 Take Money.tres" id="5_call"]
+[ext_resource type="Resource" path="res://asset/objects/calls/Mother 4 Take Money.tres" id="6_call"]
+[ext_resource type="Resource" path="res://asset/objects/calls/Horse No Money.tres" id="7_call"]
+[ext_resource type="Resource" path="res://asset/objects/calls/Hospital No Money.tres" id="8_call"]
+[ext_resource type="Resource" path="res://asset/objects/calls/Tri-Whiskin No Money.tres" id="9_call"]
+[ext_resource type="Resource" path="res://asset/objects/calls/Watch No Money.tres" id="10_call"]
 
 [node name="PhoneHud" type="PanelContainer" unique_id=1493368571]
 script = ExtResource("1_ovv4n")
-call_pool = Array[ExtResource("2_okcrl")]([SubResource("Resource_8ifky"), SubResource("Resource_fix0g"), SubResource("Resource_neutral")])
+call_pool = Array[ExtResource("2_okcrl")]([ExtResource("3_call"), ExtResource("4_call"), ExtResource("5_call"), ExtResource("6_call"), ExtResource("7_call"), ExtResource("8_call"), ExtResource("9_call"), ExtResource("10_call")])
 
 [node name="RandomCallTime" type="Timer" parent="." unique_id=495174153]
 
@@ -71,6 +55,7 @@ layout_mode = 2
 color = Color(0, 0, 0, 1)
 
 [node name="CallAudio" type="AudioStreamPlayer2D" parent="." unique_id=219277711]
+volume_db = 3.0
 
 [connection signal="timeout" from="RandomCallTime" to="." method="_on_random_call_time_timeout"]
 [connection signal="pressed" from="PhoneCall/CancelActive" to="." method="_on_cancel_active_pressed"]

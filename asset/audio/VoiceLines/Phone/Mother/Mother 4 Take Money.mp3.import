@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ddp8su4penuoc"
+path="res://.godot/imported/Mother 4 Take Money.mp3-65b90707a96b14f53a172d0ed7fb149e.mp3str"
+
+[deps]
+
+source_file="res://asset/audio/VoiceLines/Phone/Mother/Mother 4 Take Money.mp3"
+dest_files=["res://.godot/imported/Mother 4 Take Money.mp3-65b90707a96b14f53a172d0ed7fb149e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

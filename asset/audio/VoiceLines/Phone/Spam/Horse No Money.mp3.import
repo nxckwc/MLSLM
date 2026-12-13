@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bs7ivqt5qfpvg"
+path="res://.godot/imported/Horse No Money.mp3-1df981a5555b368936e46af83eec54f2.mp3str"
+
+[deps]
+
+source_file="res://asset/audio/VoiceLines/Phone/Spam/Horse No Money.mp3"
+dest_files=["res://.godot/imported/Horse No Money.mp3-1df981a5555b368936e46af83eec54f2.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

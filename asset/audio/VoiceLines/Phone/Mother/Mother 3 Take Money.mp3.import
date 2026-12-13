@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b6lgwue4pxoau"
+path="res://.godot/imported/Mother 3 Take Money.mp3-1b2b9e847f75fe162cd6ccb3d8fce5be.mp3str"
+
+[deps]
+
+source_file="res://asset/audio/VoiceLines/Phone/Mother/Mother 3 Take Money.mp3"
+dest_files=["res://.godot/imported/Mother 3 Take Money.mp3-1b2b9e847f75fe162cd6ccb3d8fce5be.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
