@@ -12,18 +12,13 @@
 [ext_resource type="Shader" uid="uid://sqtthvnr6dl4" path="res://asset/material/shader/environment/pc_screen.gdshader" id="4_w6urs"]
 [ext_resource type="Script" uid="uid://cauctoh7qglyw" path="res://script/Mechanics/ads/ad_data.gd" id="5_8vu8e"]
 [ext_resource type="Resource" uid="uid://b5s6fojilnhue" path="res://asset/material/PopUp_ADS/Scam_AD_1.tres" id="6_27a6x"]
-[ext_resource type="Script" uid="uid://cwgrvgfki5un1" path="res://script/Mechanics/phone/call.gd" id="7_o7fob"]
 [ext_resource type="Resource" uid="uid://dv51drcl4xx5q" path="res://asset/material/PopUp_ADS/Scam_AD_2.tres" id="7_qpyso"]
 [ext_resource type="Resource" uid="uid://ojheuro12ld4" path="res://asset/material/PopUp_ADS/Scam_AD_3.tres" id="8_jkpna"]
-[ext_resource type="Texture2D" uid="uid://pv2inconecaf" path="res://asset/UI/UI Phone/PhoneMother.png" id="8_ly4ol"]
-[ext_resource type="Texture2D" uid="uid://c0anksvnviq8r" path="res://asset/UI/UI Phone/PhoneMotherActive.png" id="9_ave1b"]
 [ext_resource type="Texture2D" uid="uid://dp2jelm2aqmgl" path="res://asset/game/Websites/MorrowFinch.png" id="9_nv61g"]
 [ext_resource type="Resource" uid="uid://677so1s4mic0" path="res://asset/material/PopUp_ADS/Scam_AD_4.tres" id="9_r3r4u"]
-[ext_resource type="Texture2D" uid="uid://dv2a4ljfyk34j" path="res://asset/UI/UI Phone/PhoneNoCallerID.png" id="10_j2le5"]
 [ext_resource type="Resource" uid="uid://pm2xhhxjbuli" path="res://asset/material/PopUp_ADS/Scam_AD_5.tres" id="10_r3r4u"]
 [ext_resource type="Resource" uid="uid://bdcyxa6cchgqi" path="res://asset/material/PopUp_ADS/Meme_AD_1.tres" id="11_7uhgt"]
 [ext_resource type="Resource" uid="uid://c0naqc8so5wmv" path="res://asset/material/PopUp_ADS/Scam_AD_6.tres" id="11_c2vfu"]
-[ext_resource type="Texture2D" uid="uid://dh3oyw8ffaa8j" path="res://asset/UI/UI Phone/PhoneNoCallerIDActive.png" id="11_pkp8y"]
 [ext_resource type="Resource" uid="uid://2b7uxk03l8x2" path="res://asset/material/PopUp_ADS/Meme_AD_2.tres" id="12_askme"]
 [ext_resource type="Resource" uid="uid://cjv0ldote1v8o" path="res://asset/material/PopUp_ADS/Scam_AD_7.tres" id="12_f23hg"]
 [ext_resource type="Resource" uid="uid://do4wdvvfmpx88" path="res://asset/material/PopUp_ADS/Meme_AD_3.tres" id="13_askme"]
@@ -54,19 +49,6 @@
 [ext_resource type="Texture2D" uid="uid://dy4rdwlu0a55w" path="res://asset/game/ads/Popup_3.png" id="44_ntgvv"]
 [ext_resource type="Texture2D" uid="uid://btferkol68kab" path="res://asset/game/ads/Popup_2.png" id="45_u2ewr"]
 [ext_resource type="Texture2D" uid="uid://bnxxtknd6wxq5" path="res://asset/game/ads/happy-pill.png" id="46_n87g2"]
-
-[sub_resource type="Resource" id="Resource_8ifky"]
-script = ExtResource("7_o7fob")
-is_mother = true
-caller_image = ExtResource("8_ly4ol")
-caller_imgae_active = ExtResource("9_ave1b")
-metadata/_custom_type_script = "uid://cwgrvgfki5un1"
-
-[sub_resource type="Resource" id="Resource_fix0g"]
-script = ExtResource("7_o7fob")
-caller_image = ExtResource("10_j2le5")
-caller_imgae_active = ExtResource("11_pkp8y")
-metadata/_custom_type_script = "uid://cwgrvgfki5un1"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wvu6v"]
 atlas = ExtResource("3_et061")
@@ -317,7 +299,6 @@ offset_bottom = 676.0
 offset_transform_enabled = true
 offset_transform_scale = Vector2(0.14, 0.14)
 offset_transform_visual_only = false
-call_pool = Array[ExtResource("7_o7fob")]([SubResource("Resource_8ifky"), SubResource("Resource_fix0g")])
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Room/Artwork" unique_id=1804371370]
 position = Vector2(640, 360)

@@ -107,6 +107,6 @@ func _on_accept_pressed() -> void:
 	call_timeout.stop()
 	call_audio_player.stream = audio
 	call_audio_player.play()
-	# Looping streams never emit finished. Stop after one pass.
 	var duration := audio.get_length()
-	call_timeout.start(duration if duration > 0.0 else 10.0)
+	if duration > 0.0:
+		call_timeout.start(duration)

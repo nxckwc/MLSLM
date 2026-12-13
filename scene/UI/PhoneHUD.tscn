@@ -13,6 +13,8 @@
 [ext_resource type="Resource" path="res://asset/objects/calls/Watch No Money.tres" id="10_call"]
 
 [node name="PhoneHud" type="PanelContainer" unique_id=1493368571]
+offset_right = 428.0
+offset_bottom = 834.0
 script = ExtResource("1_ovv4n")
 call_pool = Array[ExtResource("2_okcrl")]([ExtResource("3_call"), ExtResource("4_call"), ExtResource("5_call"), ExtResource("6_call"), ExtResource("7_call"), ExtResource("8_call"), ExtResource("9_call"), ExtResource("10_call")])
 
@@ -55,7 +57,8 @@ layout_mode = 2
 color = Color(0, 0, 0, 1)
 
 [node name="CallAudio" type="AudioStreamPlayer2D" parent="." unique_id=219277711 groups=["voiceline"]]
-volume_db = 3.0
+position = Vector2(0, 2)
+volume_db = 24.0
 
 [connection signal="timeout" from="RandomCallTime" to="." method="_on_random_call_time_timeout"]
 [connection signal="pressed" from="PhoneCall/CancelActive" to="." method="_on_cancel_active_pressed"]
