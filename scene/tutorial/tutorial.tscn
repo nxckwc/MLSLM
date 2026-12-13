@@ -77,7 +77,7 @@ offset_bottom = 176.0
 theme = SubResource("Theme_wp4xf")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1579311431]
-position = Vector2(1128.0001, 494)
+position = Vector2(1122, 424.99997)
 scale = Vector2(1.5299997, 1.7406248)
 sprite_frames = SubResource("SpriteFrames_grvn0")
 animation = &"talk"
