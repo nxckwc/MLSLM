@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bwxqpmrfuxgng"]
 
 [ext_resource type="Texture2D" uid="uid://560wgsr1ni80" path="res://asset/game/Backgrounds/pc_coloured.png" id="2_e4o10"]
-[ext_resource type="AudioStream" uid="uid://c3k273ouoiv" path="res://asset/audio/music/chilling.mp3" id="2_koctm"]
+[ext_resource type="AudioStream" uid="uid://ciy1lq8eqne0h" path="res://asset/audio/music/11 minutes of every songs.mp3" id="2_ntgvv"]
 [ext_resource type="Script" uid="uid://de3aibux7dvox" path="res://script/desk.gd" id="2_script"]
 [ext_resource type="Texture2D" uid="uid://ckh641ui485ow" path="res://asset/game/Backgrounds/backgroundSheet.png" id="3_et061"]
 [ext_resource type="PackedScene" uid="uid://cx872arobkktb" path="res://scene/UI/IPadHUD.tscn" id="3_gb4hd"]
@@ -249,11 +249,11 @@ grow_vertical = 2
 script = ExtResource("2_script")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1081998170]
-stream = ExtResource("2_koctm")
+stream = ExtResource("2_ntgvv")
 volume_db = -17.0
 autoplay = true
 script = ExtResource("3_ntgvv")
-duck_amount_db = 20.0
+duck_amount_db = 10.0
 
 [node name="Backdrop" type="ColorRect" parent="." unique_id=1232151695]
 layout_mode = 0
