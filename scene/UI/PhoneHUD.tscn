@@ -10,11 +10,19 @@
 [sub_resource type="Resource" id="Resource_8ifky"]
 script = ExtResource("2_okcrl")
 is_mother = true
+outcome = 2
 caller_image = ExtResource("1_lhaf0")
 caller_imgae_active = ExtResource("4_7h3a7")
 metadata/_custom_type_script = "uid://cwgrvgfki5un1"
 
 [sub_resource type="Resource" id="Resource_fix0g"]
+script = ExtResource("2_okcrl")
+outcome = 1
+caller_image = ExtResource("5_oj7tl")
+caller_imgae_active = ExtResource("6_62lgt")
+metadata/_custom_type_script = "uid://cwgrvgfki5un1"
+
+[sub_resource type="Resource" id="Resource_neutral"]
 script = ExtResource("2_okcrl")
 caller_image = ExtResource("5_oj7tl")
 caller_imgae_active = ExtResource("6_62lgt")
@@ -22,9 +30,13 @@ metadata/_custom_type_script = "uid://cwgrvgfki5un1"
 
 [node name="PhoneHud" type="PanelContainer" unique_id=1493368571]
 script = ExtResource("1_ovv4n")
-call_pool = Array[ExtResource("2_okcrl")]([SubResource("Resource_8ifky"), SubResource("Resource_fix0g")])
+call_pool = Array[ExtResource("2_okcrl")]([SubResource("Resource_8ifky"), SubResource("Resource_fix0g"), SubResource("Resource_neutral")])
 
 [node name="RandomCallTime" type="Timer" parent="." unique_id=495174153]
+
+[node name="CallTimeout" type="Timer" parent="."]
+wait_time = 10.0
+one_shot = true
 
 [node name="PhoneCall" type="TextureRect" parent="." unique_id=1692396387]
 layout_mode = 2
