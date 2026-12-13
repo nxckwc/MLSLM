@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c2qjtclb71oe6"
+path="res://.godot/imported/Loan Shark Game Win.mp3-e7e0a8e30549951b3c6e9c5c2b11e833.mp3str"
+
+[deps]
+
+source_file="res://asset/audio/VoiceLines/Phone/LoanShark/Loan Shark Game Win.mp3"
+dest_files=["res://.godot/imported/Loan Shark Game Win.mp3-e7e0a8e30549951b3c6e9c5c2b11e833.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
