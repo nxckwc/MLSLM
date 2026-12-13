@@ -60,7 +60,7 @@ color = Color(0, 0, 0, 1)
 
 [node name="CallAudio" type="AudioStreamPlayer2D" parent="." unique_id=219277711 groups=["voiceline"]]
 position = Vector2(0, 2)
-volume_db = 18.0
+volume_db = 16.0
 
 [connection signal="timeout" from="RandomCallTime" to="." method="_on_random_call_time_timeout"]
 [connection signal="pressed" from="PhoneCall/CancelActive" to="." method="_on_cancel_active_pressed"]
