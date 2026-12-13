@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CallData" format=3]
+
+[ext_resource type="Script" path="res://script/Mechanics/phone/call.gd" id="1"]
+[ext_resource type="Texture2D" path="res://asset/UI/UI Phone/PhoneMother.png" id="2"]
+[ext_resource type="Texture2D" path="res://asset/UI/UI Phone/PhoneMotherActive.png" id="3"]
+[ext_resource type="AudioStream" path="res://asset/audio/VoiceLines/Phone/Mother/Mother 4 Take Money.mp3" id="4"]
+
+[resource]
+script = ExtResource("1")
+is_mother = true
+caller_image = ExtResource("2")
+caller_imgae_active = ExtResource("3")
+call_audio = ExtResource("4")
+outcome = 1
+money_min = 20
+money_max = 60

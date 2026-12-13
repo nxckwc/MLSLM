@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CallData" format=3]
+
+[ext_resource type="Script" path="res://script/Mechanics/phone/call.gd" id="1"]
+[ext_resource type="Texture2D" path="res://asset/UI/UI Phone/PhoneNoCallerID.png" id="2"]
+[ext_resource type="Texture2D" path="res://asset/UI/UI Phone/PhoneNoCallerIDActive.png" id="3"]
+[ext_resource type="AudioStream" path="res://asset/audio/VoiceLines/Phone/Spam/Horse No Money.mp3" id="4"]
+
+[resource]
+script = ExtResource("1")
+is_mother = false
+caller_image = ExtResource("2")
+caller_imgae_active = ExtResource("3")
+call_audio = ExtResource("4")
+outcome = 0
+money_min = 0
+money_max = 0
