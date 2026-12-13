@@ -11,15 +11,13 @@ extends TextureButton
 @onready var overlay: CrtOverlay = $overlay
 @onready var news_picture: TextureRect = $NewsItem
 @onready var off_screen: ColorRect = $OffScreen
-
-var _voice := AudioStreamPlayer.new()
+@onready var _voice: AudioStreamPlayer = $Voice
 var _queue: Array[Dictionary] = []
 var _broadcasting := false
 var _market_manager: MarketManagerService
 
 
 func _ready() -> void:
-	add_child(_voice)
 	overlay.set_idle()
 	_set_screen_on(false)
 	_market_manager = GameManagerScene.get_market_manager()
