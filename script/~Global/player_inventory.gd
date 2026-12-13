@@ -97,9 +97,6 @@ func list_owned_item(item: Listing, adjustment_percent: float) -> bool:
 		if not list_item(listing):
 			return false
 
-	# Take one unit out of the owned stack in BOTH cases.
-	# (Before, this only ran when a new listing was created, so adding to an
-	# existing listing duplicated the item.)
 	item.quantity -= 1
 
 	if item.quantity == 0:
@@ -112,9 +109,8 @@ func list_owned_item(item: Listing, adjustment_percent: float) -> bool:
 	return true
 
 
-## Takes a listing off the market and returns every unsold unit to the inventory.
 func cancel_listing(listing: Listing) -> bool:
-	# Removing it also cancels any buyer who was about to purchase it.
+	# Removing it cancels any buyer who was about to purchase it.
 	if not remove_item(listing, "Player"):
 		return false
 	return grant_item(listing, listing.quantity, listing.purchase_price)

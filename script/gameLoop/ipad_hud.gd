@@ -61,6 +61,7 @@ func _refresh_ui() -> void:
 func _on_instant_pay_button_pressed() -> void:
 	if _game_manager == null:
 		return
+	SFX.stop_all()
 	_game_manager.pay_current_mini_quota()
 
 

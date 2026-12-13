@@ -25,12 +25,16 @@ func _ready() -> void:
 
 func play(
 	sound_name: StringName,
-	random_pitch: bool = false
+	random_pitch: bool = false,
+	unique: bool = false
 ) -> void:
 	var stream: AudioStream = sounds.get(sound_name)
 
 	if stream == null:
 		return
+
+	if unique:
+		stop(sound_name)
 
 	var player := AudioStreamPlayer.new()
 
@@ -48,6 +52,24 @@ func play(
 
 	player.finished.connect(player.queue_free)
 	player.play()
+
+
+func stop(sound_name: StringName) -> void:
+	var target_stream: AudioStream = sounds.get(sound_name)
+	if target_stream == null:
+		return
+
+	for child in get_children():
+		if child is AudioStreamPlayer and child.stream == target_stream:
+			child.stop()
+			child.queue_free()
+
+
+func stop_all() -> void:
+	for child in get_children():
+		if child is AudioStreamPlayer:
+			child.stop()
+			child.queue_free()
 
 
 # Automatic UI --------------------------------------------
