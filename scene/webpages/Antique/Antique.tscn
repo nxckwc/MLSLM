@@ -6,9 +6,24 @@
 [ext_resource type="Script" uid="uid://db7vc3v3pjx2c" path="res://script/Mechanics/StoreScripts/buyer.gd" id="4_buyer"]
 [ext_resource type="Script" uid="uid://dj2rfenenhl1h" path="res://script/Mechanics/StoreScripts/restocker.gd" id="5_restocker"]
 [ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="6_item"]
-[ext_resource type="Resource" path="res://asset/objects/items/site_stock/antique_jewellers_balance.tres" id="7_balance"]
-[ext_resource type="Resource" path="res://asset/objects/items/site_stock/antique_apothecary_jar.tres" id="8_jar"]
-[ext_resource type="Resource" path="res://asset/objects/items/site_stock/antique_travelling_clock.tres" id="9_clock"]
+[ext_resource type="Resource" uid="uid://cq7k0ndh2nox2" path="res://asset/objects/items/Antique_shop/Blue_Vase.tres" id="20_blue_vase"]
+[ext_resource type="Resource" uid="uid://cmwe4iiwhoqas" path="res://asset/objects/items/Genie_Lamp.tres" id="21_genie_lamp"]
+[ext_resource type="Resource" uid="uid://beaxjjrvxpv8h" path="res://asset/objects/items/Gold_lamp.tres" id="22_gold_lamp"]
+[ext_resource type="Resource" uid="uid://dd4a2wxuwlqou" path="res://asset/objects/items/Hair_comb.tres" id="23_hair_comb"]
+[ext_resource type="Resource" uid="uid://c54tsv53a7tk5" path="res://asset/objects/items/Jade_box.tres" id="24_jade_box"]
+[ext_resource type="Resource" uid="uid://cxmxwxkeiwusr" path="res://asset/objects/items/Leafy_plant.tres" id="25_leafy_plant"]
+[ext_resource type="Resource" uid="uid://c8nyn5p35hdcf" path="res://asset/objects/items/Old_perfume.tres" id="26_old_perfume"]
+[ext_resource type="Resource" uid="uid://b8gjhlgmhqxje" path="res://asset/objects/items/Vintage_fan.tres" id="27_vintage_fan"]
+[ext_resource type="Resource" uid="uid://dc6slinu31e4d" path="res://asset/objects/items/old_book.tres" id="28_old_book"]
+[ext_resource type="Resource" uid="uid://c3mrreoed8rcw" path="res://asset/objects/items/phonograph.tres" id="29_phonograph"]
+[ext_resource type="Resource" uid="uid://bsslcliu7m27m" path="res://asset/objects/items/sand_timer.tres" id="30_sand_timer"]
+[ext_resource type="Resource" uid="uid://c0n8lh4mojmm1" path="res://asset/objects/items/Antique_shop/antique_clock.tres" id="42_antique_clock"]
+[ext_resource type="Resource" uid="uid://dbes0w23ejgo" path="res://asset/objects/items/Antique_shop/antique_clock_2.tres" id="43_antique_clock_2"]
+[ext_resource type="Resource" uid="uid://bxv3dvdnfdst0" path="res://asset/objects/items/Antique_shop/candelabrum.tres" id="44_candelabrum"]
+[ext_resource type="Resource" uid="uid://bpg21xfh7ced" path="res://asset/objects/items/Antique_shop/chonky_bear.tres" id="45_chonky_bear"]
+[ext_resource type="Resource" uid="uid://dggvp3kqrrdh8" path="res://asset/objects/items/Antique_shop/elephant_statue.tres" id="47_elephant_statue"]
+[ext_resource type="Resource" uid="uid://bmke6t2xxx6se" path="res://asset/objects/items/Antique_shop/horse_statue.tres" id="48_horse_statue"]
+[ext_resource type="Resource" uid="uid://d3o0juyf6f7wb" path="res://asset/objects/items/Antique_shop/rotary_phone.tres" id="55_rotary_phone"]
 
 [sub_resource type="StyleBoxFlat" id="Paper"]
 bg_color = Color(0.96, 0.94, 0.89, 1)
@@ -39,7 +54,7 @@ listing_card_scene = ExtResource("2_card")
 
 [node name="SiteInventory" type="Node" parent="." unique_id=2111386140]
 script = ExtResource("3_inventory")
-item_pool = Array[ExtResource("6_item")]([ExtResource("7_balance"), ExtResource("8_jar"), ExtResource("9_clock")])
+item_pool = Array[ExtResource("6_item")]([ExtResource("20_blue_vase"), ExtResource("21_genie_lamp"), ExtResource("22_gold_lamp"), ExtResource("23_hair_comb"), ExtResource("24_jade_box"), ExtResource("25_leafy_plant"), ExtResource("26_old_perfume"), ExtResource("27_vintage_fan"), ExtResource("28_old_book"), ExtResource("29_phonograph"), ExtResource("30_sand_timer"), ExtResource("42_antique_clock"), ExtResource("43_antique_clock_2"), ExtResource("44_candelabrum"), ExtResource("45_chonky_bear"), ExtResource("47_elephant_statue"), ExtResource("48_horse_statue"), ExtResource("55_rotary_phone")])
 
 [node name="Buyer" type="Node" parent="SiteInventory" unique_id=348283580]
 script = ExtResource("4_buyer")

@@ -4,13 +4,28 @@
 [ext_resource type="Texture2D" uid="uid://c5ym6wn4t62so" path="res://asset/UI/UI Websites/tune house background.png" id="2_d5bep"]
 [ext_resource type="Script" uid="uid://pw284lwfrvsm" path="res://script/Mechanics/StoreScripts/site_inventory.gd" id="3_8b6du"]
 [ext_resource type="Script" uid="uid://douidrhumyjry" path="res://script/items/item.gd" id="4_m7mnk"]
-[ext_resource type="Resource" uid="uid://2rg28sa4h8oq" path="res://asset/objects/items/Tune House/TH test 1.tres" id="5_bb63g"]
+[ext_resource type="Resource" uid="uid://q7fghwatgos7" path="res://asset/objects/items/Music_Shop/CDs_Albums/CD_01.tres" id="40_cd_01"]
+[ext_resource type="Resource" uid="uid://0xny0k0jewkq" path="res://asset/objects/items/Music_Shop/CDs_Albums/CD_02.tres" id="41_cd_02"]
+[ext_resource type="Resource" uid="uid://duecv5f0tjlb6" path="res://asset/objects/items/Music_Shop/CDs_Albums/CD_03.tres" id="42_cd_03"]
+[ext_resource type="Resource" uid="uid://bhom3m71frueg" path="res://asset/objects/items/Music_Shop/CDs_Albums/CD_04.tres" id="43_cd_04"]
+[ext_resource type="Resource" uid="uid://8u11dvxx03b8" path="res://asset/objects/items/Music_Shop/CDs_Albums/CD_05.tres" id="44_cd_05"]
+[ext_resource type="Resource" uid="uid://depskitu2eosk" path="res://asset/objects/items/Music_Shop/CDs_Albums/CD_06.tres" id="45_cd_06"]
+[ext_resource type="Resource" uid="uid://clkvidmrw8ynt" path="res://asset/objects/items/Music_Shop/CDs_Albums/CD_07.tres" id="46_cd_07"]
+[ext_resource type="Resource" uid="uid://dw5d0exgij47h" path="res://asset/objects/items/Music_Shop/CDs_Albums/CD_08.tres" id="47_cd_08"]
+[ext_resource type="Resource" uid="uid://bpwgll3arrhyj" path="res://asset/objects/items/Music_Shop/CDs_Albums/CD_09.tres" id="48_cd_09"]
+[ext_resource type="Resource" uid="uid://hgeokwpnvo76" path="res://asset/objects/items/Music_Shop/CDs_Albums/CD_10.tres" id="49_cd_10"]
+[ext_resource type="Resource" uid="uid://babkbv2c5a15v" path="res://asset/objects/items/Music_Shop/Music_Hardwares/Music_Hardware_01.tres" id="50_music_hardware_01"]
+[ext_resource type="Resource" uid="uid://r8vj4r7n3wws" path="res://asset/objects/items/Music_Shop/Music_Hardwares/Music_Hardware_02.tres" id="51_music_hardware_02"]
+[ext_resource type="Resource" uid="uid://dgk5fp3gvef3a" path="res://asset/objects/items/Music_Shop/Vinyl_albums/Vinyl_01.tres" id="52_vinyl_01"]
+[ext_resource type="Resource" uid="uid://bsg617ornxvfk" path="res://asset/objects/items/Music_Shop/Vinyl_albums/Vinyl_02.tres" id="53_vinyl_02"]
+[ext_resource type="Resource" uid="uid://7pnpv0i4eygx" path="res://asset/objects/items/Music_Shop/Vinyl_albums/Vinyl_03.tres" id="54_vinyl_03"]
+[ext_resource type="Resource" uid="uid://danqc5ttv5f5l" path="res://asset/objects/items/Music_Shop/Vinyl_albums/Vinyl_04.tres" id="55_vinyl_04"]
+[ext_resource type="Resource" uid="uid://b67i5wcbb63k0" path="res://asset/objects/items/Music_Shop/Vinyl_albums/Vinyl_05.tres" id="56_vinyl_05"]
+[ext_resource type="Resource" uid="uid://cblbaprlmys50" path="res://asset/objects/items/Music_Shop/Vinyl_albums/Vinyl_06.tres" id="57_vinyl_06"]
+[ext_resource type="Resource" uid="uid://f6kwvfnhal1n" path="res://asset/objects/items/Music_Shop/Vinyl_albums/Vinyl_07.tres" id="58_vinyl_07"]
+[ext_resource type="Resource" uid="uid://bmsb3vx4foqa5" path="res://asset/objects/items/Music_Shop/Vinyl_albums/Vinyl_08.tres" id="59_vinyl_08"]
 [ext_resource type="Script" uid="uid://db7vc3v3pjx2c" path="res://script/Mechanics/StoreScripts/buyer.gd" id="6_d5bep"]
-[ext_resource type="Resource" uid="uid://cojhh4yb3ij3" path="res://asset/objects/items/Tune House/TH test 2.tres" id="7_0schy"]
 [ext_resource type="Script" uid="uid://dj2rfenenhl1h" path="res://script/Mechanics/StoreScripts/restocker.gd" id="7_nderr"]
-[ext_resource type="Resource" uid="uid://bc2evs0bb3im7" path="res://asset/objects/items/Tune House/TH test 3.tres" id="8_8ly3w"]
-[ext_resource type="Resource" uid="uid://bbm1okdprv1wg" path="res://asset/objects/items/Tune House/TH test 4.tres" id="9_1wkxp"]
-[ext_resource type="Resource" uid="uid://be0r4c0pcy0kv" path="res://asset/objects/items/Tune House/TH test 5.tres" id="10_bwyol"]
 [ext_resource type="FontFile" uid="uid://bfsid3ly3t72i" path="res://asset/UI/UI Fonts/Butler-Free-Bd.otf" id="12_d5bep"]
 [ext_resource type="FontFile" uid="uid://bgm84p5k73tnc" path="res://asset/UI/UI Fonts/Butler-Free-Med.otf" id="13_med"]
 
@@ -97,7 +112,7 @@ stretch_mode = 6
 
 [node name="SiteInventory" type="Node" parent="." unique_id=835410316]
 script = ExtResource("3_8b6du")
-item_pool = Array[ExtResource("4_m7mnk")]([ExtResource("5_bb63g"), ExtResource("7_0schy"), ExtResource("8_8ly3w"), ExtResource("9_1wkxp"), ExtResource("10_bwyol")])
+item_pool = Array[ExtResource("4_m7mnk")]([ExtResource("40_cd_01"), ExtResource("41_cd_02"), ExtResource("42_cd_03"), ExtResource("43_cd_04"), ExtResource("44_cd_05"), ExtResource("45_cd_06"), ExtResource("46_cd_07"), ExtResource("47_cd_08"), ExtResource("48_cd_09"), ExtResource("49_cd_10"), ExtResource("50_music_hardware_01"), ExtResource("51_music_hardware_02"), ExtResource("52_vinyl_01"), ExtResource("53_vinyl_02"), ExtResource("54_vinyl_03"), ExtResource("55_vinyl_04"), ExtResource("56_vinyl_05"), ExtResource("57_vinyl_06"), ExtResource("58_vinyl_07"), ExtResource("59_vinyl_08")])
 
 [node name="Buyer" type="Node" parent="SiteInventory" unique_id=61333650]
 script = ExtResource("6_d5bep")
