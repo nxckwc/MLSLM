@@ -62,6 +62,11 @@ func _on_market_offer(
 	_quantity: int,
 	_countdown: float
 ) -> void:
+
+	# Worst bandage patch in the world lol
+	if GameManagerScene.is_game_over :
+		return
+
 	SFX.play(&"market_offer")
 
 
@@ -178,7 +183,7 @@ func _on_listing_purchased(
 
 	PlayerStats.Money += payout
 
-	# Worst bandage patch in the world lol
+	# Worst bandage patch 2 in the world lol
 	if GameManagerScene.is_game_over :
 		return
 
