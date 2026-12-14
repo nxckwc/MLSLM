@@ -178,6 +178,7 @@ func _on_listing_purchased(
 
 	PlayerStats.Money += payout
 
+	# Worst bandage patch in the world lol
 	if GameManagerScene.is_game_over :
 		return
 
