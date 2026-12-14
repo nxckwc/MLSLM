@@ -178,6 +178,9 @@ func _on_listing_purchased(
 
 	PlayerStats.Money += payout
 
+	if GameManagerScene.is_game_over :
+		return
+
 	SFX.play(&"market_sale")
 
 
